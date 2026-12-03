@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Caisse Pro — Gestion Stock, Bénéfices &amp; Dettes | CHRIS TECH</title>
+  <meta name="description" content="Application mobile hors-ligne de gestion de caisse, stock, bénéfices journaliers et dettes clients en FCFA par CHRIS TECH." />
+  <meta name="theme-color" content="#0b0a09" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --surface: #141311;
+      --surface-2: #1c1a17;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(229, 169, 124, 0.34);
+      --text: #faf8f5;
+      --text-2: #c9c2b8;
+      --muted: #8f887f;
+      --accent: #e5a97c;
+      --accent-solid: #b47346;
+      --accent-soft: rgba(229, 169, 124, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --orange: #ff7900;
+      --orange-soft: rgba(255, 121, 0, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f1ec;
+      --surface: #ffffff;
+      --surface-2: #f8f6f2;
+      --border: rgba(17, 17, 17, 0.09);
+      --border-strong: rgba(180, 115, 70, 0.4);
+      --text: #111111;
+      --text-2: #3f3b36;
+      --muted: #6e6860;
+      --accent: #9f5f32;
+      --accent-solid: #a86434;
+      --accent-soft: rgba(180, 115, 70, 0.12);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.11);
+      --orange: #ea580c;
+      --orange-soft: rgba(234, 88, 12, 0.11);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --amber: #b45309;
+      --shadow: 0 8px 24px rgba(17, 17, 17, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input, select, textarea, button { font-family: inherit; }
+    input, select, textarea { font-size: 16px; } /* Prevents iOS Safari auto-zoom */
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Shell Layout */
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .shop-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shop-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .chip-btn:hover { border-color: var(--border-strong); }
+
+    /* Desktop Top Tabs (shown on >= 768px) */
+    .desktop-tabs {
+      display: none;
+      gap: 6px;
+      padding: 12px 16px 0 16px;
+    }
+    @media (min-width: 768px) {
+      .desktop-tabs { display: flex; }
+      .bottom-nav { display: none !important; }
+      .app-shell { padding-bottom: 40px; }
+    }
+    .d-tab {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .d-tab.active {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .main {
+      padding: 16px;
+    }
+    .view { display: none; animation: fadeIn 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Reusable Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .c-green { color: var(--green); }
+    .c-accent { color: var(--accent); }
+    .c-orange { color: var(--orange); }
+    .c-red { color: var(--red); }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 20px 0 12px 0;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent-solid); color: #ffffff; }
+    .btn-wa { background: #25D366; color: #07190e; font-weight: 800; }
+    .btn-orange { background: #FF7900; color: #ffffff; font-weight: 800; }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.35); color: var(--red); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-full { width: 100%; }
+
+    /* Quick Actions Strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .quick-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); }
+    .quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Alert Banner */
+    .alert-strip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .alert-strip.hidden { display: none; }
+
+    /* Search & Filter Pills */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 5px;
+    }
+    .pills-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pills-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* POS Product Grid */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .pos-layout { grid-template-columns: 1.35fr 1fr; align-items: start; }
+    }
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .prod-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      transition: border-color 0.15s ease;
+    }
+    .prod-tile:hover { border-color: var(--border-strong); }
+    .prod-tile.in-cart { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+    .prod-tile.out { opacity: 0.48; cursor: not-allowed; }
+    .prod-cat {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .prod-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .prod-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stock-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .stock-badge.low { background: var(--red-soft); color: var(--red); }
+    .cart-count-tag {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent-solid);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cart Panel */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pay-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .pay-opt {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pay-opt.active-cash { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .pay-opt.active-om { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+    .pay-opt.active-credit { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    /* List Rows (Stock, Debts, Activity) */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-orange { background: var(--orange-soft); color: var(--orange); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-muted { background: var(--surface-2); color: var(--muted); }
+
+    /* Bottom Navigation Bar (Mobile) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .b-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+    .b-tab.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .b-badge {
+      position: absolute;
+      top: 2px;
+      right: 14%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #141311;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .credit-foot {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .credit-foot a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body data-theme="dark">
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand-row">
+        <img src="./icon.svg" alt="Caisse Pro" class="brand-icon" />
+        <div class="brand-text">
+          <div id="hdrShopName" class="shop-title">Boutique Étoile</div>
+          <div class="shop-sub">
+            <span class="online-dot"></span>
+            <span id="hdrShopMeta">Bastos, Yaoundé &bull; Hors-ligne OK</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="chip-btn" onclick="toggleLang()" id="btnLang">EN</button>
+        <button type="button" class="chip-btn" onclick="toggleTheme()" id="btnTheme" title="Theme">◐</button>
+      </div>
+    </header>
+
+    <!-- DESKTOP TAB BAR -->
+    <nav class="desktop-tabs">
+      <button type="button" class="d-tab active" data-tab="dash" onclick="switchTab('dash')" data-i18n="tab_dash">Tableau</button>
+      <button type="button" class="d-tab" data-tab="pos" onclick="switchTab('pos')" data-i18n="tab_pos">Vente Rapide</button>
+      <button type="button" class="d-tab" data-tab="stock" onclick="switchTab('stock')" data-i18n="tab_stock">Stock</button>
+      <button type="button" class="d-tab" data-tab="debts" onclick="switchTab('debts')" data-i18n="tab_debts">Dettes</button>
+      <button type="button" class="d-tab" data-tab="close" onclick="switchTab('close')" data-i18n="tab_close">Clôture</button>
+    </nav>
+
+    <main class="main">
+      <!-- ================= VIEW 1: DASHBOARD ================= -->
+      <section id="view-dash" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_sales">Ventes du Jour</span>
+            <span id="kpiSales" class="kpi-val num c-accent">0 FCFA</span>
+            <span id="kpiSalesCount" class="kpi-sub">0 ventes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_profit">Bénéfice Net</span>
+            <span id="kpiProfit" class="kpi-val num c-green">0 FCFA</span>
+            <span id="kpiExpSub" class="kpi-sub">Après dépenses</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_intake">Encaissé (Cash / OM)</span>
+            <span id="kpiIntake" class="kpi-val num">0 FCFA</span>
+            <span id="kpiSplit" class="kpi-sub num">Cash: 0 • OM: 0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_debts">Dettes Clients</span>
+            <span id="kpiDebts" class="kpi-val num c-red">0 FCFA</span>
+            <span id="kpiDebtorsCount" class="kpi-sub">0 débiteurs</span>
+          </div>
+        </div>
+
+        <!-- Low Stock Alert Strip -->
+        <div id="lowStockStrip" class="alert-strip hidden">
+          <div>
+            <strong class="c-red" id="lowStockTitle">Stock Faible !</strong>
+            <div id="lowStockNames" style="color: var(--text-2); margin-top: 2px;"></div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="switchTab('stock')" data-i18n="btn_view">Voir</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" onclick="switchTab('pos')">
+            <span class="quick-icon" style="background: var(--accent-soft); color: var(--accent);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span data-i18n="qa_sale">Nouvelle Vente</span>
+          </button>
+          <button type="button" class="quick-btn" onclick="openExpenseModal()">
+            <span class="quick-icon" style="background: var(--orange-soft); color: var(--orange);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </span>
+            <span data-i18n="qa_exp">Noter Dépense</span>
+          </button>
+          <button type="button" class="quick-btn" onclick="sendBossWhatsAppReport()">
+            <span class="quick-icon" style="background: var(--green-soft); color: var(--green);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+            </span>
+            <span data-i18n="qa_report">Rapport Patron</span>
+          </button>
+        </div>
+
+        <div class="sec-head">
+          <h2 class="sec-title" data-i18n="recent_title">Activité du Jour</h2>
+          <button type="button" class="chip-btn" onclick="switchTab('close')" data-i18n="see_close">Clôture &rarr;</button>
+        </div>
+        <div id="recentFeed" class="list-stack"></div>
+      </section>
+
+      <!-- ================= VIEW 2: QUICK SALE (POS) ================= -->
+      <section id="view-pos" class="view">
+        <div class="pos-layout">
+          <div>
+            <div class="search-row">
+              <input id="posSearch" type="search" class="field" placeholder="Rechercher un produit..." oninput="renderPos()" />
+            </div>
+            <div id="posCats" class="pills-bar"></div>
+            <div id="posGrid" class="prod-grid"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <h2 class="sec-title" data-i18n="cart_title">Panier Actuel</h2>
+              <button type="button" class="chip-btn" onclick="clearCart()" data-i18n="btn_clear">Vider</button>
+            </div>
+            <div id="cartItems"></div>
+
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12px; font-weight:700; color:var(--muted);" data-i18n="lbl_total">TOTAL À PAYER</span>
+              <strong id="cartTotal" class="num c-accent" style="font-size:22px;">0 FCFA</strong>
+            </div>
+
+            <div class="pay-seg">
+              <button type="button" id="payBtn-cash" class="pay-opt active-cash" onclick="setPayMode('cash')" data-i18n="pay_cash">Espèces</button>
+              <button type="button" id="payBtn-om" class="pay-opt" onclick="setPayMode('om')">Orange Money</button>
+              <button type="button" id="payBtn-credit" class="pay-opt" onclick="setPayMode('credit')" data-i18n="pay_credit">À Crédit</button>
+            </div>
+
+            <!-- Credit Customer Selector (Shown when À Crédit is chosen) -->
+            <div id="creditBox" class="hidden" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px; padding:12px; border-radius:12px; background:var(--red-soft); border:1px solid rgba(239,68,68,0.28);">
+              <label class="field-label" style="color:var(--red);" data-i18n="lbl_pick_debtor">Client à Crédit (Dette)</label>
+              <select id="creditCustomerSelect" class="field" onchange="toggleNewDebtorInputs()"></select>
+              <div id="newDebtorFields" style="display:flex; flex-direction:column; gap:8px;">
+                <input id="newDebtorName" type="text" class="field" placeholder="Nom du client (ex: M. Kamga)" />
+                <input id="newDebtorPhone" type="tel" class="field" placeholder="Téléphone WhatsApp (ex: 699112233)" />
+              </div>
+            </div>
+
+            <!-- Optional Client Name for Cash/OM Receipt -->
+            <div id="cashClientBox" style="margin-bottom:12px;">
+              <input id="posClientName" type="text" class="field" placeholder="Nom du client (optionnel pour reçu)" />
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" onclick="completeSale()" id="btnCompleteSale">
+              Valider la Vente (0 FCFA)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 3: STOCK & INVENTORY ================= -->
+      <section id="view-stock" class="view">
+        <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="lbl_stock_val">Valeur du Stock (Vente)</span>
+            <span id="stockTotalValue" class="kpi-val num c-accent">0 FCFA</span>
+            <span id="stockCostValue" class="kpi-sub num">Coût: 0 FCFA</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="lbl_stock_count">Produits en Stock</span>
+            <span id="stockProdCount" class="kpi-val num">0</span>
+            <span id="stockLowCount" class="kpi-sub c-red">0 en alerte</span>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input id="stockSearch" type="search" class="field" placeholder="Filtrer le stock..." oninput="renderStock()" />
+          <button type="button" class="btn btn-primary" style="white-space:nowrap;" onclick="openProductModal()" data-i18n="btn_add_prod">+ Produit</button>
+        </div>
+
+        <div id="stockList" class="list-stack"></div>
+      </section>
+
+      <!-- ================= VIEW 4: CUSTOMER DEBTS ================= -->
+      <section id="view-debts" class="view">
+        <div class="card" style="margin-bottom: 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="kpi-label" data-i18n="lbl_total_owed">Total Dettes à Recouvrer</span>
+            <div id="debtsHeaderTotal" class="kpi-val num c-red" style="font-size:24px; margin-top:4px;">0 FCFA</div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openAddDebtModal()" data-i18n="btn_add_debt">+ Nouvelle Dette</button>
+        </div>
+
+        <div id="debtList" class="list-stack"></div>
+      </section>
+
+      <!-- ================= VIEW 5: EXPENSES, BOSS CLOSING & SETTINGS ================= -->
+      <section id="view-close" class="view">
+        <div class="card" style="margin-bottom: 14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 class="sec-title" data-i18n="close_title">Clôture &amp; Rapport au Patron</h2>
+              <p style="font-size:12px; color:var(--muted); margin-top:2px;" data-i18n="close_sub">Envoyez le bilan complet de la journée sur WhatsApp en 1 clic.</p>
+            </div>
+          </div>
+          <div id="closingPreviewBox" style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12.5px; line-height:1.65; white-space:pre-wrap; margin-bottom:12px;"></div>
+          <button type="button" class="btn btn-wa btn-full" onclick="sendBossWhatsAppReport()" data-i18n="btn_send_boss">
+            Envoyer le Rapport du Jour sur WhatsApp &rarr;
+          </button>
+        </div>
+
+        <!-- Expenses List -->
+        <div class="sec-head">
+          <h2 class="sec-title" data-i18n="exp_title">Dépenses du Jour</h2>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openExpenseModal()" data-i18n="btn_add_exp">+ Dépense</button>
+        </div>
+        <div id="expenseList" class="list-stack" style="margin-bottom:18px;"></div>
+
+        <!-- Shop Settings -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-bottom:14px;">
+          <h2 class="sec-title" data-i18n="set_title">Paramètres de la Boutique</h2>
+          <div>
+            <label class="field-label" data-i18n="lbl_shop_name">Nom de la Boutique</label>
+            <input id="setShopName" type="text" class="field" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_shop_city">Quartier / Ville</label>
+              <input id="setShopCity" type="text" class="field" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_boss_phone">WhatsApp du Patron</label>
+              <input id="setBossPhone" type="tel" class="field" placeholder="237698945916" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveSettings()" data-i18n="btn_save_set">Enregistrer les Paramètres</button>
+        </div>
+
+        <!-- Backup & Mode Controls -->
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 class="sec-title" data-i18n="data_title">Export &amp; Sauvegarde</h2>
+          <div class="grid-2">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="exportCsv()">Export CSV (Excel)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="exportJson()">Backup JSON</button>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetDemoData()" data-i18n="btn_reset_demo">Recharger Démo</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="startBlankShop()" data-i18n="btn_start_blank">Vider &amp; Ma Boutique</button>
+          </div>
+        </div>
+
+        <footer class="credit-foot">
+          <strong>Caisse Pro</strong> &bull; Propulsé par <a href="https://wa.me/237698945916?text=Bonjour%20CHRIS%20TECH%20!%20Je%20souhaite%20installer%20Caisse%20Pro%20dans%20ma%20boutique." target="_blank">CHRIS TECH (+237 698 945 916)</a>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button type="button" class="b-tab active" data-tab="dash" onclick="switchTab('dash')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      <span data-i18n="tab_dash">Tableau</span>
+    </button>
+    <button type="button" class="b-tab" data-tab="pos" onclick="switchTab('pos')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <span id="navCartBadge" class="b-badge">0</span>
+      <span data-i18n="tab_pos_short">Caisse</span>
+    </button>
+    <button type="button" class="b-tab" data-tab="stock" onclick="switchTab('stock')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span id="navLowBadge" class="b-badge">0</span>
+      <span data-i18n="tab_stock">Stock</span>
+    </button>
+    <button type="button" class="b-tab" data-tab="debts" onclick="switchTab('debts')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span data-i18n="tab_debts">Dettes</span>
+    </button>
+    <button type="button" class="b-tab" data-tab="close" onclick="switchTab('close')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+      <span data-i18n="tab_close">Clôture</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: ADD / EDIT PRODUCT -->
+  <div id="modalProduct" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="prodModalTitle">Nouveau Produit</strong>
+        <button type="button" class="close-x" onclick="closeModal('modalProduct')">✕</button>
+      </div>
+      <input type="hidden" id="pmId" />
+      <div>
+        <label class="field-label" data-i18n="lbl_prod_name">Nom du produit *</label>
+        <input id="pmName" type="text" class="field" placeholder="ex: Pack Eau Tangui 1.5L" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_prod_cat">Catégorie</label>
+        <input id="pmCat" type="text" class="field" placeholder="Boissons, Alimentation, Cosmétiques..." />
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label" data-i18n="lbl_buy_price">Prix d'achat (FCFA) *</label>
+          <input id="pmBuy" type="number" min="0" class="field num" placeholder="2000" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="lbl_sell_price">Prix de vente (FCFA) *</label>
+          <input id="pmSell" type="number" min="0" class="field num" placeholder="3000" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label" data-i18n="lbl_qty">Stock Actuel *</label>
+          <input id="pmStock" type="number" min="0" class="field num" placeholder="20" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="lbl_min">Alerte Stock Min</label>
+          <input id="pmMin" type="number" min="0" class="field num" placeholder="5" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="saveProduct()" data-i18n="btn_save">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: RECORD DEBT REPAYMENT -->
+  <div id="modalRepay" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="repayTitle">Encaisser un Paiement</strong>
+        <button type="button" class="close-x" onclick="closeModal('modalRepay')">✕</button>
+      </div>
+      <input type="hidden" id="rpDebtorId" />
+      <div id="rpSummary" style="font-size:13px; color:var(--text-2);"></div>
+      <div>
+        <label class="field-label" data-i18n="lbl_amount_paid">Montant reçu (FCFA) *</label>
+        <input id="rpAmount" type="number" min="1" class="field num" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_method">Mode de paiement</label>
+        <select id="rpMethod" class="field">
+          <option value="cash">Espèces (Cash)</option>
+          <option value="om">Orange Money</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-wa btn-full" onclick="confirmRepayment()" data-i18n="btn_confirm_pay">Confirmer l'Encaissement</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD STANDALONE DEBT -->
+  <div id="modalAddDebt" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong data-i18n="btn_add_debt">Nouvelle Dette Client</strong>
+        <button type="button" class="close-x" onclick="closeModal('modalAddDebt')">✕</button>
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_cust_name">Nom du Client *</label>
+        <input id="adName" type="text" class="field" placeholder="ex: Mme Ngo Bassong" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_cust_phone">Téléphone WhatsApp *</label>
+        <input id="adPhone" type="tel" class="field" placeholder="ex: 699445566" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_debt_amt">Montant dû (FCFA) *</label>
+        <input id="adAmount" type="number" min="1" class="field num" placeholder="12500" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_note">Motif / Articles</label>
+        <input id="adNote" type="text" class="field" placeholder="ex: Solde cahier / Marchandises" />
+      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="saveStandaloneDebt()" data-i18n="btn_save">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD EXPENSE -->
+  <div id="modalExpense" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong data-i18n="qa_exp">Noter une Dépense</strong>
+        <button type="button" class="close-x" onclick="closeModal('modalExpense')">✕</button>
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_exp_desc">Description *</label>
+        <input id="exDesc" type="text" class="field" placeholder="ex: Transport livraison / Crédit ENEO" />
+      </div>
+      <div>
+        <label class="field-label" data-i18n="lbl_exp_amt">Montant (FCFA) *</label>
+        <input id="exAmount" type="number" min="1" class="field num" placeholder="3500" />
+      </div>
+      <button type="button" class="btn btn-orange btn-full" onclick="saveExpense()" data-i18n="btn_save">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: SALE RECEIPT & WHATSAPP SEND -->
+  <div id="modalReceipt" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="color:var(--green);" data-i18n="rcpt_title">Vente Enregistrée</strong>
+        <button type="button" class="close-x" onclick="closeModal('modalReceipt')">✕</button>
+      </div>
+      <pre id="receiptPreview" style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; font-family:inherit; font-size:12.5px; line-height:1.55; white-space:pre-wrap;"></pre>
+      <button type="button" class="btn btn-wa btn-full" onclick="sendLastReceiptWhatsApp()" data-i18n="btn_send_rcpt">
+        Partager le Reçu sur WhatsApp &rarr;
+      </button>
+      <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('modalReceipt')" data-i18n="btn_done">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CAISSE PRO — OFFLINE-FIRST SHOP STOCK, PROFIT & DEBT ENGINE (CHRIS TECH)
+    // =========================================================================
+    const STORAGE_KEY = 'chris_tech_caisse_pro_v1';
+    let lang = 'fr';
+    let activeTab = 'dash';
+    let posCategory = 'all';
+    let payMode = 'cash';
+    let cart = {};
+    let lastReceiptText = '';
+    let lastReceiptPhone = '';
+
+    const I18N = {
+      fr: {
+        tab_dash: 'Tableau', tab_pos: 'Vente Rapide', tab_pos_short: 'Caisse', tab_stock: 'Stock', tab_debts: 'Dettes', tab_close: 'Clôture',
+        kpi_sales: 'Ventes du Jour', kpi_profit: 'Bénéfice Net', kpi_intake: 'Encaissé (Cash / OM)', kpi_debts: 'Dettes Clients',
+        btn_view: 'Voir', qa_sale: 'Nouvelle Vente', qa_exp: 'Noter Dépense', qa_report: 'Rapport Patron',
+        recent_title: 'Activité du Jour', see_close: 'Clôture →', cart_title: 'Panier Actuel', btn_clear: 'Vider',
+        lbl_total: 'TOTAL À PAYER', pay_cash: 'Espèces', pay_credit: 'À Crédit', lbl_pick_debtor: 'Client à Crédit (Dette)',
+        lbl_stock_val: 'Valeur du Stock (Vente)', lbl_stock_count: 'Produits en Stock', btn_add_prod: '+ Produit',
+        lbl_total_owed: 'Total Dettes à Recouvrer', btn_add_debt: '+ Nouvelle Dette', close_title: 'Clôture & Rapport au Patron',
+        close_sub: 'Envoyez le bilan complet de la journée sur WhatsApp en 1 clic.', btn_send_boss: 'Envoyer le Rapport du Jour sur WhatsApp →',
+        exp_title: 'Dépenses du Jour', btn_add_exp: '+ Dépense', set_title: 'Paramètres de la Boutique',
+        lbl_shop_name: 'Nom de la Boutique', lbl_shop_city: 'Quartier / Ville', lbl_boss_phone: 'WhatsApp du Patron',
+        btn_save_set: 'Enregistrer les Paramètres', data_title: 'Export & Sauvegarde', btn_reset_demo: 'Recharger Démo',
+        btn_start_blank: 'Vider & Ma Boutique', lbl_prod_name: 'Nom du produit *', lbl_prod_cat: 'Catégorie',
+        lbl_buy_price: "Prix d'achat (FCFA) *", lbl_sell_price: 'Prix de vente (FCFA) *', lbl_qty: 'Stock Actuel *',
+        lbl_min: 'Alerte Stock Min', btn_save: 'Enregistrer', lbl_amount_paid: 'Montant reçu (FCFA) *', lbl_method: 'Mode de paiement',
+        btn_confirm_pay: "Confirmer l'Encaissement", lbl_cust_name: 'Nom du Client *', lbl_cust_phone: 'Téléphone WhatsApp *',
+        lbl_debt_amt: 'Montant dû (FCFA) *', lbl_note: 'Motif / Articles', lbl_exp_desc: 'Description *', lbl_exp_amt: 'Montant (FCFA) *',
+        rcpt_title: 'Vente Enregistrée', btn_send_rcpt: 'Partager le Reçu sur WhatsApp →', btn_done: 'Fermer'
+      },
+      en: {
+        tab_dash: 'Dashboard', tab_pos: 'Quick Sale', tab_pos_short: 'POS', tab_stock: 'Stock', tab_debts: 'Debts', tab_close: 'Closing',
+        kpi_sales: "Today's Sales", kpi_profit: 'Net Profit', kpi_intake: 'Collected (Cash / OM)', kpi_debts: 'Customer Debts',
+        btn_view: 'View', qa_sale: 'New Sale', qa_exp: 'Add Expense', qa_report: 'Boss Report',
+        recent_title: "Today's Activity", see_close: 'Closing →', cart_title: 'Current Cart', btn_clear: 'Clear',
+        lbl_total: 'TOTAL DUE', pay_cash: 'Cash', pay_credit: 'Credit (Debt)', lbl_pick_debtor: 'Credit Customer (Debt)',
+        lbl_stock_val: 'Stock Value (Retail)', lbl_stock_count: 'Products in Stock', btn_add_prod: '+ Product',
+        lbl_total_owed: 'Total Unpaid Debts', btn_add_debt: '+ New Debt', close_title: 'Daily Closing & Boss Report',
+        close_sub: "Send today's complete profit, stock & cash summary to WhatsApp in 1 tap.", btn_send_boss: 'Send Daily Report on WhatsApp →',
+        exp_title: "Today's Expenses", btn_add_exp: '+ Expense', set_title: 'Shop Settings',
+        lbl_shop_name: 'Shop Name', lbl_shop_city: 'Neighborhood / City', lbl_boss_phone: "Owner's WhatsApp",
+        btn_save_set: 'Save Settings', data_title: 'Export & Backup', btn_reset_demo: 'Reload Demo',
+        btn_start_blank: 'Clear & Start My Shop', lbl_prod_name: 'Product Name *', lbl_prod_cat: 'Category',
+        lbl_buy_price: 'Buy Cost (FCFA) *', lbl_sell_price: 'Sell Price (FCFA) *', lbl_qty: 'Current Stock *',
+        lbl_min: 'Low-Stock Alert', btn_save: 'Save', lbl_amount_paid: 'Amount Received (FCFA) *', lbl_method: 'Payment Method',
+        btn_confirm_pay: 'Confirm Payment', lbl_cust_name: 'Customer Name *', lbl_cust_phone: 'WhatsApp Phone *',
+        lbl_debt_amt: 'Amount Owed (FCFA) *', lbl_note: 'Reason / Items', lbl_exp_desc: 'Description *', lbl_exp_amt: 'Amount (FCFA) *',
+        rcpt_title: 'Sale Recorded', btn_send_rcpt: 'Share Receipt on WhatsApp →', btn_done: 'Close'
+      }
+    };
+
+    function todayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function fmtFcfa(n) {
+      return Number(n || 0).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' FCFA';
+    }
+
+    function createDemoState() {
+      const today = todayIso();
+      return {
+        settings: {
+          shopName: 'Boutique Étoile',
+          city: 'Bastos, Yaoundé',
+          bossPhone: '237698945916'
+        },
+        products: [
+          { id: 'p1', name: 'Pack Eau Tangui 1.5L (6x)', cat: 'Boissons', buy: 1900, sell: 2500, stock: 18, min: 5 },
+          { id: 'p2', name: 'Huile Mayor 1L', cat: 'Alimentation', buy: 1200, sell: 1500, stock: 4, min: 6 },
+          { id: 'p3', name: 'Sac Riz Parfumé 5kg', cat: 'Alimentation', buy: 3800, sell: 4500, stock: 12, min: 4 },
+          { id: 'p4', name: 'Lait Nido 400g', cat: 'Alimentation', buy: 2400, sell: 3000, stock: 3, min: 5 },
+          { id: 'p5', name: 'Crème Nivea Soft 200ml', cat: 'Cosmétiques', buy: 2600, sell: 3500, stock: 9, min: 3 },
+          { id: 'p6', name: 'Chargeur Rapide USB-C 25W', cat: 'Accessoires', buy: 3500, sell: 6000, stock: 7, min: 3 },
+          { id: 'p7', name: 'Casier Bière 33 Export (12x)', cat: 'Boissons', buy: 6600, sell: 8400, stock: 6, min: 3 },
+          { id: 'p8', name: 'Parfum Corporel Luxe 100ml', cat: 'Cosmétiques', buy: 4500, sell: 7000, stock: 2, min: 3 }
+        ],
+        sales: [
+          {
+            id: 's1', date: today, time: '09:15', payment: 'cash', client: 'Client Comptoir',
+            items: [{ name: 'Sac Riz Parfumé 5kg', qty: 2, sell: 4500, buy: 3800 }],
+            total: 9000, cost: 7600, profit: 1400
+          },
+          {
+            id: 's2', date: today, time: '11:40', payment: 'om', client: 'Mme Clarisse',
+            items: [{ name: 'Chargeur Rapide USB-C 25W', qty: 1, sell: 6000, buy: 3500 }, { name: 'Crème Nivea Soft 200ml', qty: 1, sell: 3500, buy: 2600 }],
+            total: 9500, cost: 6100, profit: 3400
+          }
+        ],
+        expenses: [
+          { id: 'e1', date: today, time: '08:30', desc: 'Transport approvisionnement marché', amount: 1500 }
+        ],
+        debtors: [
+          {
+            id: 'd1', name: 'M. Franck Ndongo', phone: '237691223344', balance: 12500,
+            history: [
+              { date: today, type: 'credit', amount: 15000, note: 'Casier 33 Export + Huile Mayor' },
+              { date: today, type: 'repay', method: 'om', amount: 2500, note: 'Acompte Orange Money' }
+            ]
+          },
+          {
+            id: 'd2', name: 'Mme Mireille Fotso', phone: '237698554433', balance: 7000,
+            history: [
+              { date: today, type: 'credit', amount: 7000, note: 'Parfum Corporel Luxe 100ml' }
+            ]
+          }
+        ],
+        repayments: [
+          { id: 'r1', date: today, time: '10:20', debtorName: 'M. Franck Ndongo', method: 'om', amount: 2500 }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const demo = createDemoState();
+      saveState(demo);
+      return demo;
+    }
+
+    function saveState(s) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    let state = loadState();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function openWhatsApp(phone, message) {
+      let clean = String(phone || '').replace(/[^0-9]/g, '');
+      if (clean.length === 9 && clean.startsWith('6')) clean = '237' + clean;
+      const url = clean
+        ? `https://wa.me/${clean}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = url;
+      } else {
+        const w = window.open(url, '_blank');
+        if (!w) window.location.href = url;
+      }
+    }
+
+    function toggleTheme() {
+      const cur = document.body.getAttribute('data-theme') || 'dark';
+      document.body.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      document.getElementById('btnLang').textContent = lang === 'fr' ? 'EN' : 'FR';
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.b-tab, .d-tab').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.add('open'); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+
+    // ================= METRICS CALCULATION =================
+    function getTodayMetrics() {
+      const t = todayIso();
+      const tSales = state.sales.filter(s => s.date === t);
+      const tExp = state.expenses.filter(e => e.date === t);
+      const tRepays = (state.repayments || []).filter(r => r.date === t);
+
+      const salesTotal = tSales.reduce((a, b) => a + b.total, 0);
+      const grossProfit = tSales.reduce((a, b) => a + b.profit, 0);
+      const expTotal = tExp.reduce((a, b) => a + b.amount, 0);
+      const netProfit = grossProfit - expTotal;
+
+      const cashSales = tSales.filter(s => s.payment === 'cash').reduce((a, b) => a + b.total, 0);
+      const omSales = tSales.filter(s => s.payment === 'om').reduce((a, b) => a + b.total, 0);
+      const creditSales = tSales.filter(s => s.payment === 'credit').reduce((a, b) => a + b.total, 0);
+
+      const cashRepay = tRepays.filter(r => r.method === 'cash').reduce((a, b) => a + b.amount, 0);
+      const omRepay = tRepays.filter(r => r.method === 'om').reduce((a, b) => a + b.amount, 0);
+
+      const totalCash = cashSales + cashRepay;
+      const totalOm = omSales + omRepay;
+      const totalDebts = state.debtors.reduce((a, b) => a + Math.max(0, b.balance), 0);
+      const activeDebtors = state.debtors.filter(d => d.balance > 0);
+      const lowStock = state.products.filter(p => p.stock <= p.min);
+
+      return {
+        tSales, tExp, tRepays, salesTotal, grossProfit, expTotal, netProfit,
+        totalCash, totalOm, creditSales, totalDebts, activeDebtors, lowStock,
+        repayTotal: cashRepay + omRepay
+      };
+    }
+
+    // ================= RENDER DASHBOARD =================
+    function renderDashboard() {
+      const m = getTodayMetrics();
+      document.getElementById('hdrShopName').textContent = state.settings.shopName || 'Ma Boutique';
+      document.getElementById('hdrShopMeta').textContent = `${state.settings.city || 'Yaoundé'} • ${lang === 'fr' ? 'Hors-ligne OK' : 'Offline Ready'}`;
+
+      document.getElementById('kpiSales').textContent = fmtFcfa(m.salesTotal);
+      document.getElementById('kpiSalesCount').textContent = `${m.tSales.length} ${lang === 'fr' ? 'ventes' : 'sales'}`;
+      document.getElementById('kpiProfit').textContent = fmtFcfa(m.netProfit);
+      document.getElementById('kpiProfit').className = 'kpi-val num ' + (m.netProfit >= 0 ? 'c-green' : 'c-red');
+      document.getElementById('kpiExpSub').textContent = `${lang === 'fr' ? 'Dépenses' : 'Expenses'}: ${fmtFcfa(m.expTotal)}`;
+      document.getElementById('kpiIntake').textContent = fmtFcfa(m.totalCash + m.totalOm);
+      document.getElementById('kpiSplit').textContent = `Cash: ${m.totalCash.toLocaleString('fr-FR')} • OM: ${m.totalOm.toLocaleString('fr-FR')}`;
+      document.getElementById('kpiDebts').textContent = fmtFcfa(m.totalDebts);
+      document.getElementById('kpiDebtorsCount').textContent = `${m.activeDebtors.length} ${lang === 'fr' ? 'clients' : 'customers'}`;
+
+      // Low Stock Strip & Nav Badge
+      const strip = document.getElementById('lowStockStrip');
+      const lowBadge = document.getElementById('navLowBadge');
+      if (m.lowStock.length > 0) {
+        strip.classList.remove('hidden');
+        document.getElementById('lowStockTitle').textContent = `${m.lowStock.length} ${lang === 'fr' ? 'produit(s) en stock faible' : 'low-stock item(s)'}`;
+        document.getElementById('lowStockNames').textContent = m.lowStock.map(p => `${p.name} (${p.stock})`).join(' • ');
+        lowBadge.textContent = m.lowStock.length;
+        lowBadge.style.display = 'flex';
+      } else {
+        strip.classList.add('hidden');
+        lowBadge.style.display = 'none';
+      }
+
+      // Recent Activity Feed
+      const feed = document.getElementById('recentFeed');
+      const entries = [
+        ...m.tSales.map(s => ({ kind: 'sale', time: s.time, data: s })),
+        ...m.tRepays.map(r => ({ kind: 'repay', time: r.time, data: r })),
+        ...m.tExp.map(e => ({ kind: 'exp', time: e.time, data: e }))
+      ].sort((a, b) => (b.time || '').localeCompare(a.time || ''));
+
+      if (entries.length === 0) {
+        feed.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">${lang === 'fr' ? "Aucune opération aujourd'hui. Appuyez sur « Nouvelle Vente » pour commencer." : 'No activity today yet. Tap "New Sale" to record your first sale.'}</div>`;
+        return;
+      }
+
+      feed.innerHTML = entries.map(ent => {
+        if (ent.kind === 'sale') {
+          const s = ent.data;
+          const badge = s.payment === 'cash'
+            ? `<span class="tag tag-green">${lang === 'fr' ? 'Espèces' : 'Cash'}</span>`
+            : (s.payment === 'om' ? `<span class="tag tag-orange">Orange Money</span>` : `<span class="tag tag-red">${lang === 'fr' ? 'Crédit' : 'Credit'}</span>`);
+          const summary = s.items.map(i => `${i.qty}x ${i.name}`).join(', ');
+          return `
+            <div class="row-card">
+              <div class="row-top">
+                <div>
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <strong style="font-size:13.5px;">${s.client || (lang === 'fr' ? 'Client' : 'Customer')}</strong>
+                    ${badge}
+                    <span style="font-size:11px; color:var(--muted);">${s.time}</span>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-2); margin-top:4px;">${summary}</div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <strong class="num c-accent" style="font-size:14px;">+${fmtFcfa(s.total)}</strong>
+                  <div class="num c-green" style="font-size:11px; font-weight:700;">+${fmtFcfa(s.profit)}</div>
+                </div>
+              </div>
+            </div>`;
+        }
+        if (ent.kind === 'repay') {
+          const r = ent.data;
+          return `
+            <div class="row-card">
+              <div class="row-top">
+                <div>
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <strong style="font-size:13.5px;">${r.debtorName}</strong>
+                    <span class="tag tag-green">${lang === 'fr' ? 'Remboursement' : 'Debt Paid'}</span>
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:3px;">${r.method === 'om' ? 'Orange Money' : (lang === 'fr' ? 'Espèces' : 'Cash')} • ${r.time}</div>
+                </div>
+                <strong class="num c-green" style="font-size:14px;">+${fmtFcfa(r.amount)}</strong>
+              </div>
+            </div>`;
+        }
+        const e = ent.data;
+        return `
+          <div class="row-card">
+            <div class="row-top">
+              <div>
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <strong style="font-size:13.5px;">${e.desc}</strong>
+                  <span class="tag tag-red">${lang === 'fr' ? 'Dépense' : 'Expense'}</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted); margin-top:3px;">${e.time}</div>
+              </div>
+              <strong class="num c-red" style="font-size:14px;">−${fmtFcfa(e.amount)}</strong>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ================= RENDER POS (QUICK SALE) =================
+    function renderPos() {
+      const q = (document.getElementById('posSearch')?.value || '').trim().toLowerCase();
+      const cats = ['all', ...Array.from(new Set(state.products.map(p => p.cat || 'Autres')))];
+      document.getElementById('posCats').innerHTML = cats.map(c => `
+        <button type="button" class="pill ${posCategory === c ? 'active' : ''}" onclick="setPosCat('${c.replace(/'/g, "\\'")}')">
+          ${c === 'all' ? (lang === 'fr' ? 'Tout' : 'All') : c}
+        </button>`).join('');
+
+      const list = state.products.filter(p => {
+        const matchCat = posCategory === 'all' || (p.cat || 'Autres') === posCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.cat || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('posGrid').innerHTML = list.length === 0
+        ? `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:13px;">${lang === 'fr' ? 'Aucun produit trouvé.' : 'No products found.'}</div>`
+        : list.map(p => {
+            const inCart = cart[p.id] || 0;
+            const out = p.stock <= 0;
+            return `
+              <button type="button" class="prod-tile ${inCart > 0 ? 'in-cart' : ''} ${out ? 'out' : ''}" onclick="${out ? '' : `addToCart('${p.id}')`}">
+                ${inCart > 0 ? `<span class="cart-count-tag">${inCart}</span>` : ''}
+                <div>
+                  <div class="prod-cat">${p.cat || 'Général'}</div>
+                  <div class="prod-name">${p.name}</div>
+                </div>
+                <div class="prod-foot">
+                  <span class="prod-price num">${fmtFcfa(p.sell)}</span>
+                  <span class="stock-badge ${p.stock <= p.min ? 'low' : ''}">${p.stock} ${lang === 'fr' ? 'en stock' : 'left'}</span>
+                </div>
+              </button>`;
+          }).join('');
+
+      renderCart();
+    }
+
+    function setPosCat(cat) { posCategory = cat; renderPos(); }
+
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return;
+      const next = (cart[id] || 0) + 1;
+      if (next > p.stock) {
+        showToast(lang === 'fr' ? `Stock maximum atteint (${p.stock})` : `Max stock reached (${p.stock})`);
+        return;
+      }
+      cart[id] = next;
+      renderPos();
+    }
+
+    function stepCart(id, delta) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else if (next <= p.stock) cart[id] = next;
+      renderPos();
+    }
+
+    function clearCart() { cart = {}; renderPos(); }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      const ids = Object.keys(cart);
+      let total = 0;
+      let count = 0;
+      if (ids.length === 0) {
+        box.innerHTML = `<div style="padding:14px 0; text-align:center; color:var(--muted); font-size:12.5px;">${lang === 'fr' ? 'Touchez un produit pour l’ajouter au panier.' : 'Tap any product to add it to the cart.'}</div>`;
+      } else {
+        box.innerHTML = ids.map(id => {
+          const p = state.products.find(x => x.id === id);
+          if (!p) return '';
+          const q = cart[id];
+          const sub = p.sell * q;
+          total += sub;
+          count += q;
+          return `
+            <div class="cart-item">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700;">${p.name}</div>
+                <div class="num" style="font-size:11.5px; color:var(--muted);">${fmtFcfa(p.sell)} × ${q} = <strong style="color:var(--text);">${fmtFcfa(sub)}</strong></div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepCart('${id}', -1)">−</button>
+                <span class="num" style="font-size:13px; font-weight:800; min-width:18px; text-align:center;">${q}</span>
+                <button type="button" class="step-btn" onclick="stepCart('${id}', 1)">+</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      document.getElementById('cartTotal').textContent = fmtFcfa(total);
+      document.getElementById('btnCompleteSale').textContent = `${lang === 'fr' ? 'Valider la Vente' : 'Complete Sale'} (${fmtFcfa(total)})`;
+      const badge = document.getElementById('navCartBadge');
+      if (count > 0) { badge.textContent = count; badge.style.display = 'flex'; }
+      else badge.style.display = 'none';
+
+      // Populate Debtor Selector for Credit Mode
+      const sel = document.getElementById('creditCustomerSelect');
+      const curVal = sel.value;
+      sel.innerHTML = `<option value="__new__">${lang === 'fr' ? '+ Nouveau client à crédit...' : '+ New credit customer...'}</option>` +
+        state.debtors.map(d => `<option value="${d.id}">${d.name} (${fmtFcfa(d.balance)})</option>`).join('');
+      if (curVal && Array.from(sel.options).some(o => o.value === curVal)) sel.value = curVal;
+      toggleNewDebtorInputs();
+    }
+
+    function setPayMode(mode) {
+      payMode = mode;
+      document.getElementById('payBtn-cash').className = 'pay-opt ' + (mode === 'cash' ? 'active-cash' : '');
+      document.getElementById('payBtn-om').className = 'pay-opt ' + (mode === 'om' ? 'active-om' : '');
+      document.getElementById('payBtn-credit').className = 'pay-opt ' + (mode === 'credit' ? 'active-credit' : '');
+      document.getElementById('creditBox').classList.toggle('hidden', mode !== 'credit');
+      document.getElementById('cashClientBox').classList.toggle('hidden', mode === 'credit');
+    }
+
+    function toggleNewDebtorInputs() {
+      const isNew = document.getElementById('creditCustomerSelect').value === '__new__';
+      document.getElementById('newDebtorFields').classList.toggle('hidden', !isNew);
+    }
+
+    function completeSale() {
+      const ids = Object.keys(cart);
+      if (ids.length === 0) {
+        showToast(lang === 'fr' ? 'Ajoutez au moins un produit' : 'Add at least one product');
+        return;
+      }
+
+      let total = 0, cost = 0;
+      const items = [];
+      for (const id of ids) {
+        const p = state.products.find(x => x.id === id);
+        const q = cart[id];
+        if (!p || q > p.stock) {
+          showToast(lang === 'fr' ? 'Stock insuffisant' : 'Insufficient stock');
+          return;
+        }
+        total += p.sell * q;
+        cost += p.buy * q;
+        items.push({ name: p.name, qty: q, sell: p.sell, buy: p.buy });
+      }
+
+      let clientName = (document.getElementById('posClientName').value || '').trim() || (lang === 'fr' ? 'Client Comptoir' : 'Walk-in Customer');
+      let clientPhone = '';
+      const today = todayIso();
+      const nowTime = new Date().toTimeString().slice(0, 5);
+
+      if (payMode === 'credit') {
+        const pick = document.getElementById('creditCustomerSelect').value;
+        let debtor = null;
+        if (pick === '__new__') {
+          const n = document.getElementById('newDebtorName').value.trim();
+          const ph = document.getElementById('newDebtorPhone').value.trim();
+          if (!n) {
+            showToast(lang === 'fr' ? 'Entrez le nom du client à crédit' : 'Enter the credit customer name');
+            return;
+          }
+          debtor = { id: 'd' + Date.now(), name: n, phone: ph, balance: 0, history: [] };
+          state.debtors.unshift(debtor);
+          document.getElementById('newDebtorName').value = '';
+          document.getElementById('newDebtorPhone').value = '';
+        } else {
+          debtor = state.debtors.find(d => d.id === pick);
+        }
+        debtor.balance += total;
+        debtor.history.unshift({
+          date: today, type: 'credit', amount: total,
+          note: items.map(i => `${i.qty}x ${i.name}`).join(', ')
+        });
+        clientName = debtor.name;
+        clientPhone = debtor.phone;
+      }
+
+      // Deduct stock
+      ids.forEach(id => {
+        const p = state.products.find(x => x.id === id);
+        if (p) p.stock = Math.max(0, p.stock - cart[id]);
+      });
+
+      const sale = {
+        id: 's' + Date.now(), date: today, time: nowTime,
+        payment: payMode, client: clientName, items,
+        total, cost, profit: total - cost
+      };
+      state.sales.unshift(sale);
+      saveState(state);
+
+      // Build clean Digital Receipt
+      const payLabel = payMode === 'cash' ? (lang === 'fr' ? 'Espèces' : 'Cash') : (payMode === 'om' ? 'Orange Money' : (lang === 'fr' ? 'À Crédit (Dette)' : 'On Credit (Debt)'));
+      const lines = items.map(i => `• ${i.qty}x ${i.name} — ${fmtFcfa(i.sell * i.qty)}`).join('\n');
+      lastReceiptText = `REÇU DE VENTE — ${state.settings.shopName.toUpperCase()}\n${state.settings.city} | ${today} ${nowTime}\n━━━━━━━━━━━━━━━━━━\nClient : ${clientName}\n${lines}\n━━━━━━━━━━━━━━━━━━\nTOTAL : ${fmtFcfa(total)}\nPaiement : ${payLabel}\n\nMerci pour votre confiance !`;
+      lastReceiptPhone = clientPhone;
+
+      cart = {};
+      document.getElementById('posClientName').value = '';
+      document.getElementById('receiptPreview').textContent = lastReceiptText;
+      openModal('modalReceipt');
+      renderAll();
+    }
+
+    function sendLastReceiptWhatsApp() {
+      openWhatsApp(lastReceiptPhone, lastReceiptText);
+    }
+
+    // ================= RENDER STOCK =================
+    function renderStock() {
+      const q = (document.getElementById('stockSearch')?.value || '').trim().toLowerCase();
+      const sellVal = state.products.reduce((a, p) => a + (p.sell * p.stock), 0);
+      const buyVal = state.products.reduce((a, p) => a + (p.buy * p.stock), 0);
+      const low = state.products.filter(p => p.stock <= p.min).length;
+
+      document.getElementById('stockTotalValue').textContent = fmtFcfa(sellVal);
+      document.getElementById('stockCostValue').textContent = `${lang === 'fr' ? 'Coût achat' : 'Cost'}: ${fmtFcfa(buyVal)}`;
+      document.getElementById('stockProdCount').textContent = state.products.length;
+      document.getElementById('stockLowCount').textContent = `${low} ${lang === 'fr' ? 'en alerte' : 'low stock'}`;
+
+      const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.cat || '').toLowerCase().includes(q));
+      document.getElementById('stockList').innerHTML = list.length === 0
+        ? `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">${lang === 'fr' ? 'Aucun produit.' : 'No products yet.'}</div>`
+        : list.map(p => {
+            const margin = p.sell - p.buy;
+            const isLow = p.stock <= p.min;
+            return `
+              <div class="row-card">
+                <div class="row-top">
+                  <div>
+                    <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--muted);">${p.cat || 'Général'}</div>
+                    <strong style="font-size:14.5px;">${p.name}</strong>
+                    <div class="num" style="font-size:12px; color:var(--text-2); margin-top:4px;">
+                      ${lang === 'fr' ? 'Achat' : 'Buy'}: ${fmtFcfa(p.buy)} &bull; ${lang === 'fr' ? 'Vente' : 'Sell'}: <strong style="color:var(--accent);">${fmtFcfa(p.sell)}</strong>
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="tag ${isLow ? 'tag-red' : 'tag-green'} num">${p.stock} ${lang === 'fr' ? 'en stock' : 'in stock'}</span>
+                    <div class="num c-green" style="font-size:11px; font-weight:700; margin-top:5px;">+${fmtFcfa(margin)} / u</div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickRestock('${p.id}')">+ ${lang === 'fr' ? 'Réapprovisionner' : 'Restock'}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openProductModal('${p.id}')">${lang === 'fr' ? 'Modifier' : 'Edit'}</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">${lang === 'fr' ? 'Supprimer' : 'Delete'}</button>
+                </div>
+              </div>`;
+          }).join('');
+    }
+
+    function openProductModal(editId) {
+      const p = editId ? state.products.find(x => x.id === editId) : null;
+      document.getElementById('prodModalTitle').textContent = p
+        ? (lang === 'fr' ? 'Modifier le Produit' : 'Edit Product')
+        : (lang === 'fr' ? 'Nouveau Produit' : 'New Product');
+      document.getElementById('pmId').value = p ? p.id : '';
+      document.getElementById('pmName').value = p ? p.name : '';
+      document.getElementById('pmCat').value = p ? p.cat : 'Alimentation';
+      document.getElementById('pmBuy').value = p ? p.buy : '';
+      document.getElementById('pmSell').value = p ? p.sell : '';
+      document.getElementById('pmStock').value = p ? p.stock : '';
+      document.getElementById('pmMin').value = p ? p.min : 5;
+      openModal('modalProduct');
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('pmId').value;
+      const name = document.getElementById('pmName').value.trim();
+      const cat = document.getElementById('pmCat').value.trim() || 'Général';
+      const buy = Math.max(0, Number(document.getElementById('pmBuy').value || 0));
+      const sell = Math.max(0, Number(document.getElementById('pmSell').value || 0));
+      const stock = Math.max(0, Number(document.getElementById('pmStock').value || 0));
+      const min = Math.max(0, Number(document.getElementById('pmMin').value || 3));
+      if (!name || sell <= 0) {
+        showToast(lang === 'fr' ? 'Nom et prix de vente requis' : 'Name and sell price required');
+        return;
+      }
+      if (id) {
+        const p = state.products.find(x => x.id === id);
+        if (p) Object.assign(p, { name, cat, buy, sell, stock, min });
+      } else {
+        state.products.unshift({ id: 'p' + Date.now(), name, cat, buy, sell, stock, min });
+      }
+      saveState(state);
+      closeModal('modalProduct');
+      showToast(lang === 'fr' ? 'Produit enregistré' : 'Product saved');
+      renderAll();
+    }
+
+    function quickRestock(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const add = Number(prompt(`${lang === 'fr' ? 'Quantité ajoutée au stock pour' : 'Add stock quantity for'} "${p.name}" :`, '10'));
+      if (add > 0) {
+        p.stock += add;
+        saveState(state);
+        showToast(`+${add} ${p.name}`);
+        renderAll();
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!confirm(lang === 'fr' ? 'Supprimer ce produit ?' : 'Delete this product?')) return;
+      state.products = state.products.filter(x => x.id !== id);
+      delete cart[id];
+      saveState(state);
+      renderAll();
+    }
+
+    // ================= RENDER DEBTS =================
+    function renderDebts() {
+      const total = state.debtors.reduce((a, d) => a + Math.max(0, d.balance), 0);
+      document.getElementById('debtsHeaderTotal').textContent = fmtFcfa(total);
+
+      const list = [...state.debtors].sort((a, b) => b.balance - a.balance);
+      document.getElementById('debtList').innerHTML = list.length === 0
+        ? `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">${lang === 'fr' ? 'Aucune dette client enregistrée.' : 'No customer debts recorded.'}</div>`
+        : list.map(d => {
+            const paid = d.balance <= 0;
+            const histHtml = (d.history || []).slice(0, 4).map(h => `
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); padding:3px 0;">
+                <span>${h.date} • ${h.note || ''}</span>
+                <strong class="num ${h.type === 'repay' ? 'c-green' : 'c-red'}">${h.type === 'repay' ? '−' : '+'}${fmtFcfa(h.amount)}</strong>
+              </div>`).join('');
+            return `
+              <div class="row-card">
+                <div class="row-top">
+                  <div>
+                    <strong style="font-size:15px;">${d.name}</strong>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">${d.phone || (lang === 'fr' ? 'Pas de numéro' : 'No phone')}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="tag ${paid ? 'tag-green' : 'tag-red'} num" style="font-size:13px;">
+                      ${paid ? (lang === 'fr' ? 'Soldé' : 'Paid') : fmtFcfa(d.balance)}
+                    </span>
+                  </div>
+                </div>
+                ${histHtml ? `<div style="border-top:1px dashed var(--border); padding-top:6px;">${histHtml}</div>` : ''}
+                ${!paid ? `
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openRepayModal('${d.id}')">${lang === 'fr' ? 'Encaisser' : 'Record Payment'}</button>
+                    <button type="button" class="btn btn-wa btn-sm" onclick="sendDebtReminder('${d.id}')">${lang === 'fr' ? 'Rappel WhatsApp' : 'WhatsApp Reminder'}</button>
+                  </div>` : ''}
+              </div>`;
+          }).join('');
+    }
+
+    function openRepayModal(debtorId) {
+      const d = state.debtors.find(x => x.id === debtorId);
+      if (!d) return;
+      document.getElementById('rpDebtorId').value = d.id;
+      document.getElementById('repayTitle').textContent = `${lang === 'fr' ? 'Encaisser' : 'Payment'} — ${d.name}`;
+      document.getElementById('rpSummary').innerHTML = `${lang === 'fr' ? 'Solde actuel dû :' : 'Current balance owed:'} <strong class="c-red num">${fmtFcfa(d.balance)}</strong>`;
+      document.getElementById('rpAmount').value = d.balance;
+      openModal('modalRepay');
+    }
+
+    function confirmRepayment() {
+      const id = document.getElementById('rpDebtorId').value;
+      const amt = Math.max(0, Number(document.getElementById('rpAmount').value || 0));
+      const method = document.getElementById('rpMethod').value;
+      const d = state.debtors.find(x => x.id === id);
+      if (!d || amt <= 0) return;
+
+      const applied = Math.min(amt, d.balance);
+      d.balance = Math.max(0, d.balance - applied);
+      const today = todayIso();
+      const nowTime = new Date().toTimeString().slice(0, 5);
+      d.history.unshift({
+        date: today, type: 'repay', method, amount: applied,
+        note: method === 'om' ? 'Paiement Orange Money' : (lang === 'fr' ? 'Paiement Espèces' : 'Cash Payment')
+      });
+      if (!state.repayments) state.repayments = [];
+      state.repayments.unshift({ id: 'r' + Date.now(), date: today, time: nowTime, debtorName: d.name, method, amount: applied });
+      saveState(state);
+      closeModal('modalRepay');
+      showToast(`${lang === 'fr' ? 'Encaissé :' : 'Recorded:'} ${fmtFcfa(applied)}`);
+      renderAll();
+    }
+
+    function sendDebtReminder(debtorId) {
+      const d = state.debtors.find(x => x.id === debtorId);
+      if (!d) return;
+      const msg = lang === 'fr'
+        ? `Bonjour ${d.name},\n\nPetit rappel amical de *${state.settings.shopName}* (${state.settings.city}) concernant votre solde en cours de *${fmtFcfa(d.balance)}*.\n\nVous pouvez régler en espèces à la boutique ou par *Orange Money*.\nMerci pour votre confiance !`
+        : `Hello ${d.name},\n\nFriendly reminder from *${state.settings.shopName}* (${state.settings.city}) regarding your open balance of *${fmtFcfa(d.balance)}*.\n\nYou may settle in cash at the shop or via *Orange Money*.\nThank you!`;
+      openWhatsApp(d.phone, msg);
+    }
+
+    function openAddDebtModal() {
+      document.getElementById('adName').value = '';
+      document.getElementById('adPhone').value = '';
+      document.getElementById('adAmount').value = '';
+      document.getElementById('adNote').value = '';
+      openModal('modalAddDebt');
+    }
+
+    function saveStandaloneDebt() {
+      const name = document.getElementById('adName').value.trim();
+      const phone = document.getElementById('adPhone').value.trim();
+      const amount = Math.max(0, Number(document.getElementById('adAmount').value || 0));
+      const note = document.getElementById('adNote').value.trim() || (lang === 'fr' ? 'Crédit boutique' : 'Shop credit');
+      if (!name || amount <= 0) {
+        showToast(lang === 'fr' ? 'Nom et montant requis' : 'Name and amount required');
+        return;
+      }
+      state.debtors.unshift({
+        id: 'd' + Date.now(), name, phone, balance: amount,
+        history: [{ date: todayIso(), type: 'credit', amount, note }]
+      });
+      saveState(state);
+      closeModal('modalAddDebt');
+      showToast(lang === 'fr' ? 'Dette enregistrée' : 'Debt added');
+      renderAll();
+    }
+
+    // ================= EXPENSES, CLOSING & SETTINGS =================
+    function openExpenseModal() {
+      document.getElementById('exDesc').value = '';
+      document.getElementById('exAmount').value = '';
+      openModal('modalExpense');
+    }
+
+    function saveExpense() {
+      const desc = document.getElementById('exDesc').value.trim();
+      const amount = Math.max(0, Number(document.getElementById('exAmount').value || 0));
+      if (!desc || amount <= 0) return;
+      state.expenses.unshift({
+        id: 'e' + Date.now(), date: todayIso(), time: new Date().toTimeString().slice(0, 5), desc, amount
+      });
+      saveState(state);
+      closeModal('modalExpense');
+      showToast(lang === 'fr' ? 'Dépense enregistrée' : 'Expense saved');
+      renderAll();
+    }
+
+    function buildBossReportText() {
+      const m = getTodayMetrics();
+      const lowLines = m.lowStock.length > 0
+        ? m.lowStock.map(p => `  - ${p.name}: ${p.stock} restant(s)`).join('\n')
+        : (lang === 'fr' ? '  Aucun produit en rupture' : '  All stock levels healthy');
+
+      return lang === 'fr'
+        ? `RAPPORT JOURNALIER — ${state.settings.shopName.toUpperCase()}\nDate : ${todayIso()} | ${state.settings.city}\n━━━━━━━━━━━━━━━━━━\n• Ventes du jour (${m.tSales.length}) : ${fmtFcfa(m.salesTotal)}\n• Encaissé Espèces : ${fmtFcfa(m.totalCash)}\n• Encaissé Orange Money : ${fmtFcfa(m.totalOm)}\n• Ventes à Crédit : ${fmtFcfa(m.creditSales)}\n• Dettes recouvrées : ${fmtFcfa(m.repayTotal)}\n• Dépenses du jour : ${fmtFcfa(m.expTotal)}\n━━━━━━━━━━━━━━━━━━\nBÉNÉFICE NET DU JOUR : ${fmtFcfa(m.netProfit)}\nTotal Dettes Clients : ${fmtFcfa(m.totalDebts)}\n\nAlertes Stock Faible :\n${lowLines}\n\n— Caisse Pro par CHRIS TECH`
+        : `DAILY CLOSING REPORT — ${state.settings.shopName.toUpperCase()}\nDate: ${todayIso()} | ${state.settings.city}\n━━━━━━━━━━━━━━━━━━\n• Total Sales (${m.tSales.length}): ${fmtFcfa(m.salesTotal)}\n• Cash Collected: ${fmtFcfa(m.totalCash)}\n• Orange Money Collected: ${fmtFcfa(m.totalOm)}\n• Credit Sales: ${fmtFcfa(m.creditSales)}\n• Debts Collected: ${fmtFcfa(m.repayTotal)}\n• Today's Expenses: ${fmtFcfa(m.expTotal)}\n━━━━━━━━━━━━━━━━━━\nTODAY'S NET PROFIT: ${fmtFcfa(m.netProfit)}\nTotal Unpaid Debts: ${fmtFcfa(m.totalDebts)}\n\nLow-Stock Alerts:\n${lowLines}\n\n— Caisse Pro by CHRIS TECH`;
+    }
+
+    function sendBossWhatsAppReport() {
+      openWhatsApp(state.settings.bossPhone, buildBossReportText());
+    }
+
+    function renderClosing() {
+      document.getElementById('closingPreviewBox').textContent = buildBossReportText();
+      document.getElementById('setShopName').value = state.settings.shopName || '';
+      document.getElementById('setShopCity').value = state.settings.city || '';
+      document.getElementById('setBossPhone').value = state.settings.bossPhone || '';
+
+      const tExp = state.expenses.filter(e => e.date === todayIso());
+      document.getElementById('expenseList').innerHTML = tExp.length === 0
+        ? `<div class="card" style="text-align:center; color:var(--muted); font-size:12.5px;">${lang === 'fr' ? "Aucune dépense enregistrée aujourd'hui." : 'No expenses recorded today.'}</div>`
+        : tExp.map(e => `
+            <div class="row-card">
+              <div class="row-top">
+                <div>
+                  <strong style="font-size:13.5px;">${e.desc}</strong>
+                  <div style="font-size:11.5px; color:var(--muted);">${e.time}</div>
+                </div>
+                <strong class="num c-red">−${fmtFcfa(e.amount)}</strong>
+              </div>
+            </div>`).join('');
+    }
+
+    function saveSettings() {
+      state.settings.shopName = document.getElementById('setShopName').value.trim() || 'Ma Boutique';
+      state.settings.city = document.getElementById('setShopCity').value.trim() || 'Yaoundé';
+      state.settings.bossPhone = document.getElementById('setBossPhone').value.trim();
+      saveState(state);
+      showToast(lang === 'fr' ? 'Paramètres enregistrés' : 'Settings saved');
+      renderAll();
+    }
+
+    function exportCsv() {
+      const rows = [['Date', 'Heure', 'Client', 'Paiement', 'Total FCFA', 'Cout FCFA', 'Benefice FCFA']];
+      state.sales.forEach(s => rows.push([s.date, s.time, `"${s.client}"`, s.payment, s.total, s.cost, s.profit]));
+      const csv = rows.map(r => r.join(',')).join('\n');
+      downloadFile(`caisse-pro-ventes-${todayIso()}.csv`, csv, 'text/csv');
+    }
+
+    function exportJson() {
+      downloadFile(`caisse-pro-backup-${todayIso()}.json`, JSON.stringify(state, null, 2), 'application/json');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      a.click();
+    }
+
+    function resetDemoData() {
+      if (!confirm(lang === 'fr' ? 'Recharger les données de démonstration ?' : 'Reload sample demo data?')) return;
+      state = createDemoState();
+      cart = {};
+      saveState(state);
+      showToast(lang === 'fr' ? 'Démo rechargée' : 'Demo reloaded');
+      renderAll();
+    }
+
+    function startBlankShop() {
+      if (!confirm(lang === 'fr' ? 'Vider la démo et démarrer votre propre boutique à zéro ?' : 'Clear demo data and start your own empty shop?')) return;
+      state = {
+        settings: { shopName: 'Ma Boutique', city: 'Yaoundé', bossPhone: '' },
+        products: [], sales: [], expenses: [], debtors: [], repayments: []
+      };
+      cart = {};
+      saveState(state);
+      showToast(lang === 'fr' ? 'Boutique vierge prête !' : 'Blank shop ready!');
+      renderAll();
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderPos();
+      renderStock();
+      renderDebts();
+      renderClosing();
+    }
+
+    // Register Offline PWA Service Worker
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
