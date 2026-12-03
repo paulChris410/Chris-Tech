@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>LE PALAIS BASTOS — Live QR Digital Menu | Powered by CHRIS TECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0b0a09;
+      color: #f8f5f0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #11100e;
+      border-left: 1px solid rgba(229, 169, 124, 0.14);
+      border-right: 1px solid rgba(229, 169, 124, 0.14);
+      padding-bottom: 108px;
+    }
+
+    /* Top Restaurant Hero */
+    .hero {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #090807;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.72) contrast(1.06);
+    }
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #11100e 0%, rgba(17, 16, 14, 0.35) 55%, rgba(17, 16, 14, 0.55) 100%);
+    }
+    .hero-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .table-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(12, 11, 10, 0.85);
+      border: 1px solid rgba(229, 169, 124, 0.45);
+      color: #f3c89c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .table-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+    .lang-btn {
+      background: rgba(12, 11, 10, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hero-bottom {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+    }
+    .rest-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e5a97c;
+    }
+    .rest-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-top: 3px;
+      line-height: 1.1;
+    }
+    .rest-meta {
+      font-size: 12px;
+      color: #c9c0b5;
+      margin-top: 4px;
+    }
+
+    /* Sticky Category Bar */
+    .cat-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 16, 14, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d6cec4;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-btn.active {
+      background: #e5a97c;
+      border-color: #e5a97c;
+      color: #11100e;
+      font-weight: 800;
+    }
+
+    /* Dish List */
+    .menu-list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dish {
+      display: flex;
+      gap: 13px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #181613;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: center;
+    }
+    .dish-img {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #23201c;
+    }
+    .dish-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .dish-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5a97c;
+      margin-bottom: 3px;
+    }
+    .dish-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .dish-desc {
+      font-size: 11.5px;
+      color: #a89f94;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .dish-bottom {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dish-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f5cfa6;
+      font-variant-numeric: tabular-nums;
+    }
+    .qty-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-btn {
+      background: #e5a97c;
+      color: #11100e;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 169, 124, 0.45);
+      background: rgba(229, 169, 124, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-num {
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Demo Credit Banner */
+    .credit-box {
+      margin: 10px 16px 0 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(229, 169, 124, 0.14), rgba(17, 16, 14, 0.9));
+      border: 1px solid rgba(229, 169, 124, 0.35);
+      text-align: center;
+    }
+    .credit-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e5a97c;
+    }
+    .credit-text {
+      font-size: 12.5px;
+      color: #e7dfd5;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+    .credit-cta {
+      display: inline-block;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #11100e;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+
+    /* Sticky Bottom Order Bar */
+    .order-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: #25D366;
+      color: #09140d;
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      border: none;
+      z-index: 40;
+    }
+    .dock-left {
+      text-align: left;
+    }
+    .dock-count {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dock-total {
+      font-size: 17px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .dock-cta {
+      background: #0b140e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="Le Palais Bastos Restaurant" />
+      <div class="hero-fade"></div>
+      <div class="hero-top">
+        <span class="table-pill"><span class="table-dot"></span> Table 04 &bull; Live QR Menu</span>
+        <button type="button" id="langToggle" class="lang-btn" onclick="toggleLang()">EN / FR</button>
+      </div>
+      <div class="hero-bottom">
+        <div class="rest-eyebrow" id="eyebrowTxt">Gastronomie &amp; Grillades &bull; Bastos, Yaoundé</div>
+        <h1 class="rest-name">Le Palais Bastos</h1>
+        <p class="rest-meta" id="metaTxt">Scannez, choisissez vos plats et commandez directement depuis votre table.</p>
+      </div>
+    </header>
+
+    <nav class="cat-bar" id="catBar">
+      <button type="button" class="cat-btn active" onclick="setCat('all', this)" data-fr="Tout le Menu" data-en="Full Menu">Tout le Menu</button>
+      <button type="button" class="cat-btn" onclick="setCat('plats', this)" data-fr="Plats Signatures" data-en="Signature Dishes">Plats Signatures</button>
+      <button type="button" class="cat-btn" onclick="setCat('grill', this)" data-fr="Grillades" data-en="Charcoal Grill">Grillades</button>
+      <button type="button" class="cat-btn" onclick="setCat('drinks', this)" data-fr="Cocktails &amp; Boissons" data-en="Cocktails &amp; Drinks">Cocktails &amp; Boissons</button>
+    </nav>
+
+    <main class="menu-list" id="menuList"></main>
+
+    <section class="credit-box">
+      <div class="credit-kicker">Live QR Menu Demo &bull; Powered by CHRIS TECH</div>
+      <p class="credit-text" id="creditTxt">
+        Vous avez un restaurant, lounge, café ou hôtel ? Offrez ce menu QR digital sur-mesure à vos clients dès cette semaine.
+      </p>
+      <a class="credit-cta" href="https://wa.me/237698945916?text=Bonjour%20CHRIS%20TECH%20!%20J%27ai%20scann%C3%A9%20votre%20exemple%20de%20Menu%20QR%20Restaurant%20(Le%20Palais%20Bastos)%20et%20je%20souhaite%20le%20m%C3%AAme%20pour%20mon%20%C3%A9tablissement." target="_blank">
+        Commander Mon Menu QR (+237 698 945 916) &rarr;
+      </a>
+    </section>
+  </div>
+
+  <button type="button" id="orderDock" class="order-dock" onclick="sendTableOrder()">
+    <div class="dock-left">
+      <div class="dock-count" id="dockCount">0 items &bull; Table 04</div>
+      <div class="dock-total" id="dockTotal">0 FCFA</div>
+    </div>
+    <span class="dock-cta" id="dockCta">Commander sur WhatsApp &rarr;</span>
+  </button>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 'dg', cat: 'plats', tagFr: 'Chef Signature', tagEn: 'Chef Signature',
+        nameFr: 'Poulet DG Royal', nameEn: 'Royal Poulet DG',
+        descFr: 'Poulet fermier rôti, plantains mûrs dorés, légumes croquants & sauce aromatique.',
+        descEn: 'Roasted chicken, golden sweet plantains, crisp vegetables & rich spiced gravy.',
+        price: 7500,
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'bar', cat: 'grill', tagFr: 'Braisé au Charbon', tagEn: 'Charcoal Grilled',
+        nameFr: 'Bar Braisé Entier & Miondo', nameEn: 'Whole Grilled Sea Bass',
+        descFr: 'Poisson bar frais mariné aux épices maison, servi avec miondo, plantain frit & piment vert.',
+        descEn: 'Fresh sea bass marinated in house herbs, served with miondo, fried plantain & spicy dip.',
+        price: 9000,
+        img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'ndole', cat: 'plats', tagFr: 'Spécialité Locale', tagEn: 'House Specialty',
+        nameFr: 'Ndolè Royal aux Crevettes & Bœuf', nameEn: 'Royal Ndolè with Prawns & Beef',
+        descFr: 'Feuilles de ndolè mijotées à la pâte d’arachide fraîche, grosses crevettes & bœuf tendre.',
+        descEn: 'Slow-simmered ndolè in fresh groundnut sauce with jumbo prawns and tender beef.',
+        price: 8500,
+        img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'brochette', cat: 'grill', tagFr: 'Grillades', tagEn: 'From the Grill',
+        nameFr: 'Assiette Brochettes de Filet de Bœuf', nameEn: 'Beef Tenderloin Skewers',
+        descFr: '4 brochettes marinées au poivre de Penja, frites de pommes maison & salade fraîche.',
+        descEn: '4 skewers seasoned with Penja pepper, homemade fries & crisp garden salad.',
+        price: 6500,
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'mango', cat: 'drinks', tagFr: 'Cocktail Maison', tagEn: 'Signature Cocktail',
+        nameFr: 'Mangue Passion & Menthe Fraîche', nameEn: 'Mango Passion & Fresh Mint',
+        descFr: 'Jus de mangue pressé, fruit de la passion, citron vert & glace pilée (avec ou sans alcool).',
+        descEn: 'Fresh mango, passion fruit, lime & crushed ice (mocktail or cocktail).',
+        price: 3500,
+        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'bissap', cat: 'drinks', tagFr: 'Frais & Naturel', tagEn: 'Chilled & Natural',
+        nameFr: 'Jus de Foléré Gingembre & Ananas', nameEn: 'Hibiscus Ginger & Pineapple',
+        descFr: 'Infusion glacée de fleurs d’hibiscus, gingembre frais & ananas sucré.',
+        descEn: 'Chilled hibiscus blossom infusion with fresh ginger and sweet pineapple.',
+        price: 2000,
+        img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=80'
+      }
+    ];
+
+    let lang = 'fr';
+    let currentCat = 'all';
+    const cart = {};
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      document.getElementById('eyebrowTxt').textContent = lang === 'fr'
+        ? 'Gastronomie & Grillades • Bastos, Yaoundé'
+        : 'Fine Dining & Grill • Bastos, Yaoundé';
+      document.getElementById('metaTxt').textContent = lang === 'fr'
+        ? 'Scannez, choisissez vos plats et commandez directement depuis votre table.'
+        : 'Scan, browse dishes, and send your order straight from your table.';
+      document.getElementById('creditTxt').textContent = lang === 'fr'
+        ? 'Vous avez un restaurant, lounge, café ou hôtel ? Offrez ce menu QR digital sur-mesure à vos clients dès cette semaine.'
+        : 'Own a restaurant, lounge, café, or hotel? Launch a custom digital QR menu like this for your guests this week.';
+      document.getElementById('dockCta').textContent = lang === 'fr'
+        ? 'Commander sur WhatsApp →'
+        : 'Order on WhatsApp →';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.textContent = b.getAttribute('data-' + lang);
+      });
+      renderMenu();
+      updateDock();
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderMenu();
+      updateDock();
+    }
+
+    function renderMenu() {
+      const list = document.getElementById('menuList');
+      const filtered = currentCat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === currentCat);
+      list.innerHTML = filtered.map(item => {
+        const q = cart[item.id] || 0;
+        const name = lang === 'fr' ? item.nameFr : item.nameEn;
+        const desc = lang === 'fr' ? item.descFr : item.descEn;
+        const tag = lang === 'fr' ? item.tagFr : item.tagEn;
+        const ctrl = q === 0
+          ? `<button type="button" class="add-btn" onclick="changeQty('${item.id}', 1)">${lang === 'fr' ? '+ Ajouter' : '+ Add'}</button>`
+          : `<div class="qty-wrap">
+               <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+               <span class="qty-num">${q}</span>
+               <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+             </div>`;
+        return `
+          <article class="dish">
+            <img class="dish-img" src="${item.img}" alt="${name}" loading="lazy" />
+            <div class="dish-info">
+              <span class="dish-tag">${tag}</span>
+              <h2 class="dish-name">${name}</h2>
+              <p class="dish-desc">${desc}</p>
+              <div class="dish-bottom">
+                <span class="dish-price">${item.price.toLocaleString()} FCFA</span>
+                ${ctrl}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function updateDock() {
+      const dock = document.getElementById('orderDock');
+      let count = 0;
+      let total = 0;
+      Object.keys(cart).forEach(id => {
+        const it = ITEMS.find(x => x.id === id);
+        if (it) {
+          count += cart[id];
+          total += it.price * cart[id];
+        }
+      });
+      if (count === 0) {
+        dock.style.display = 'none';
+      } else {
+        dock.style.display = 'flex';
+        document.getElementById('dockCount').textContent = `${count} ${count > 1 ? (lang === 'fr' ? 'articles' : 'items') : (lang === 'fr' ? 'article' : 'item')} • Table 04`;
+        document.getElementById('dockTotal').textContent = `${total.toLocaleString()} FCFA`;
+      }
+    }
+
+    function sendTableOrder() {
+      let total = 0;
+      const lines = Object.keys(cart).map(id => {
+        const it = ITEMS.find(x => x.id === id);
+        if (!it) return '';
+        const sub = it.price * cart[id];
+        total += sub;
+        return `• ${cart[id]}x ${lang === 'fr' ? it.nameFr : it.nameEn} (${sub.toLocaleString()} FCFA)`;
+      }).filter(Boolean).join('\n');
+
+      const msg = `Bonjour Le Palais Bastos (Démo Menu QR CHRIS TECH) ! 🍽️\n\n*Commande Table 04 :*\n${lines}\n━━━━━━━━━━━━━━━━\n*Total :* ${total.toLocaleString()} FCFA\n\n_(Exemple réel de Menu QR Digital créé par CHRIS TECH — +237 698 945 916)_`;
+      const url = `https://wa.me/237698945916?text=${encodeURIComponent(msg)}`;
+      window.location.href = url;
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
