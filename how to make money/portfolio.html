@@ -654,24 +654,33 @@
             </p>
           </div>
 
-          <!-- Clean Minimalist QR Emblem -->
-          <div class="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-black/50 border border-[#e5a97c]/30 shrink-0 self-start lg:self-center">
-            <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="4" y="4" width="15" height="15" rx="3" stroke="#e5a97c" stroke-width="2.5"/>
-              <rect x="9" y="9" width="5" height="5" rx="1" fill="#e5a97c"/>
-              <rect x="29" y="4" width="15" height="15" rx="3" stroke="#e5a97c" stroke-width="2.5"/>
-              <rect x="34" y="9" width="5" height="5" rx="1" fill="#e5a97c"/>
-              <rect x="4" y="29" width="15" height="15" rx="3" stroke="#e5a97c" stroke-width="2.5"/>
-              <rect x="9" y="34" width="5" height="5" rx="1" fill="#e5a97c"/>
-              <rect x="29" y="29" width="5" height="5" rx="1" fill="#e5a97c"/>
-              <rect x="38" y="29" width="6" height="6" rx="1" fill="#e5a97c"/>
-              <rect x="29" y="38" width="6" height="6" rx="1" fill="#e5a97c"/>
-              <rect x="39" y="39" width="5" height="5" rx="1" fill="#e5a97c" fill-opacity="0.65"/>
-            </svg>
-            <div class="leading-tight">
-              <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Scan &amp; Connect</span>
-              <strong class="text-xs sm:text-sm block">iOS &amp; Android Ready</strong>
-              <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="qr_badge_sub">Print + Web Included</span>
+          <!-- Live Scannable Interactive QR Code Example Card -->
+          <div class="w-full lg:w-[300px] p-4 rounded-2xl bg-black/60 border border-[#e5a97c]/45 shrink-0 space-y-3 shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent);" data-i18n="qr_live_badge">● Live Scannable Example</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Scan Me</span>
+            </div>
+
+            <!-- 3 Real Example Switcher Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+              <button type="button" id="qrExBtn-menu" onclick="setLiveQrExample('menu')" class="qr-ex-tab py-1.5 px-1.5 rounded-lg bg-[#b47346] text-white transition cursor-pointer">🍽️ Menu</button>
+              <button type="button" id="qrExBtn-cafe" onclick="setLiveQrExample('cafe')" class="qr-ex-tab py-1.5 px-1.5 rounded-lg bg-white/10 text-zinc-200 hover:bg-white/20 transition cursor-pointer">☕ Café</button>
+              <button type="button" id="qrExBtn-vcard" onclick="setLiveQrExample('vcard')" class="qr-ex-tab py-1.5 px-1.5 rounded-lg bg-white/10 text-zinc-200 hover:bg-white/20 transition cursor-pointer">👤 Contact</button>
+            </div>
+
+            <!-- Real ISO-Scannable QR Image on Crisp White Backing -->
+            <div class="flex items-center gap-3.5 bg-white rounded-xl p-3 text-slate-900 shadow-inner">
+              <img id="liveQrImg"
+                   src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=141210&bgcolor=ffffff&data=https%3A%2F%2Fwa.me%2F237698945916"
+                   alt="Live Scannable QR Code Example"
+                   class="w-24 h-24 rounded-lg border border-slate-200 shrink-0 object-contain bg-white" />
+              <div class="min-w-0 space-y-1">
+                <strong id="liveQrTitle" class="block text-xs font-extrabold text-slate-900 leading-tight">Le Tandoori Live QR Menu</strong>
+                <p id="liveQrDesc" class="text-[11px] text-slate-600 leading-snug">Point your phone camera here to open a live interactive restaurant menu.</p>
+                <a id="liveQrTestLink" href="./demos/tandoori_yaounde_demo.html" target="_blank" class="inline-block text-[11px] font-bold text-[#9a4e1e] hover:underline pt-0.5">
+                  Or tap to open ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1401,8 +1410,8 @@
               </div>
             </div>
 
-            <!-- Live Selected Price Display -->
-            <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+            <!-- Live Selected Price Display (Clickable to Order) -->
+            <div onclick="orderNetflixCard()" title="Click to order this Netflix plan" class="flex items-baseline justify-between pt-2 border-t border-white/10 cursor-pointer hover:opacity-90 transition">
               <div id="priceNetflixDisplay" class="serif text-3xl sm:text-4xl font-bold text-rose-400">3,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 1 Month</span></div>
               <span id="nfSavingsTag" class="text-[11px] font-bold text-emerald-400">Private Profile + PIN</span>
             </div>
@@ -1470,8 +1479,8 @@
               </div>
             </div>
 
-            <!-- Live Selected Price Display -->
-            <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+            <!-- Live Selected Price Display (Clickable to Order) -->
+            <div onclick="orderCrunchyrollCard()" title="Click to order this Crunchyroll plan" class="flex items-baseline justify-between pt-2 border-t border-white/10 cursor-pointer hover:opacity-90 transition">
               <div id="priceCrunchyDisplay" class="serif text-3xl sm:text-4xl font-bold text-orange-400">2,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 1 Month</span></div>
               <span id="crSavingsTag" class="text-[11px] font-bold text-emerald-400">Ad-Free Mega Fan</span>
             </div>
@@ -1510,7 +1519,7 @@
               Get <strong>1 full month of Netflix Ultra HD 4K</strong> (Private Profile + PIN) AND <strong>1 full month of Crunchyroll Mega Fan</strong> (Ad-Free Anime) together for only <strong>4,000 FCFA</strong> instead of 5,000 FCFA!
             </p>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
-              <div id="priceDuoDisplay" class="serif text-4xl font-bold" style="color: var(--accent);">
+              <div id="priceDuoDisplay" onclick="orderDuoCard()" title="Click to order Combo Pack" class="serif text-4xl font-bold cursor-pointer hover:opacity-90 transition" style="color: var(--accent);">
                 4,000 FCFA <span class="text-sm font-normal line-through opacity-60">5,000 FCFA</span>
                 <span class="block text-[11px] font-sans font-normal" style="color: var(--text-muted);">/ 1 Month (Save 1,000 FCFA)</span>
               </div>
@@ -1666,49 +1675,69 @@
     </div>
   </div>
 
-  <!-- CLIENT ORDER CAPTURE MODAL (SCROLLABLE ON SMALL PHONES + INTERNATIONAL COUNTRY CODE) -->
+  <!-- CLIENT ORDER CAPTURE MODAL (INTERACTIVE PLAN CHOOSER + HOW IT WORKS + LIVE PRE-WRITTEN WHATSAPP ORDER) -->
   <div id="orderCaptureModal" style="display: none;" class="fixed inset-0 z-[145] bg-black/85 backdrop-blur-md p-3 sm:p-4 items-center justify-center overflow-y-auto">
-    <div class="max-w-lg w-full max-h-[92vh] overflow-y-auto glass-card p-5 sm:p-8 space-y-4 sm:space-y-5 border-2" style="border-color: var(--accent);">
+    <div class="max-w-lg w-full max-h-[92vh] overflow-y-auto glass-card p-5 sm:p-7 space-y-4 border-2" style="border-color: var(--accent);">
       <div class="flex items-center justify-between border-b border-[var(--panel-border)] pb-3">
         <div>
           <span id="ordModalCatBadge" class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold uppercase">ON-DEMAND ORDER</span>
-          <h3 id="ordModalTitle" class="text-xl sm:text-2xl font-bold mt-1">Complete Your Order</h3>
+          <h3 id="ordModalTitle" class="text-xl sm:text-2xl font-bold mt-1">Choose Your Plan &amp; Order</h3>
         </div>
-        <button onclick="closeOrderModal()" class="w-8 h-8 rounded-lg bg-white/10 text-sm font-bold">✕</button>
+        <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
       </div>
 
-      <!-- Quick 2-Day Promo Plan Switcher (Visible when user clicks the 2-Day Discount Banner) -->
-      <div id="ordPromoPlanPicker" class="hidden grid grid-cols-3 gap-2 text-center">
-        <button type="button" onclick="selectPromoModalPlan('Netflix (2-Day Discount -500 FCFA)', 2500)" class="p-2.5 rounded-xl bg-rose-600/25 border border-rose-500/60 hover:bg-rose-600/40 text-xs font-bold text-white cursor-pointer">
-          Netflix<br/><span class="text-rose-300">2,500 FCFA (-500 FCFA)</span>
-        </button>
-        <button type="button" onclick="selectPromoModalPlan('Crunchyroll (2-Day Discount -300 FCFA)', 1700)" class="p-2.5 rounded-xl bg-orange-500/20 border border-orange-500/60 hover:bg-orange-500/40 text-xs font-bold text-white cursor-pointer">
-          Crunchyroll<br/><span class="text-orange-300">1,700 FCFA (-300 FCFA)</span>
-        </button>
-        <button type="button" onclick="selectPromoModalPlan('2-Day Promo Duo Pack (Netflix + Crunchyroll)', 4000)" class="p-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 hover:bg-amber-500/40 text-xs font-bold text-white cursor-pointer">
-          Duo Pack<br/><span class="text-amber-300">4,000 FCFA (-1,000 FCFA)</span>
-        </button>
+      <!-- STEP 1: INTERACTIVE STREAMING PLAN & DURATION CHOOSER (Shown for all Streaming / Promo Orders) -->
+      <div id="ordStreamChooserWrap" class="space-y-2.5">
+        <span class="mono text-[10px] uppercase tracking-wider font-bold block" style="color: var(--accent);">Step 1 • Select What You Want:</span>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <button type="button" id="ordTab-netflix" onclick="switchModalService('netflix')" class="p-2 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-xs font-extrabold text-white transition cursor-pointer">
+            🎬 Netflix 4K
+          </button>
+          <button type="button" id="ordTab-crunchyroll" onclick="switchModalService('crunchyroll')" class="p-2 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-xs font-extrabold text-zinc-200 transition cursor-pointer">
+            ⚡ Crunchyroll
+          </button>
+          <button type="button" id="ordTab-combo" onclick="switchModalService('combo')" class="p-2 rounded-xl border border-white/15 bg-black/50 hover:border-amber-400/60 text-xs font-extrabold text-zinc-200 transition cursor-pointer">
+            🔥 Combo Pack
+          </button>
+        </div>
+
+        <!-- Duration Grid (Auto-populated for Netflix 1M/3M/6M/12M, Crunchyroll 1M/3M/6M/12M, or Combo 1M) -->
+        <div id="ordModalTierGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       </div>
 
-      <div class="p-4 rounded-xl bg-black/50 border border-[var(--panel-border)] flex items-center justify-between">
-        <div>
-          <span class="text-[11px] uppercase block" style="color: var(--text-muted);">Selected Offer</span>
-          <strong id="ordModalPlan" class="text-sm sm:text-base">Netflix (1 Month On Demand)</strong>
+      <!-- Selected Plan Summary Box -->
+      <div class="p-3.5 sm:p-4 rounded-xl bg-black/60 border border-[var(--panel-border)] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="text-[10px] uppercase tracking-wider block" style="color: var(--text-muted);">Selected Offer</span>
+          <strong id="ordModalPlan" class="text-sm sm:text-base text-white block truncate">Netflix (1 Month)</strong>
           <span id="ordModalBonusNote" class="hidden block text-xs text-emerald-400 font-semibold mt-0.5">🎁 Includes 1 Month Free Netflix Bonus!</span>
         </div>
-        <span id="ordModalPrice" class="serif text-2xl font-bold" style="color: var(--accent);">3,000 FCFA</span>
+        <span id="ordModalPrice" class="serif text-2xl font-bold shrink-0" style="color: var(--accent);">3,000 FCFA</span>
       </div>
 
-      <div class="space-y-4">
+      <!-- STEP 2: CLEAR "HOW IT WORKS" GUIDE (Auto-updates for Netflix / Crunchyroll / Combo) -->
+      <div id="ordHowItWorksBox" class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-2 text-xs leading-relaxed">
+        <strong class="block text-amber-300 mono text-[11px] uppercase tracking-wider">⚡ How It Works (Fast &amp; Simple):</strong>
+        <ul id="ordHowItWorksList" class="space-y-1.5 text-zinc-200">
+          <li><strong>1. Fill your details below</strong> — Your name, WhatsApp number, and chosen duration are automatically added to your order.</li>
+          <li><strong>2. Tap the WhatsApp button</strong> — A complete pre-written message opens directly in CHRIS TECH WhatsApp (<strong>+237 698 945 916</strong>).</li>
+          <li><strong>3. Pay via MTN MoMo / Orange Money</strong> — Send the payment screenshot and receive your private profile login &amp; 4-digit PIN in <strong>under 5 minutes</strong>!</li>
+        </ul>
+      </div>
+
+      <!-- STEP 3: YOUR DETAILS (Auto-filled & remembered for returning clients) -->
+      <div class="space-y-3.5">
+        <span class="mono text-[10px] uppercase tracking-wider font-bold block" style="color: var(--accent);">Step 2 • Your Details (Added Automatically to Your WhatsApp Message):</span>
+
         <div>
-          <label class="text-xs font-semibold block mb-1.5">Your Full Name *</label>
-          <input id="ordClientName" type="text" placeholder="e.g., Franck Ndongo" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-[var(--panel-border)] text-sm" />
+          <label class="text-xs font-semibold block mb-1">Your Full Name *</label>
+          <input id="ordClientName" type="text" placeholder="e.g., Franck Ndongo" oninput="updateOrderWhatsAppPreview()" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-[var(--panel-border)] text-sm" />
         </div>
 
         <div>
-          <label class="text-xs font-semibold block mb-1.5">WhatsApp Phone Number (With Country Code) *</label>
+          <label class="text-xs font-semibold block mb-1">WhatsApp Phone Number *</label>
           <div class="grid grid-cols-12 gap-2">
-            <select id="ordCountryCode" class="col-span-5 px-2.5 py-3 rounded-xl bg-black/60 border border-[var(--panel-border)] text-xs mono">
+            <select id="ordCountryCode" onchange="validateModalReferralCode(); updateOrderWhatsAppPreview();" class="col-span-5 px-2.5 py-2.5 rounded-xl bg-black/60 border border-[var(--panel-border)] text-xs mono">
               <option value="+237" selected>🇨🇲 +237 (Cameroon)</option>
               <option value="+225">🇨🇮 +225 (Côte d'Ivoire)</option>
               <option value="+241">🇬🇦 +241 (Gabon)</option>
@@ -1722,24 +1751,36 @@
               <option value="+49">🇩🇪 +49 (Germany)</option>
               <option value="+971">🇦🇪 +971 (UAE / Dubai)</option>
             </select>
-            <input id="ordPhoneNum" type="tel" placeholder="698 945 916" oninput="validateModalReferralCode()" class="col-span-7 px-4 py-3 rounded-xl bg-black/50 border border-[var(--panel-border)] text-sm" />
+            <input id="ordPhoneNum" type="tel" placeholder="698 945 916" oninput="validateModalReferralCode(); updateOrderWhatsAppPreview();" class="col-span-7 px-4 py-2.5 rounded-xl bg-black/50 border border-[var(--panel-border)] text-sm" />
           </div>
         </div>
 
-        <!-- Optional Referral ID / Loyalty Reward Code -->
-        <div>
-          <label class="text-xs font-semibold block mb-1.5">Referral ID / Promo Code <span class="font-normal opacity-70">(Optional — friend's code or your 3/3 reward code)</span></label>
-          <input id="ordReferralInput" type="text" placeholder="e.g., FRA-482" oninput="validateModalReferralCode()" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-[var(--panel-border)] text-sm uppercase mono tracking-wider" />
-          <div id="ordRefFeedback" class="hidden mt-1.5 text-xs font-semibold px-3 py-2 rounded-lg"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold block mb-1">Payment Method</label>
+            <select id="ordPayMethod" onchange="updateOrderWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-[var(--panel-border)] text-xs font-semibold">
+              <option value="MTN MoMo">MTN MoMo (+237 698 945 916)</option>
+              <option value="Orange Money">Orange Money (+237 698 945 916)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1">Referral Code <span class="font-normal opacity-70">(Optional)</span></label>
+            <input id="ordReferralInput" type="text" placeholder="e.g., FRA-482" oninput="validateModalReferralCode(); updateOrderWhatsAppPreview();" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[var(--panel-border)] text-xs uppercase mono tracking-wider" />
+          </div>
         </div>
+        <div id="ordRefFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
 
-        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs leading-relaxed">
-          <strong>💳 Payment Instructions (Orange Money / MTN MoMo):</strong><br/>
-          Clicking below saves your Order ID and opens WhatsApp with our payment number (<strong>+237 698 945 916 — Bashimiki Paul Chris</strong>). Send the payment and reply with a screenshot (capture) for instant activation!
-        </div>
+        <!-- Live Pre-Written WhatsApp Message Preview -->
+        <details class="rounded-xl bg-emerald-950/35 border border-emerald-500/35 p-3">
+          <summary class="text-[11px] font-bold text-emerald-300 cursor-pointer select-none flex items-center justify-between">
+            <span>💬 Preview Pre-Written WhatsApp Message</span>
+            <span class="mono text-[10px] opacity-80">Tap to view</span>
+          </summary>
+          <pre id="ordWaLivePreview" class="mt-2 whitespace-pre-wrap font-sans text-[11px] leading-relaxed text-zinc-200 bg-black/50 p-2.5 rounded-lg border border-white/10"></pre>
+        </details>
 
-        <button onclick="submitOrderAndRedirect()" class="btn-warm w-full">
-          Send Request & Get Payment Details on WhatsApp →
+        <button type="button" onclick="submitOrderAndRedirect()" class="btn-warm w-full !bg-[#25D366] hover:!bg-[#1ebe5d] !text-slate-950 !font-extrabold cursor-pointer">
+          Confirm &amp; Send Order on WhatsApp →
         </button>
       </div>
     </div>
@@ -1985,6 +2026,7 @@
         qr_title: "Smart QR Code Systems for Modern Businesses",
         qr_sub: "Turn every table, counter, event gate, and business card into an instant mobile experience. Customers simply scan with their phone camera—zero app download—to browse live menus, verify tickets, save your contact, or order directly on WhatsApp.",
         qr_badge_sub: "Print + Web Included",
+        qr_live_badge: "● Live Scannable Example",
         qr_areas_label: "Areas & Industries Touched",
         qr_a1_tag: "01 • Hospitality & Dining",
         qr_a1_sec: "Restaurants • Lounges • Hotels",
@@ -2058,6 +2100,7 @@
         qr_title: "Systèmes QR Code Intelligents Pour Entreprises Modernes",
         qr_sub: "Transformez chaque table, comptoir, entrée d'événement et carte de visite en expérience mobile instantanée. Vos clients scannent simplement avec la caméra de leur téléphone—sans aucune application à télécharger—pour consulter vos menus, valider un billet, enregistrer votre contact ou commander sur WhatsApp.",
         qr_badge_sub: "Impression + Web Inclus",
+        qr_live_badge: "● Exemple QR Scannable",
         qr_areas_label: "Domaines & Secteurs Couverts",
         qr_a1_tag: "01 • Restauration & Hôtellerie",
         qr_a1_sec: "Restaurants • Lounges • Hôtels",
@@ -2129,6 +2172,53 @@
         if (inp) inp.focus();
       }, 450);
     }
+
+    // Live Scannable QR Code Example Switcher (Service 07)
+    function setLiveQrExample(mode) {
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const baseOrigin = isHttp ? window.location.origin : '';
+      const examples = {
+        menu: {
+          title: 'Le Tandoori Live QR Menu',
+          desc: 'Scan with your phone camera to open a real interactive restaurant menu with WhatsApp ordering.',
+          scanUrl: isHttp
+            ? `${baseOrigin}/demos/tandoori_yaounde_demo.html`
+            : 'https://wa.me/237698945916?text=Hello%20CHRIS%20TECH!%20I%20scanned%20your%20Restaurant%20QR%20Menu%20example.',
+          href: './demos/tandoori_yaounde_demo.html'
+        },
+        cafe: {
+          title: 'Brew Haven Café QR Menu',
+          desc: 'Scan to explore a 3D specialty coffee menu with dark/light toggle & live cart.',
+          scanUrl: isHttp
+            ? `${baseOrigin}/demos/brew_haven_demo.html`
+            : 'https://wa.me/237698945916?text=Hello%20CHRIS%20TECH!%20I%20scanned%20your%20Cafe%20QR%20Menu%20example.',
+          href: './demos/brew_haven_demo.html'
+        },
+        vcard: {
+          title: 'CHRIS TECH Instant Contact QR',
+          desc: 'Scan to message Bashimiki Paul Chris directly on WhatsApp (+237 698 945 916).',
+          scanUrl: 'https://wa.me/237698945916?text=Hello%20CHRIS%20TECH!%20I%20just%20scanned%20your%20live%20QR%20Code%20example%20on%20your%20portfolio.',
+          href: 'https://wa.me/237698945916?text=Hello%20CHRIS%20TECH!%20I%20just%20scanned%20your%20live%20QR%20Code%20example%20on%20your%20portfolio.'
+        }
+      };
+      const ex = examples[mode] || examples.menu;
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=141210&bgcolor=ffffff&data=${encodeURIComponent(ex.scanUrl)}`;
+      const img = document.getElementById('liveQrImg');
+      const tEl = document.getElementById('liveQrTitle');
+      const dEl = document.getElementById('liveQrDesc');
+      const aEl = document.getElementById('liveQrTestLink');
+      if (img) img.src = qrApiUrl;
+      if (tEl) tEl.textContent = ex.title;
+      if (dEl) dEl.textContent = ex.desc;
+      if (aEl) aEl.href = ex.href;
+
+      document.querySelectorAll('.qr-ex-tab').forEach(btn => {
+        btn.className = 'qr-ex-tab py-1.5 px-1.5 rounded-lg bg-white/10 text-zinc-200 hover:bg-white/20 transition cursor-pointer';
+      });
+      const active = document.getElementById('qrExBtn-' + mode);
+      if (active) active.className = 'qr-ex-tab py-1.5 px-1.5 rounded-lg bg-[#b47346] text-white transition cursor-pointer';
+    }
+    setLiveQrExample('menu');
 
     function sendWhatsAppBrief() {
       const name = (document.getElementById('qName')?.value || '').trim();
@@ -2683,7 +2773,7 @@ Looking forward to your reply!`;
       const nf = NETFLIX_TIERS[selectedNetflixKey];
       const price = (promo && selectedNetflixKey === '1m') ? nf.promoPrice : nf.price;
       const suffix = (promo && selectedNetflixKey === '1m') ? ' — 2-Day Promo -500 FCFA' : '';
-      openOrderModal('STREAMING', `Netflix (${nf.label}${suffix})`, price, false);
+      openOrderModal('STREAMING', `Netflix 4K (${nf.label}${suffix})`, price, false, false, 'netflix', selectedNetflixKey);
     }
 
     function orderCrunchyrollCard() {
@@ -2691,11 +2781,11 @@ Looking forward to your reply!`;
       const cr = CRUNCHY_TIERS[selectedCrunchyKey];
       const price = (promo && selectedCrunchyKey === '1m') ? cr.promoPrice : cr.price;
       const suffix = (promo && selectedCrunchyKey === '1m') ? ' — 2-Day Promo -300 FCFA' : '';
-      openOrderModal('STREAMING', `Crunchyroll (${cr.label}${suffix})`, price, false);
+      openOrderModal('STREAMING', `Crunchyroll Mega Fan (${cr.label}${suffix})`, price, false, false, 'crunchyroll', selectedCrunchyKey);
     }
 
     function orderDuoCard() {
-      openOrderModal('STREAMING', 'Combo Pack (Netflix + Crunchyroll — 1 Month)', 4000, false);
+      openOrderModal('STREAMING', 'Combo Pack (Netflix 4K + Crunchyroll — 1 Month)', 4000, false, false, 'combo', '1m');
     }
 
     // 2-Day Discount Banner Click Handler -> Immediately Notifies Admin Dashboard + Opens Promo Claim -> Notifies Owner WhatsApp
@@ -2716,39 +2806,261 @@ Looking forward to your reply!`;
       saveCrmStore(store);
 
       switchAppRoute('subscriptions');
-      openOrderModal('STREAMING', 'Netflix (2-Day Discount -500 FCFA)', 2500, false, true);
+      openOrderModal('STREAMING', 'Netflix 4K (1 Month — 2-Day Promo -500 FCFA)', 2500, false, true, 'netflix', '1m');
     }
 
-    function selectPromoModalPlan(planName, priceFcfa) {
+    // Order Capture Modal Logic + Interactive Platform/Month Picker + How It Works + Live WhatsApp Preview
+    let pendingOrderDraft = {
+      category: 'STREAMING',
+      serviceKey: 'netflix',
+      durationKey: '1m',
+      durationLabel: '1 Month',
+      planName: '',
+      basePriceFcfa: 3000,
+      priceFcfa: 3000,
+      discountFcfa: 0,
+      freeNetflixEligible: false,
+      appliedReferralCode: '',
+      fromPromoBanner: false
+    };
+
+    function getSavedCustomerProfile() {
+      try {
+        const raw = localStorage.getItem('bpc_saved_customer_v1');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function saveCustomerProfile(profile) {
+      try { localStorage.setItem('bpc_saved_customer_v1', JSON.stringify(profile)); } catch (e) {}
+    }
+
+    function switchModalService(serviceKey, preferredDurationKey) {
+      pendingOrderDraft.serviceKey = serviceKey;
+      const defaultDur = serviceKey === 'netflix' ? selectedNetflixKey : (serviceKey === 'crunchyroll' ? selectedCrunchyKey : '1m');
+      const durKey = preferredDurationKey || defaultDur || '1m';
+      pendingOrderDraft.durationKey = serviceKey === 'combo' ? '1m' : durKey;
+
+      // Update Platform Tabs styling
+      const tabStyles = {
+        netflix: 'p-2 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-xs font-extrabold text-white transition cursor-pointer',
+        crunchyroll: 'p-2 rounded-xl border-2 border-orange-500 bg-orange-500/25 text-xs font-extrabold text-white transition cursor-pointer',
+        combo: 'p-2 rounded-xl border-2 border-amber-400 bg-amber-500/25 text-xs font-extrabold text-white transition cursor-pointer'
+      };
+      ['netflix', 'crunchyroll', 'combo'].forEach(k => {
+        const btn = document.getElementById('ordTab-' + k);
+        if (!btn) return;
+        btn.className = (k === serviceKey)
+          ? tabStyles[k]
+          : 'p-2 rounded-xl border border-white/15 bg-black/50 hover:border-white/35 text-xs font-extrabold text-zinc-300 transition cursor-pointer';
+      });
+
+      renderModalTierButtons();
+      selectModalTier(pendingOrderDraft.durationKey);
+    }
+
+    function renderModalTierButtons() {
+      const grid = document.getElementById('ordModalTierGrid');
+      if (!grid) return;
+      const promo = isPromoCountdownActive() || pendingOrderDraft.fromPromoBanner;
+      const svc = pendingOrderDraft.serviceKey;
+
+      if (svc === 'combo') {
+        grid.className = 'grid grid-cols-1 gap-2';
+        grid.innerHTML = `
+          <button type="button" onclick="selectModalTier('1m')" class="p-3 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-left flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <span class="block text-xs font-extrabold text-white">🔥 1 Month Combo Bundle (Netflix 4K + Crunchyroll)</span>
+              <span class="block text-[11px] text-amber-200">Both platforms active for 30 days • Save 1,000 FCFA</span>
+            </div>
+            <span class="mono text-sm font-extrabold text-amber-300 shrink-0">4,000 FCFA</span>
+          </button>`;
+        return;
+      }
+
+      const tiers = svc === 'netflix' ? NETFLIX_TIERS : CRUNCHY_TIERS;
+      const activeBorder = svc === 'netflix' ? 'border-2 border-rose-500 bg-rose-600/25' : 'border-2 border-orange-500 bg-orange-500/25';
+      const priceColor = svc === 'netflix' ? 'text-rose-300' : 'text-orange-300';
+      grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+      grid.innerHTML = Object.keys(tiers).map(k => {
+        const t = tiers[k];
+        const p = (promo && k === '1m') ? t.promoPrice : t.price;
+        const isActive = pendingOrderDraft.durationKey === k;
+        return `
+          <button type="button" onclick="selectModalTier('${k}')" class="p-2.5 rounded-xl ${isActive ? activeBorder : 'border border-white/15 bg-black/50 hover:border-white/35'} text-left transition cursor-pointer">
+            <span class="block text-[11px] font-bold text-white">${t.label}</span>
+            <span class="mono text-[11px] font-extrabold ${isActive ? priceColor : 'text-amber-300'}">${p.toLocaleString()} FCFA</span>
+          </button>`;
+      }).join('');
+    }
+
+    function selectModalTier(durKey) {
+      const svc = pendingOrderDraft.serviceKey;
+      const promo = isPromoCountdownActive() || pendingOrderDraft.fromPromoBanner;
+      pendingOrderDraft.durationKey = svc === 'combo' ? '1m' : durKey;
+
+      let planName = '';
+      let price = 4000;
+      let durLabel = '1 Month';
+      let howBullets = '';
+
+      if (svc === 'netflix') {
+        const nf = NETFLIX_TIERS[durKey] || NETFLIX_TIERS['1m'];
+        durLabel = nf.label;
+        const isPromo1m = promo && durKey === '1m';
+        price = isPromo1m ? nf.promoPrice : nf.price;
+        planName = `Netflix 4K (${nf.label}${isPromo1m ? ' — 2-Day Promo -500 FCFA' : ''})`;
+        selectNetflixTier(durKey);
+        howBullets = `
+          <li><strong>1. Private Netflix 4K Profile:</strong> You receive your own dedicated profile protected by a personal 4-digit PIN (works on Phone, TV &amp; PC).</li>
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Netflix ${nf.label} (${price.toLocaleString()} FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
+          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send payment via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot to get instant access + full warranty!</li>`;
+      } else if (svc === 'crunchyroll') {
+        const cr = CRUNCHY_TIERS[durKey] || CRUNCHY_TIERS['1m'];
+        durLabel = cr.label;
+        const isPromo1m = promo && durKey === '1m';
+        price = isPromo1m ? cr.promoPrice : cr.price;
+        planName = `Crunchyroll Mega Fan (${cr.label}${isPromo1m ? ' — 2-Day Promo -300 FCFA' : ''})`;
+        selectCrunchyTier(durKey);
+        howBullets = `
+          <li><strong>1. Ad-Free Anime Mega Fan:</strong> Watch simulcast episodes in HD/4K with offline downloads on Android, iPhone, Smart TV &amp; PC.</li>
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Crunchyroll ${cr.label} (${price.toLocaleString()} FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
+          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send payment via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot to receive your login right away!</li>`;
+      } else {
+        durLabel = '1 Month (Both Platforms)';
+        price = 4000;
+        planName = 'Combo Pack (Netflix 4K + Crunchyroll Mega Fan — 1 Month)';
+        howBullets = `
+          <li><strong>1. Both Platforms Included:</strong> Get <strong>1 full month of Netflix 4K</strong> (Private Profile + PIN) AND <strong>1 full month of Crunchyroll Mega Fan</strong> (Save 1,000 FCFA!).</li>
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Combo Pack 1 Month (4,000 FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
+          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send <strong>4,000 FCFA</strong> via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot and get both accounts in 5 minutes!</li>`;
+      }
+
+      pendingOrderDraft.durationLabel = durLabel;
       pendingOrderDraft.planName = planName;
-      pendingOrderDraft.basePriceFcfa = priceFcfa;
-      pendingOrderDraft.priceFcfa = priceFcfa;
-      document.getElementById('ordModalPlan').textContent = planName;
-      document.getElementById('ordModalPrice').textContent = Number(priceFcfa).toLocaleString() + ' FCFA';
+      pendingOrderDraft.basePriceFcfa = price;
+      pendingOrderDraft.priceFcfa = price;
+
+      const planEl = document.getElementById('ordModalPlan');
+      const priceEl = document.getElementById('ordModalPrice');
+      const howList = document.getElementById('ordHowItWorksList');
+      if (planEl) planEl.textContent = planName;
+      if (priceEl) priceEl.textContent = Number(price).toLocaleString() + ' FCFA';
+      if (howList) howList.innerHTML = howBullets;
+
+      renderModalTierButtons();
       validateModalReferralCode();
+      updateOrderWhatsAppPreview();
     }
 
-    // Order Capture Modal Logic + Live 3-Invite Referral Validation
-    let pendingOrderDraft = { category: 'STREAMING', planName: '', basePriceFcfa: 3000, priceFcfa: 3000, discountFcfa: 0, freeNetflixEligible: false, appliedReferralCode: '', fromPromoBanner: false };
+    function buildOrderWhatsAppMessage(orderCode) {
+      const clientName = (document.getElementById('ordClientName')?.value || '').trim() || '[Your Name]';
+      const countryCode = document.getElementById('ordCountryCode')?.value || '+237';
+      const phone = (document.getElementById('ordPhoneNum')?.value || '').trim() || '[Your WhatsApp Number]';
+      const payMethod = document.getElementById('ordPayMethod')?.value || 'MTN MoMo';
 
-    function openOrderModal(category, planName, priceFcfa, freeNetflixEligible, fromPromoBanner) {
-      pendingOrderDraft = { category, planName, basePriceFcfa: priceFcfa, priceFcfa, discountFcfa: 0, freeNetflixEligible, appliedReferralCode: '', fromPromoBanner: Boolean(fromPromoBanner) };
+      const svcName = pendingOrderDraft.category === 'WEBSITE'
+        ? 'Custom Business Website'
+        : (pendingOrderDraft.serviceKey === 'combo'
+            ? 'Combo Pack (Netflix 4K + Crunchyroll Mega Fan)'
+            : (pendingOrderDraft.serviceKey === 'crunchyroll' ? 'Crunchyroll Mega Fan' : 'Netflix 4K Ultra HD'));
+      const durLine = pendingOrderDraft.category === 'STREAMING'
+        ? `\n• *Duration:* ${pendingOrderDraft.durationLabel || '1 Month'}`
+        : '';
+      const promoBannerLine = pendingOrderDraft.fromPromoBanner ? `\n🔥 *Promo:* 2-Day Discount Applied` : '';
+      const bonusLine = pendingOrderDraft.freeNetflixEligible ? `\n🎁 *VIP Bonus:* Eligible for 1 Month of Netflix FREE!` : '';
+      const refLine = pendingOrderDraft.appliedReferralCode
+        ? `\n🎟️ *Referral Code:* ${pendingOrderDraft.appliedReferralCode}${pendingOrderDraft.discountFcfa > 0 ? ` (-${pendingOrderDraft.discountFcfa} FCFA Reward Applied!)` : ''}`
+        : '';
+
+      return `Hello Bashimiki Paul Chris (CHRIS TECH)! 👋
+
+I want to order the following subscription:
+━━━━━━━━━━━━━━━━━━
+• *Order ID:* ${orderCode}
+• *Client Name:* ${clientName}
+• *WhatsApp / Phone:* ${countryCode} ${phone}
+• *Platform / Choice:* ${svcName}${durLine}
+• *Selected Plan:* ${pendingOrderDraft.planName}
+• *Total Amount:* ${Number(pendingOrderDraft.priceFcfa).toLocaleString()} FCFA
+• *Payment Method:* ${payMethod}${promoBannerLine}${refLine}${bonusLine}
+━━━━━━━━━━━━━━━━━━
+💳 I am ready to pay via *${payMethod}* to *${ORANGE_MONEY_DISPLAY}* and send my payment screenshot (capture) for instant 5-minute activation!`;
+    }
+
+    function updateOrderWhatsAppPreview() {
+      const pre = document.getElementById('ordWaLivePreview');
+      if (!pre) return;
+      pre.textContent = buildOrderWhatsAppMessage('ORD-AUTO');
+    }
+
+    function openOrderModal(category, planName, priceFcfa, freeNetflixEligible, fromPromoBanner, serviceKey, durationKey) {
+      const detectedSvc = serviceKey || (
+        planName.toLowerCase().includes('combo') || planName.toLowerCase().includes('duo')
+          ? 'combo'
+          : (planName.toLowerCase().includes('crunchy') ? 'crunchyroll' : 'netflix')
+      );
+      pendingOrderDraft = {
+        category,
+        serviceKey: detectedSvc,
+        durationKey: durationKey || '1m',
+        durationLabel: '1 Month',
+        planName,
+        basePriceFcfa: priceFcfa,
+        priceFcfa,
+        discountFcfa: 0,
+        freeNetflixEligible,
+        appliedReferralCode: '',
+        fromPromoBanner: Boolean(fromPromoBanner)
+      };
+
       document.getElementById('ordModalCatBadge').textContent = fromPromoBanner
         ? '🔥 2-DAY DISCOUNT CLAIM (-500 FCFA / -300 FCFA)'
-        : (category === 'WEBSITE' ? 'WEBSITE COMMISSION + FREE NETFLIX' : 'ON-DEMAND STREAMING');
+        : (category === 'WEBSITE' ? 'WEBSITE COMMISSION + FREE NETFLIX' : 'ON-DEMAND STREAMING ORDER');
       document.getElementById('ordModalPlan').textContent = planName;
       document.getElementById('ordModalPrice').textContent = Number(priceFcfa).toLocaleString() + ' FCFA';
-      const promoPicker = document.getElementById('ordPromoPlanPicker');
-      if (promoPicker) promoPicker.classList.toggle('hidden', !fromPromoBanner);
+
+      const chooser = document.getElementById('ordStreamChooserWrap');
+      if (chooser) chooser.classList.toggle('hidden', category === 'WEBSITE');
+
       const bonusEl = document.getElementById('ordModalBonusNote');
       if (freeNetflixEligible) bonusEl.classList.remove('hidden');
       else bonusEl.classList.add('hidden');
+
+      // Auto-fill returning customer details if previously entered
+      const savedProf = getSavedCustomerProfile();
+      if (savedProf) {
+        const nEl = document.getElementById('ordClientName');
+        const cEl = document.getElementById('ordCountryCode');
+        const pEl = document.getElementById('ordPhoneNum');
+        const pmEl = document.getElementById('ordPayMethod');
+        if (nEl && !nEl.value && savedProf.name) nEl.value = savedProf.name;
+        if (cEl && savedProf.countryCode) cEl.value = savedProf.countryCode;
+        if (pEl && !pEl.value && savedProf.phone) pEl.value = savedProf.phone;
+        if (pmEl && savedProf.payMethod) pmEl.value = savedProf.payMethod;
+      }
+
       const savedRef = detectIncomingReferralCode();
       const refInput = document.getElementById('ordReferralInput');
       if (refInput) refInput.value = savedRef || '';
+
+      if (category === 'STREAMING') {
+        switchModalService(detectedSvc, durationKey || (detectedSvc === 'netflix' ? selectedNetflixKey : (detectedSvc === 'crunchyroll' ? selectedCrunchyKey : '1m')));
+      } else {
+        const howList = document.getElementById('ordHowItWorksList');
+        if (howList) {
+          howList.innerHTML = `
+            <li><strong>1. Fill your contact info below</strong> — Your project details are saved for Chris Tech.</li>
+            <li><strong>2. Tap the WhatsApp button</strong> — Your pre-written website inquiry opens directly in WhatsApp.</li>
+            <li><strong>3. Receive Your Free Live Mockup + 1 Month Free Netflix Bonus!</strong></li>`;
+        }
+        validateModalReferralCode();
+        updateOrderWhatsAppPreview();
+      }
+
       const om = document.getElementById('orderCaptureModal');
       if (om) om.style.display = 'flex';
-      validateModalReferralCode();
     }
 
     function closeOrderModal() {
@@ -2771,6 +3083,7 @@ Looking forward to your reply!`;
       if (!code) {
         fbEl.classList.add('hidden');
         priceEl.textContent = Number(pendingOrderDraft.basePriceFcfa).toLocaleString() + ' FCFA';
+        updateOrderWhatsAppPreview();
         return;
       }
 
@@ -2780,20 +3093,21 @@ Looking forward to your reply!`;
         fbEl.className = 'mt-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30';
         fbEl.textContent = `✕ Code "${code}" not recognized yet. Leave blank if you don't have one.`;
         priceEl.textContent = Number(pendingOrderDraft.basePriceFcfa).toLocaleString() + ' FCFA';
+        updateOrderWhatsAppPreview();
         return;
       }
 
       const planLower = pendingOrderDraft.planName.toLowerCase();
-      const isNetflix = planLower.includes('netflix') && !planLower.includes('duo');
-      const isCrunchy = planLower.includes('crunchy') && !planLower.includes('duo');
+      const isNetflix = planLower.includes('netflix') && !planLower.includes('duo') && !planLower.includes('combo');
+      const isCrunchy = planLower.includes('crunchy') && !planLower.includes('duo') && !planLower.includes('combo');
 
       if (owner.rewardAvailable && (isNetflix || isCrunchy) && (!fullPhone || owner.phone === fullPhone)) {
         const disc = isNetflix ? 500 : 300;
         pendingOrderDraft.discountFcfa = disc;
         pendingOrderDraft.priceFcfa = Math.max(0, pendingOrderDraft.basePriceFcfa - disc);
         fbEl.className = 'mt-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
-        fbEl.textContent = `🎉 3-Invite Reward Applied (${owner.name})! Instant -${disc} FCFA discount unlocked: ${pendingOrderDraft.basePriceFcfa.toLocaleString()}F → ${pendingOrderDraft.priceFcfa.toLocaleString()} FCFA!`;
-        priceEl.innerHTML = `<span class="line-through text-sm opacity-60 mr-1.5">${pendingOrderDraft.basePriceFcfa.toLocaleString()}F</span>${pendingOrderDraft.priceFcfa.toLocaleString()} FCFA`;
+        fbEl.textContent = `🎉 3-Invite Reward Applied (${owner.name})! Instant -${disc} FCFA discount unlocked: ${pendingOrderDraft.basePriceFcfa.toLocaleString()} FCFA → ${pendingOrderDraft.priceFcfa.toLocaleString()} FCFA!`;
+        priceEl.innerHTML = `<span class="line-through text-sm opacity-60 mr-1.5">${pendingOrderDraft.basePriceFcfa.toLocaleString()} FCFA</span>${pendingOrderDraft.priceFcfa.toLocaleString()} FCFA`;
       } else if (fullPhone && owner.phone === fullPhone) {
         fbEl.className = 'mt-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30';
         fbEl.textContent = `ℹ️ Your code ${code} currently has ${owner.validReferralsCount}/3 paid invites. Reach 3/3 to unlock -500 FCFA Netflix / -300 FCFA Crunchyroll!`;
@@ -2803,16 +3117,21 @@ Looking forward to your reply!`;
         fbEl.textContent = `✓ Valid friend invite from ${owner.name} (${code})! They will earn +1 invite credit once your payment is verified.`;
         priceEl.textContent = Number(pendingOrderDraft.basePriceFcfa).toLocaleString() + ' FCFA';
       }
+      updateOrderWhatsAppPreview();
     }
 
     async function submitOrderAndRedirect() {
       const clientName = document.getElementById('ordClientName').value.trim();
       const countryCode = document.getElementById('ordCountryCode').value;
       const phone = document.getElementById('ordPhoneNum').value.trim();
+      const payMethod = document.getElementById('ordPayMethod')?.value || 'MTN MoMo';
       if (!clientName || !phone) {
-        alert('Please enter your Full Name and WhatsApp Phone Number.');
+        alert('Please enter your Full Name and WhatsApp Phone Number so your pre-written WhatsApp order includes your details.');
         return;
       }
+
+      // Save customer details so they are automatically pre-filled next time
+      saveCustomerProfile({ name: clientName, countryCode, phone, payMethod });
 
       validateModalReferralCode();
       const store = getCrmStore();
@@ -2825,6 +3144,7 @@ Looking forward to your reply!`;
         clientName,
         countryCode,
         phone,
+        paymentMethod: payMethod,
         category: pendingOrderDraft.category,
         planName: pendingOrderDraft.planName,
         basePriceFcfa: pendingOrderDraft.basePriceFcfa,
@@ -2850,8 +3170,8 @@ Looking forward to your reply!`;
         customerPhone: `${countryCode} ${phone}`,
         referralCode: orderCode,
         message: pendingOrderDraft.fromPromoBanner
-          ? `🔥 2-DAY PROMO CLAIMED (${orderCode}): ${clientName} (${countryCode} ${phone}) clicked the 2-Day Discount Banner & ordered ${newOrder.planName} (${newOrder.priceFcfa.toLocaleString()} FCFA)!`
-          : `🛒 NEW ORDER (${orderCode}): ${clientName} (${countryCode} ${phone}) requested ${newOrder.planName} (${newOrder.priceFcfa.toLocaleString()} FCFA).`,
+          ? `🔥 2-DAY PROMO CLAIMED (${orderCode}): ${clientName} (${countryCode} ${phone}) clicked the 2-Day Discount Banner & ordered ${newOrder.planName} (${newOrder.priceFcfa.toLocaleString()} FCFA via ${payMethod})!`
+          : `🛒 NEW ORDER (${orderCode}): ${clientName} (${countryCode} ${phone}) requested ${newOrder.planName} (${newOrder.priceFcfa.toLocaleString()} FCFA via ${payMethod}).`,
         isRead: false,
         createdAt: new Date().toISOString()
       });
@@ -2871,14 +3191,8 @@ Looking forward to your reply!`;
       // Ask permission for future browser promo push alerts cleanly on user gesture
       try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
 
+      const waMsg = buildOrderWhatsAppMessage(orderCode);
       closeOrderModal();
-
-      const promoBannerLine = pendingOrderDraft.fromPromoBanner ? `\n🔥 *Source:* Clicked 2-Day Discount Countdown Banner!` : '';
-      const bonusLine = newOrder.freeNetflixEligible ? `\n🎁 *VIP Bonus:* Eligible for 1 Month of Netflix FREE!` : '';
-      const refLine = newOrder.appliedReferralCode
-        ? `\n🎟️ *Referral Code:* ${newOrder.appliedReferralCode}${newOrder.discountFcfa > 0 ? ` (-${newOrder.discountFcfa} FCFA Reward Applied!)` : ''}`
-        : '';
-      const waMsg = `Hello Bashimiki Paul Chris (CHRIS TECH)! 👋\n\nNew Order Request:\n• *Order ID:* ${orderCode}\n• *Client Name:* ${clientName}\n• *WhatsApp / Phone:* ${countryCode} ${phone}\n• *Service / Plan:* ${newOrder.planName}\n• *Amount:* ${newOrder.priceFcfa.toLocaleString()} FCFA${promoBannerLine}${refLine}${bonusLine}\n\n💳 *Payment Instruction:* I am sending the payment to your Orange Money / MTN MoMo number (${ORANGE_MONEY_DISPLAY}) and will reply here with a screenshot (capture) of my transaction!`;
       window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`, '_blank');
     }
 
