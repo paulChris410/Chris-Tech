@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>CHRIS TECH — Netflix & Crunchyroll Publicity Poster</title>
+  <title>CHRIS TECH — Netflix, Crunchyroll & Spotify Publicity Poster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,7 +21,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle ambient tabletop light rays */
     .studio-stage {
       position: relative;
       width: 1080px;
@@ -29,7 +28,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px;
+      padding: 32px;
     }
     .studio-stage::before {
       content: '';
@@ -37,15 +36,15 @@
       inset: 0;
       background:
         radial-gradient(ellipse at 82% 8%, rgba(229, 169, 124, 0.14) 0%, transparent 45%),
-        radial-gradient(ellipse at 12% 92%, rgba(37, 211, 102, 0.10) 0%, transparent 45%);
+        radial-gradient(ellipse at 12% 92%, rgba(29, 185, 84, 0.12) 0%, transparent 45%);
       pointer-events: none;
     }
 
     /* Realistic Heavy-Stock Matte Print Paper Sheet (350gsm editorial poster) */
     .paper-sheet {
       position: relative;
-      width: 1008px;
-      height: 1278px;
+      width: 1016px;
+      height: 1286px;
       background: linear-gradient(165deg, #fffdf9 0%, #faf6ee 52%, #f4eee2 100%);
       border-radius: 16px;
       box-shadow:
@@ -53,14 +52,13 @@
         0 12px 26px rgba(0, 0, 0, 0.45),
         0 0 0 1px rgba(255, 255, 255, 0.65) inset,
         0 -2px 6px rgba(130, 108, 82, 0.16) inset;
-      padding: 36px 40px 34px 40px;
+      padding: 32px 36px 30px 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
     }
 
-    /* Delicate physical paper fiber grain overlay */
     .paper-grain {
       position: absolute;
       inset: 0;
@@ -70,17 +68,15 @@
       z-index: 20;
     }
 
-    /* Subtle editorial hairline border inside paper */
     .paper-frame {
       position: absolute;
-      inset: 14px;
+      inset: 13px;
       border: 1.5px solid rgba(180, 115, 70, 0.24);
       border-radius: 10px;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Decorative subtle corner accents */
     .content-layer {
       position: relative;
       z-index: 5;
@@ -95,17 +91,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1.5px solid rgba(28, 25, 23, 0.10);
     }
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
     .brand-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: 0.05em;
       color: #141210;
@@ -113,9 +109,9 @@
     }
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       color: #a66235;
       margin-top: 5px;
       text-transform: uppercase;
@@ -126,10 +122,10 @@
       gap: 8px;
       background: #141210;
       color: #f9e4ce;
-      padding: 10px 18px;
+      padding: 9px 17px;
       border-radius: 999px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
       box-shadow: 0 6px 18px rgba(20, 18, 16, 0.16);
@@ -145,61 +141,58 @@
     /* EDITORIAL HERO HEADLINE */
     .hero-head {
       text-align: center;
-      padding: 14px 10px 12px 10px;
+      padding: 12px 6px 10px 6px;
     }
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #b46939;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .hero-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 46px;
+      font-size: 40px;
       font-weight: 900;
-      line-height: 1.08;
+      line-height: 1.1;
       color: #141210;
       letter-spacing: -0.015em;
     }
     .hero-title .nf-red { color: #D90914; }
     .hero-title .cr-org { color: #EA6610; }
+    .hero-title .sp-grn { color: #169C46; }
     .hero-desc {
-      margin-top: 10px;
-      font-size: 16px;
+      margin-top: 8px;
+      font-size: 15px;
       font-weight: 500;
       color: #575049;
-      letter-spacing: 0.01em;
     }
 
-    /* TWO-COLUMN PLATFORM CARDS */
+    /* THREE-COLUMN PLATFORM CARDS */
     .cards-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 6px;
     }
     .plan-card {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(28, 25, 23, 0.11);
-      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.07);
+      box-shadow: 0 12px 26px rgba(28, 25, 23, 0.07);
       display: flex;
       flex-direction: column;
     }
-    .plan-card.netflix-card {
-      border-top: 4px solid #E50914;
-    }
-    .plan-card.crunchy-card {
-      border-top: 4px solid #F47521;
-    }
+    .plan-card.netflix-card { border-top: 4px solid #E50914; }
+    .plan-card.crunchy-card { border-top: 4px solid #F47521; }
+    .plan-card.spotify-card { border-top: 4px solid #1DB954; }
 
     .card-banner {
       position: relative;
-      height: 174px;
+      height: 142px;
       overflow: hidden;
       background: #0d0d0d;
     }
@@ -213,33 +206,28 @@
     .card-banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.18) 100%);
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.32) 55%, rgba(10, 10, 10, 0.16) 100%);
     }
     .card-banner-top-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 5px 11px;
-      border-radius: 8px;
+      top: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 7px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      backdrop-filter: blur(8px);
+      letter-spacing: 0.05em;
     }
-    .badge-4k {
-      background: rgba(229, 9, 20, 0.92);
-      color: #ffffff;
-    }
-    .badge-anime {
-      background: rgba(244, 117, 33, 0.94);
-      color: #141210;
-    }
+    .badge-4k { background: rgba(229, 9, 20, 0.94); color: #ffffff; }
+    .badge-anime { background: rgba(244, 117, 33, 0.95); color: #141210; }
+    .badge-music { background: rgba(29, 185, 84, 0.95); color: #09140d; }
+
     .card-banner-brand {
       position: absolute;
-      left: 18px;
-      bottom: 14px;
-      right: 18px;
+      left: 14px;
+      bottom: 12px;
+      right: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -247,227 +235,219 @@
     .brand-tag-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .nf-wordmark {
       font-family: Impact, 'Arial Black', sans-serif;
-      font-size: 27px;
+      font-size: 22px;
       letter-spacing: 0.14em;
       color: #E50914;
       line-height: 1;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
     .cr-wordmark {
       font-family: 'Inter', sans-serif;
-      font-size: 24px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #FF822E;
       line-height: 1;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
-    .card-banner-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.84);
-      letter-spacing: 0.02em;
+    .sp-wordmark {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #1DB954;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .card-body {
-      padding: 18px 20px 20px 20px;
+      padding: 14px 14px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
     .card-perk {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: #6b635a;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px dashed rgba(28, 25, 23, 0.14);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .price-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .price-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
       background: #faf7f2;
       border: 1px solid rgba(28, 25, 23, 0.08);
     }
-    .price-row.highlight-row {
-      background: #fff4ec;
-      border: 1.5px solid rgba(180, 115, 70, 0.35);
-    }
     .netflix-card .price-row.highlight-row {
       background: #fff1f2;
-      border: 1.5px solid rgba(229, 9, 20, 0.28);
+      border: 1.5px solid rgba(229, 9, 20, 0.32);
     }
     .crunchy-card .price-row.highlight-row {
       background: #fff6ed;
-      border: 1.5px solid rgba(244, 117, 33, 0.34);
+      border: 1.5px solid rgba(244, 117, 33, 0.36);
     }
-    .tier-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .spotify-card .price-row.highlight-row {
+      background: #effdf4;
+      border: 1.5px solid rgba(29, 185, 84, 0.38);
     }
     .tier-dur {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #1c1917;
     }
-    .tier-save {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-    .save-nf { background: rgba(229, 9, 20, 0.11); color: #be123c; }
-    .save-cr { background: rgba(244, 117, 33, 0.14); color: #c2410c; }
     .tier-price {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #141210;
     }
     .netflix-card .highlight-row .tier-price { color: #cc0812; }
     .crunchy-card .highlight-row .tier-price { color: #d95b0c; }
+    .spotify-card .highlight-row .tier-price { color: #128c3e; }
 
-    /* HERO COMBO PACK CARD (HIGH CONTRAST OBSIDIAN & GOLD ON PAPER) */
-    .combo-banner {
-      margin-top: 18px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #171412 0%, #241914 55%, #12100f 100%);
-      border: 2px solid #dfa374;
-      padding: 22px 28px;
+    /* TWO-COLUMN COMBO SECTION (DUO 4,000 FCFA + PACK TRIO 6,000 FCFA) */
+    .combos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .combo-card {
+      border-radius: 18px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 18px 36px rgba(20, 16, 12, 0.24);
+      gap: 14px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 16px 30px rgba(20, 16, 12, 0.22);
     }
-    .combo-banner::after {
-      content: '';
-      position: absolute;
-      top: -60px;
-      right: 170px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(229, 169, 124, 0.22) 0%, transparent 70%);
-      pointer-events: none;
+    .combo-duo {
+      background: linear-gradient(135deg, #171412 0%, #261a14 60%, #12100f 100%);
+      border: 2px solid #dfa374;
+    }
+    .combo-trio {
+      background: linear-gradient(135deg, #0d1d14 0%, #13251a 55%, #111010 100%);
+      border: 2px solid #1DB954;
     }
     .combo-left {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      position: relative;
-      z-index: 2;
+      gap: 6px;
+      min-width: 0;
     }
     .combo-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
       align-self: flex-start;
-      background: linear-gradient(90deg, #e5a97c, #f6c99f);
-      color: #141210;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 5px 12px;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
     }
-    .combo-title-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 2px;
-    }
+    .kicker-duo { background: linear-gradient(90deg, #e5a97c, #f6c99f); color: #141210; }
+    .kicker-trio { background: #1DB954; color: #07140b; }
+
     .combo-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 28px;
+      font-size: 21px;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.1;
+      line-height: 1.12;
     }
-    .combo-sub {
-      font-size: 14px;
+    .combo-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
       color: #d6ccc2;
-      font-weight: 500;
     }
     .combo-right {
       text-align: right;
-      position: relative;
-      z-index: 2;
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(229, 169, 124, 0.38);
-      border-radius: 16px;
-      padding: 14px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 11px 14px;
     }
     .combo-old {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #a89f95;
       text-decoration: line-through;
     }
-    .combo-price {
+    .combo-price-duo {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 34px;
+      font-size: 24px;
       font-weight: 900;
       color: #ffd1a6;
-      line-height: 1.05;
+      line-height: 1.08;
+      margin-top: 2px;
+    }
+    .combo-price-trio {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: #4ade80;
+      line-height: 1.08;
       margin-top: 2px;
     }
     .combo-dur {
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: #f3e5d6;
-      letter-spacing: 0.08em;
+      color: #e7dfd5;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* FOOTER: MODERN WHATSAPP ICON + PAYMENT METHODS */
     .paper-footer {
-      margin-top: 18px;
-      padding-top: 18px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1.5px solid rgba(28, 25, 23, 0.11);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
     .wa-cta-box {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 15px;
       background: #ffffff;
       border: 2px solid #25D366;
       border-radius: 18px;
-      padding: 12px 22px 12px 14px;
+      padding: 11px 22px 11px 13px;
       box-shadow: 0 10px 24px rgba(37, 211, 102, 0.16);
     }
     .wa-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -475,14 +455,13 @@
     }
     .wa-number {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 900;
       color: #111827;
       line-height: 1.1;
-      letter-spacing: -0.01em;
     }
     .wa-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #575049;
       margin-top: 2px;
@@ -492,7 +471,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 9px;
     }
     .pay-pills {
       display: flex;
@@ -504,9 +483,8 @@
       color: #111111;
       font-weight: 900;
       font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 11px;
-      letter-spacing: 0.02em;
+      padding: 8px 15px;
+      border-radius: 10px;
       box-shadow: 0 4px 12px rgba(255, 204, 0, 0.28);
     }
     .pill-om {
@@ -514,13 +492,12 @@
       color: #ffffff;
       font-weight: 900;
       font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 11px;
-      letter-spacing: 0.02em;
+      padding: 8px 15px;
+      border-radius: 10px;
       box-shadow: 0 4px 12px rgba(255, 102, 0, 0.26);
     }
     .trust-line {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #443e38;
       display: flex;
@@ -536,7 +513,7 @@
 <body>
   <div class="studio-stage">
     <div class="paper-sheet">
-      <!-- Realistic subtle tactile paper texture via SVG filter -->
+      <!-- Subtle tactile paper grain overlay -->
       <svg class="paper-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <filter id="paperNoise">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
@@ -551,8 +528,7 @@
         <!-- 1. TOP BRAND BAR -->
         <header class="top-bar">
           <div class="brand-lockup">
-            <!-- Luxury Hexagonal CHRIS TECH Vector Emblem -->
-            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="ctHexBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#1e1915"/>
@@ -581,65 +557,52 @@
 
         <!-- 2. EDITORIAL HEADLINE -->
         <section class="hero-head">
-          <div class="hero-eyebrow">★ Premium 4K Entertainment • Pay Easily in FCFA ★</div>
+          <div class="hero-eyebrow">★ Premium Entertainment &amp; Music • Pay Easily in FCFA ★</div>
           <h1 class="hero-title">
-            Stream <span class="nf-red">Netflix</span> &amp; <span class="cr-org">Crunchyroll</span><br />
+            <span class="nf-red">Netflix</span>, <span class="cr-org">Crunchyroll</span> &amp; <span class="sp-grn">Spotify</span><br />
             Without a Bank Card.
           </h1>
           <p class="hero-desc">
-            Private PIN-locked profiles, ad-free anime, and full 30-day warranty — delivered straight to your WhatsApp.
+            Movies, 4K series, ad-free anime, and unlimited music — activated straight on your WhatsApp in 5 minutes.
           </p>
         </section>
 
-        <!-- 3. NETFLIX & CRUNCHYROLL SIDE-BY-SIDE CARDS -->
+        <!-- 3. THREE SIDE-BY-SIDE PLATFORM CARDS -->
         <section class="cards-grid">
           <!-- NETFLIX CARD -->
           <div class="plan-card netflix-card">
             <div class="card-banner">
-              <img src="../images/netflix-banner.jpg" alt="Netflix 4K Ultra HD" />
+              <img src="../images/netflix-banner.jpg" alt="Netflix 4K" />
               <div class="card-banner-overlay"></div>
-              <span class="card-banner-top-badge badge-4k">4K / ULTRA HD</span>
+              <span class="card-banner-top-badge badge-4k">4K ULTRA HD</span>
               <div class="card-banner-brand">
                 <div class="brand-tag-row">
-                  <svg width="20" height="32" viewBox="0 0 111 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="26" viewBox="0 0 111 190" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/>
                     <path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/>
                     <path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/>
                   </svg>
                   <span class="nf-wordmark">NETFLIX</span>
                 </div>
-                <span class="card-banner-sub">Movies &amp; Series</span>
               </div>
             </div>
             <div class="card-body">
-              <div class="card-perk">🔒 Private Profile + 4-Digit PIN • TV, Phone &amp; PC</div>
+              <div class="card-perk">🔒 Private Profile + 4-Digit PIN</div>
               <div class="price-list">
                 <div class="price-row highlight-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">1 Month</span>
-                    <span class="tier-save save-nf">Popular</span>
-                  </div>
+                  <span class="tier-dur">1 Month</span>
                   <span class="tier-price">3,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">3 Months</span>
-                    <span class="tier-save save-nf">-2,000 FCFA</span>
-                  </div>
+                  <span class="tier-dur">3 Months</span>
                   <span class="tier-price">7,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">6 Months</span>
-                    <span class="tier-save save-nf">-5,000 FCFA</span>
-                  </div>
+                  <span class="tier-dur">6 Months</span>
                   <span class="tier-price">13,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">12 Months</span>
-                    <span class="tier-save save-nf">Best Value</span>
-                  </div>
+                  <span class="tier-dur">12 Months</span>
                   <span class="tier-price">25,000 FCFA</span>
                 </div>
               </div>
@@ -651,90 +614,124 @@
             <div class="card-banner">
               <img src="../images/crunchyroll-banner.jpg" alt="Crunchyroll Mega Fan" />
               <div class="card-banner-overlay"></div>
-              <span class="card-banner-top-badge badge-anime">AD-FREE MEGA FAN</span>
+              <span class="card-banner-top-badge badge-anime">AD-FREE ANIME</span>
               <div class="card-banner-brand">
                 <div class="brand-tag-row">
-                  <!-- Crisp Vector Crunchyroll Eye Emblem -->
-                  <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="23" height="23" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="32" cy="32" r="30" fill="#F47521"/>
                     <path d="M36 16C25.5 16 17 24.5 17 35C17 45.5 25.5 54 36 54C44.5 54 51.7 48.4 54.1 40.7C51.2 44.3 46.8 46.6 41.8 46.6C33.1 46.6 26 39.5 26 30.8C26 24.4 29.8 18.9 35.3 16.4C35.5 16.1 35.8 16 36 16Z" fill="#FFFFFF"/>
                     <circle cx="43" cy="27" r="6" fill="#FFFFFF"/>
                   </svg>
                   <span class="cr-wordmark">crunchyroll</span>
                 </div>
-                <span class="card-banner-sub">100% Anime</span>
               </div>
             </div>
             <div class="card-body">
-              <div class="card-perk">⚡ Simulcast Episodes • Offline Downloads • HD</div>
+              <div class="card-perk">⚡ Simulcast HD • Offline Mode</div>
               <div class="price-list">
                 <div class="price-row highlight-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">1 Month</span>
-                    <span class="tier-save save-cr">Popular</span>
-                  </div>
+                  <span class="tier-dur">1 Month</span>
                   <span class="tier-price">2,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">3 Months</span>
-                    <span class="tier-save save-cr">-1,000 FCFA</span>
-                  </div>
+                  <span class="tier-dur">3 Months</span>
                   <span class="tier-price">5,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">6 Months</span>
-                    <span class="tier-save save-cr">-3,000 FCFA</span>
-                  </div>
+                  <span class="tier-dur">6 Months</span>
                   <span class="tier-price">9,000 FCFA</span>
                 </div>
                 <div class="price-row">
-                  <div class="tier-left">
-                    <span class="tier-dur">12 Months</span>
-                    <span class="tier-save save-cr">Best Value</span>
-                  </div>
+                  <span class="tier-dur">12 Months</span>
                   <span class="tier-price">18,000 FCFA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPOTIFY CARD -->
+          <div class="plan-card spotify-card">
+            <div class="card-banner">
+              <img src="../images/spotify-banner.jpg" alt="Spotify Premium" />
+              <div class="card-banner-overlay"></div>
+              <span class="card-banner-top-badge badge-music">AD-FREE HI-FI</span>
+              <div class="card-banner-brand">
+                <div class="brand-tag-row">
+                  <span style="font-size:12px; font-weight:800; letter-spacing:0.12em; color:#d1fae5; text-transform:uppercase;">Music &amp; Podcasts</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-perk">🎵 Ad-Free Music • Podcasts • Offline</div>
+              <div class="price-list">
+                <div class="price-row highlight-row">
+                  <span class="tier-dur">1 Month</span>
+                  <span class="tier-price">2,000 FCFA</span>
+                </div>
+                <div class="price-row">
+                  <span class="tier-dur">3 Months</span>
+                  <span class="tier-price">5,500 FCFA</span>
+                </div>
+                <div class="price-row">
+                  <span class="tier-dur">6 Months</span>
+                  <span class="tier-price">11,000 FCFA</span>
+                </div>
+                <div class="price-row">
+                  <span class="tier-dur">12 Months</span>
+                  <span class="tier-price">20,000 FCFA</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 4. FEATURED COMBO PACK HIGHLIGHT -->
-        <section class="combo-banner">
-          <div class="combo-left">
-            <span class="combo-kicker">★ SPECIAL COMBO OFFER • SAVE 1,000 FCFA</span>
-            <div class="combo-title-row">
-              <svg width="16" height="26" viewBox="0 0 111 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/>
-                <path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/>
-                <path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/>
-              </svg>
-              <span style="color:#e5a97c; font-weight:900; font-size:20px;">+</span>
-              <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="30" fill="#F47521"/>
-                <path d="M36 16C25.5 16 17 24.5 17 35C17 45.5 25.5 54 36 54C44.5 54 51.7 48.4 54.1 40.7C51.2 44.3 46.8 46.6 41.8 46.6C33.1 46.6 26 39.5 26 30.8C26 24.4 29.8 18.9 35.3 16.4C35.5 16.1 35.8 16 36 16Z" fill="#FFFFFF"/>
-                <circle cx="43" cy="27" r="6" fill="#FFFFFF"/>
-              </svg>
-              <h2 class="combo-title">Combo Pack: Netflix + Crunchyroll</h2>
+        <!-- 4. FEATURED COMBO OFFERS: DUO (4,000 FCFA) + PACK TRIO (6,000 FCFA) -->
+        <section class="combos-grid">
+          <!-- DUO COMBO -->
+          <div class="combo-card combo-duo">
+            <div class="combo-left">
+              <span class="combo-kicker kicker-duo">🔥 DUO COMBO • SAVE 1,000 FCFA</span>
+              <h2 class="combo-title">Netflix + Crunchyroll</h2>
+              <div class="combo-icons">
+                <svg width="12" height="19" viewBox="0 0 111 190" fill="none"><path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/><path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/><path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/></svg>
+                <span>+</span>
+                <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#F47521"/><path d="M36 16C25.5 16 17 24.5 17 35C17 45.5 25.5 54 36 54C44.5 54 51.7 48.4 54.1 40.7C51.2 44.3 46.8 46.6 41.8 46.6C33.1 46.6 26 39.5 26 30.8C26 24.4 29.8 18.9 35.3 16.4C35.5 16.1 35.8 16 36 16Z" fill="#FFFFFF"/><circle cx="43" cy="27" r="6" fill="#FFFFFF"/></svg>
+                <span>Both Platforms • 30 Days</span>
+              </div>
             </div>
-            <p class="combo-sub">
-              Get BOTH <strong>Netflix 4K Ultra HD</strong> &amp; <strong>Crunchyroll Mega Fan</strong> for 1 Full Month in one bundle.
-            </p>
+            <div class="combo-right">
+              <div class="combo-old">5,000 FCFA</div>
+              <div class="combo-price-duo">4,000 FCFA</div>
+              <div class="combo-dur">1 Month</div>
+            </div>
           </div>
-          <div class="combo-right">
-            <div class="combo-old">5,000 FCFA</div>
-            <div class="combo-price">4,000 FCFA</div>
-            <div class="combo-dur">1 Full Month Bundle</div>
+
+          <!-- PACK TRIO COMBO -->
+          <div class="combo-card combo-trio">
+            <div class="combo-left">
+              <span class="combo-kicker kicker-trio">👑 PACK TRIO • SAVE 1,000 FCFA</span>
+              <h2 class="combo-title">Pack Trio Combo</h2>
+              <div class="combo-icons">
+                <svg width="12" height="19" viewBox="0 0 111 190" fill="none"><path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/><path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/><path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/></svg>
+                <span>+</span>
+                <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#F47521"/><path d="M36 16C25.5 16 17 24.5 17 35C17 45.5 25.5 54 36 54C44.5 54 51.7 48.4 54.1 40.7C51.2 44.3 46.8 46.6 41.8 46.6C33.1 46.6 26 39.5 26 30.8C26 24.4 29.8 18.9 35.3 16.4C35.5 16.1 35.8 16 36 16Z" fill="#FFFFFF"/><circle cx="43" cy="27" r="6" fill="#FFFFFF"/></svg>
+                <span>+</span>
+                <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#1DB954"/><path d="M18.2 26.2C27.4 23.4 39.2 24.1 46.8 28.6" stroke="#08120C" stroke-width="5.2" stroke-linecap="round"/><path d="M20.4 35.1C28.1 32.8 37.8 33.4 44.1 37.2" stroke="#08120C" stroke-width="4.4" stroke-linecap="round"/><path d="M22.2 43.3C28.4 41.5 36.1 42.1 41.3 45.2" stroke="#08120C" stroke-width="3.7" stroke-linecap="round"/></svg>
+                <span>Netflix • Crunchyroll • Spotify</span>
+              </div>
+            </div>
+            <div class="combo-right">
+              <div class="combo-old">7,000 FCFA</div>
+              <div class="combo-price-trio">6,000 FCFA</div>
+              <div class="combo-dur">1 Month</div>
+            </div>
           </div>
         </section>
 
         <!-- 5. FOOTER: MODERN SVG WHATSAPP CTA + MOMO/OM TRUST -->
         <footer class="paper-footer">
           <div class="wa-cta-box">
-            <!-- Modern Glossy Professional WhatsApp Vector SVG Icon -->
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="waGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#45E87E"/>
