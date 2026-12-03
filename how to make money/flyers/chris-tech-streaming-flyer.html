@@ -3,800 +3,801 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>CHRIS TECH — Streaming Poster</title>
+  <title>CHRIS TECH — Official Streaming & Web Services Poster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px;
       height: 1350px;
       overflow: hidden;
-      font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
-      background: linear-gradient(145deg, #dcd5c9 0%, #c8bfb0 52%, #b5ab9b 100%);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(155deg, #eae6df 0%, #dcd6cc 55%, #cec7bb 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Natural warm tabletop studio stage (realistic printed paper look) */
-    .table-stage {
-      position: relative;
+    .studio-canvas {
       width: 1080px;
       height: 1350px;
+      padding: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 34px;
-    }
-    .table-stage::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, 0.36) 0%, transparent 55%);
-      pointer-events: none;
+      position: relative;
     }
 
-    /* Crisp 350gsm Printed Poster Paper Sheet */
-    .poster-paper {
+    /* Architectural Matte White Print Sheet (350gsm Luxury Print Feel) */
+    .sheet {
       position: relative;
-      width: 1012px;
-      height: 1282px;
-      background: #fcfaf6;
-      border-radius: 6px;
+      width: 1008px;
+      height: 1278px;
+      background: #ffffff;
+      border-radius: 8px;
       box-shadow:
-        0 34px 70px rgba(34, 28, 22, 0.38),
-        0 10px 24px rgba(34, 28, 22, 0.22),
-        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+        0 32px 72px rgba(24, 20, 16, 0.22),
+        0 8px 20px rgba(24, 20, 16, 0.12),
+        0 0 0 1px rgba(17, 17, 17, 0.05);
+      padding: 42px 46px 38px 46px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
     }
 
-    /* Subtle real paper texture */
-    .paper-grain {
+    /* Ultra-subtle tactile matte paper grain */
+    .grain {
       position: absolute;
       inset: 0;
-      opacity: 0.035;
+      opacity: 0.024;
       pointer-events: none;
       mix-blend-mode: multiply;
       z-index: 30;
     }
 
-    /* ============================================================
-       TOP CINEMATIC POSTER HEADER (BOLD HUMAN AD AGENCY DESIGN)
-       ============================================================ */
-    .poster-hero {
-      position: relative;
-      height: 256px;
-      background: #0c0c0e;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px 38px 22px 38px;
-    }
-    /* Angled 3-brand background photographic strip inside hero */
-    .hero-mosaic {
+    /* Subtle top brushed-gold architectural accent bar */
+    .top-accent-line {
       position: absolute;
-      inset: -12px -24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      transform: skewX(-7deg);
-      opacity: 0.36;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #141416 0%, #c98d56 48%, #141416 100%);
     }
-    .hero-mosaic img {
-      width: 100%;
+
+    .layer {
+      position: relative;
+      z-index: 5;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(10, 10, 12, 0.78) 0%, rgba(10, 10, 12, 0.56) 50%, rgba(10, 10, 12, 0.94) 100%),
-        linear-gradient(90deg, rgba(229, 9, 20, 0.22) 0%, rgba(244, 117, 33, 0.14) 50%, rgba(29, 185, 84, 0.24) 100%);
-    }
-    /* Tri-color bold graphic bottom rule under hero */
-    .tri-stripe {
-      height: 6px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      flex-shrink: 0;
-    }
-    .tri-stripe .s-nf { background: #E50914; }
-    .tri-stripe .s-cr { background: #F47521; }
-    .tri-stripe .s-sp { background: #1DB954; }
-
-    .hero-top {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: #ffffff;
-    }
-    .city-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .hero-center {
-      position: relative;
-      z-index: 5;
-      text-align: center;
-      margin-top: 6px;
-    }
-    .hero-main-headline {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 86px;
-      line-height: 0.92;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-    }
-    .hero-main-headline .dot-r { color: #E50914; }
-    .hero-main-headline .dot-o { color: #F47521; }
-    .hero-main-headline .dot-g { color: #1DB954; }
-    .hero-subline {
-      margin-top: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #f3e8d8;
-    }
-
-    /* ============================================================
-       MAIN PAPER BODY — CLEAN 3-COLUMN CATALOG + COMBO BANDS
-       ============================================================ */
-    .poster-body {
-      flex: 1;
-      padding: 22px 34px 22px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      z-index: 5;
     }
 
-    .platforms-grid {
+    /* 1. SWISS EDITORIAL MASTHEAD */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #111111;
+      line-height: 1;
+    }
+    .brand-loc {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a7f72;
+      margin-top: 5px;
+    }
+    .masthead-right {
+      text-align: right;
+    }
+    .edition-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9c6638;
+    }
+    .edition-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b665f;
+      margin-top: 4px;
+    }
+
+    /* 2. REFINED HERO TITLE */
+    .hero {
+      padding: 18px 0 14px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.06;
+      color: #111111;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 600;
+      color: #9e6535;
+    }
+    .hero-note {
+      max-width: 300px;
+      text-align: right;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #5b564f;
+      font-weight: 500;
+    }
+
+    /* 3. THREE CLEAN EDITORIAL PRICING COLUMNS */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
-
-    .brand-col {
-      background: #ffffff;
+    .svc-card {
+      background: #fdfcfa;
+      border: 1px solid #e6e1d8;
       border-radius: 14px;
       overflow: hidden;
-      border: 1.5px solid #e7e1d6;
-      box-shadow: 0 10px 24px rgba(24, 20, 16, 0.06);
       display: flex;
       flex-direction: column;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.045);
     }
-
-    .brand-photo {
+    .svc-visual {
       position: relative;
-      height: 152px;
+      height: 158px;
+      background: #101012;
       overflow: hidden;
-      background: #0f0f10;
     }
-    .brand-photo img {
+    .svc-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
     }
-    .brand-photo-fade {
+    .svc-visual-fade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(12, 12, 14, 0.92) 0%, rgba(12, 12, 14, 0.18) 55%, transparent 100%);
+      background: linear-gradient(to top, rgba(12, 12, 14, 0.88) 0%, rgba(12, 12, 14, 0.14) 55%, transparent 100%);
     }
-    .brand-logo-bar {
+    .svc-brand-bar {
       position: absolute;
-      left: 15px;
-      right: 15px;
-      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      bottom: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .logo-left {
+    .svc-brand-id {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .nf-txt {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 31px;
-      letter-spacing: 0.1em;
+    .nf-logo-txt {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.14em;
       color: #E50914;
       line-height: 1;
     }
-    .cr-txt {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
-      font-weight: 900;
+    .cr-logo-txt {
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: #FF822E;
       line-height: 1;
     }
-    .sp-txt {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #1DB954;
-      line-height: 1;
-    }
-    .quality-tag {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+    .sp-sub-txt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(0, 0, 0, 0.55);
-      padding: 4px 8px;
-      border-radius: 5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .svc-tier-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
     }
 
-    .col-accent {
-      height: 4px;
-      width: 100%;
-    }
-    .acc-nf { background: #E50914; }
-    .acc-cr { background: #F47521; }
-    .acc-sp { background: #1DB954; }
-
-    .price-table {
-      padding: 16px 16px 18px 16px;
+    .svc-body {
+      padding: 16px 18px 18px 18px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
       flex: 1;
     }
-    .p-row {
+    .svc-subhead {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6a645c;
+      letter-spacing: 0.04em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ece7de;
+      margin-bottom: 6px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-nf { background: #E50914; }
+    .dot-cr { background: #F47521; }
+    .dot-sp { background: #1DB954; }
+
+    .rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: #f8f5ef;
+      padding: 11px 4px;
+      border-bottom: 1px solid #f0ece4;
     }
-    .p-row.first-row {
-      background: #141312;
-      color: #ffffff;
+    .row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
     }
-    .p-dur {
+    .row-dur {
       font-size: 13.5px;
-      font-weight: 700;
-      color: #3b352f;
+      font-weight: 600;
+      color: #46413b;
     }
-    .p-row.first-row .p-dur {
-      color: #f3ede4;
+    .row.lead .row-dur {
+      font-weight: 800;
+      color: #111111;
     }
-    .p-val {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15.5px;
-      font-weight: 900;
-      color: #121110;
+    .row-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: #141414;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
-    .col-nf .first-row .p-val { color: #ff6b72; }
-    .col-cr .first-row .p-val { color: #ffa05c; }
-    .col-sp .first-row .p-val { color: #4ade80; }
+    .card-nf .row.lead .row-price { color: #cc0812; }
+    .card-cr .row.lead .row-price { color: #d65a0c; }
+    .card-sp .row.lead .row-price { color: #138a3d; }
 
-    /* ============================================================
-       COMBO OFFERS SECTION (HIGH-IMPACT PRINT AD BANDS)
-       ============================================================ */
-    .combos-section {
+    /* 4. MATTE OBSIDIAN CONCIERGE COMBO CARDS */
+    .combos-wrap {
       margin-top: 18px;
     }
-    .section-divider {
+    .combos-heading {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
-    .section-divider span {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #26221e;
-      white-space: nowrap;
-    }
-    .section-divider::before,
-    .section-divider::after {
-      content: '';
-      height: 1.5px;
-      flex: 1;
-      background: #d9d0c1;
-    }
-
-    .combos-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .combo-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #121214;
-      padding: 20px 22px 20px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 14px 28px rgba(18, 16, 14, 0.18);
-    }
-    .combo-box::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 8px;
-    }
-    .combo-duo::before {
-      background: linear-gradient(180deg, #E50914 0%, #F47521 100%);
-    }
-    .combo-trio::before {
-      background: linear-gradient(180deg, #E50914 0%, #F47521 50%, #1DB954 100%);
-    }
-
-    .combo-info {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .combo-kicker {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .combo-duo .combo-kicker { color: #f6b17a; }
-    .combo-trio .combo-kicker { color: #4ade80; }
-
-    .combo-name {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 36px;
-      line-height: 0.95;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-    .combo-includes {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #c8c1b8;
-    }
-
-    .combo-price-block {
-      text-align: right;
-      flex-shrink: 0;
-      padding-left: 16px;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .combo-strike {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #8f877d;
-      text-decoration: line-through;
-    }
-    .combo-amount {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 46px;
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      margin-top: 2px;
-    }
-    .combo-duo .combo-amount { color: #ffcb9a; }
-    .combo-trio .combo-amount { color: #4ade80; }
-    .combo-term {
+    .combos-heading span {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #e6dfd5;
-      margin-top: 2px;
+      color: #7c7469;
+      white-space: nowrap;
     }
-
-    /* ============================================================
-       CLEAN WEB DEVELOPMENT REMINDER STRIP (HUMAN EDITORIAL STYLE)
-       ============================================================ */
-    .web-services-band {
-      margin-top: 16px;
-      border-radius: 13px;
-      background: #f4efe6;
-      border: 1.5px solid #d9cbb6;
-      border-left: 7px solid #b47346;
-      padding: 15px 22px;
+    .combos-heading::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: #e5dfd5;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .combo-card {
+      background: linear-gradient(135deg, #161514 0%, #101011 100%);
+      border: 1px solid #2b2724;
+      border-radius: 14px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(17, 17, 17, 0.14);
     }
-    .web-srv-left {
+    .combo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .combo-duo::before {
+      background: linear-gradient(90deg, #E50914, #F47521);
+    }
+    .combo-trio::before {
+      background: linear-gradient(90deg, #E50914, #F47521, #1DB954);
+    }
+    .combo-meta {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .web-srv-kicker {
+    .combo-eyebrow {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #9a5a2e;
+      color: #dfa374;
     }
-    .web-srv-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 17px;
-      font-weight: 900;
-      color: #151311;
-      letter-spacing: -0.01em;
+    .combo-trio .combo-eyebrow {
+      color: #5ee38c;
     }
-    .web-srv-list {
+    .combo-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .combo-desc {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #b8b2aa;
+      margin-top: 2px;
+    }
+    .combo-pricing {
+      text-align: right;
+      flex-shrink: 0;
+      padding-left: 18px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .combo-was {
       font-size: 12px;
       font-weight: 600;
-      color: #544c44;
+      color: #847e77;
+      text-decoration: line-through;
     }
-    .web-srv-badge {
-      flex-shrink: 0;
-      background: #141312;
-      color: #f3e4d0;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+    .combo-now {
+      font-size: 25px;
       font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    .combo-trio .combo-now {
+      color: #5ee38c;
+    }
+    .combo-duo .combo-now {
+      color: #f4c297;
+    }
+    .combo-period {
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 10px 16px;
-      border-radius: 9px;
-      text-align: center;
-      line-height: 1.3;
+      color: #c8c1b8;
+      margin-top: 3px;
     }
 
-    /* ============================================================
-       CLEAN HUMAN FOOTER — MODERN WHATSAPP SVG + MTN MOMO ONLY
-       ============================================================ */
-    .poster-footer {
-      margin-top: 16px;
-      padding-top: 15px;
-      border-top: 2px solid #e5dfd3;
+    /* 5. EXECUTIVE WEB DEVELOPMENT SERVICES BAR */
+    .web-bar {
+      margin-top: 18px;
+      padding: 17px 22px;
+      border-radius: 12px;
+      background: #f9f6f0;
+      border: 1px solid #e4dccf;
+      border-left: 4px solid #b47346;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-
-    .wa-contact {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .wa-meta-label {
-      font-size: 11px;
+    .web-bar-kicker {
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #16a34a;
+      color: #9e6234;
     }
-    .wa-meta-phone {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 46px;
-      line-height: 0.96;
-      letter-spacing: 0.03em;
-      color: #111111;
-      margin-top: 2px;
+    .web-bar-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #141414;
+      margin-top: 3px;
+    }
+    .web-bar-items {
+      font-size: 12px;
+      font-weight: 500;
+      color: #5a544c;
+      margin-top: 3px;
+    }
+    .web-bar-pill {
+      flex-shrink: 0;
+      border: 1.5px solid #141414;
+      color: #141414;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-align: center;
+      line-height: 1.3;
     }
 
-    .momo-block {
+    /* 6. SIGNATURE FOOTER: MODERN WHATSAPP + OFFICIAL ORANGE MONEY ONLY */
+    .footer {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #e6e0d6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wa-block {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .wa-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #15803d;
+    }
+    .wa-num {
+      font-size: 30px;
+      font-weight: 800;
+      color: #111111;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Official Orange Money Lockup */
+    .om-block {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: #141312;
-      padding: 12px 20px;
-      border-radius: 14px;
+      background: #141416;
+      padding: 12px 20px 12px 14px;
+      border-radius: 13px;
     }
-    .momo-badge {
-      background: #FFCC00;
-      color: #111111;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 8px 14px;
-      border-radius: 9px;
-      letter-spacing: 0.02em;
+    .om-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #FF7900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 5px 4px;
+      flex-shrink: 0;
     }
-    .momo-text {
+    .om-square-txt {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .om-copy {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
-    .momo-title {
-      font-size: 13px;
+    .om-title {
+      font-size: 15px;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 0.03em;
+      letter-spacing: -0.01em;
     }
-    .momo-sub {
+    .om-title span {
+      color: #FF7900;
+    }
+    .om-sub {
       font-size: 11px;
-      font-weight: 600;
-      color: #b8b0a4;
+      font-weight: 500;
+      color: #b5afa7;
     }
   </style>
 </head>
 <body>
-  <div class="table-stage">
-    <div class="poster-paper">
-      <!-- Real paper tactile fiber grain -->
-      <svg class="paper-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <filter id="paperGrain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+  <div class="studio-canvas">
+    <div class="sheet">
+      <div class="top-accent-line"></div>
+
+      <!-- Subtle matte fine paper fiber texture -->
+      <svg class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <filter id="fineGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
           <feColorMatrix type="saturate" values="0" />
         </filter>
-        <rect width="100%" height="100%" filter="url(#paperGrain)" />
+        <rect width="100%" height="100%" filter="url(#fineGrain)" />
       </svg>
 
-      <!-- 1. HIGH-IMPACT CINEMATIC POSTER HEADER -->
-      <header class="poster-hero">
-        <div class="hero-mosaic">
-          <img src="../images/netflix-banner.jpg" alt="" />
-          <img src="../images/crunchyroll-banner.jpg" alt="" />
-          <img src="../images/spotify-banner.jpg" alt="" />
-        </div>
-        <div class="hero-scrim"></div>
-
-        <div class="hero-top">
-          <div class="brand-mark">
-            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="layer">
+        <!-- 1. MASTHEAD -->
+        <header class="masthead">
+          <div class="brand-left">
+            <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="ctGold2" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <linearGradient id="ctGold3" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#f7cfa8"/>
                   <stop offset="50%" stop-color="#e5a97c"/>
                   <stop offset="100%" stop-color="#b47346"/>
                 </linearGradient>
               </defs>
-              <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#12100e" stroke="url(#ctGold2)" stroke-width="3.2"/>
-              <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="23" fill="url(#ctGold2)" letter-spacing="1">CT</text>
+              <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#141312" stroke="url(#ctGold3)" stroke-width="3"/>
+              <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="23" fill="url(#ctGold3)" letter-spacing="1">CT</text>
             </svg>
-            <span class="brand-title">CHRIS TECH</span>
+            <div>
+              <div class="brand-wordmark">CHRIS TECH</div>
+              <div class="brand-loc">Digital Services &bull; Yaoundé, Cameroon</div>
+            </div>
           </div>
-          <span class="city-label">Yaoundé • Cameroon</span>
-        </div>
 
-        <div class="hero-center">
-          <h1 class="hero-main-headline">
-            MOVIES<span class="dot-r">.</span> ANIME<span class="dot-o">.</span> MUSIC<span class="dot-g">.</span>
+          <div class="masthead-right">
+            <div class="edition-label">Official Rate Card</div>
+            <div class="edition-sub">Netflix &bull; Crunchyroll &bull; Spotify</div>
+          </div>
+        </header>
+
+        <!-- 2. REFINED HEADLINE -->
+        <section class="hero">
+          <h1 class="hero-title">
+            Movies, Anime &amp; Music.<br />
+            <em>Paid Simply in FCFA.</em>
           </h1>
-          <p class="hero-subline">Netflix &nbsp;&bull;&nbsp; Crunchyroll &nbsp;&bull;&nbsp; Spotify</p>
-        </div>
-      </header>
+          <p class="hero-note">
+            Choose your preferred monthly or annual plan and order directly on WhatsApp with Orange Money.
+          </p>
+        </section>
 
-      <!-- Tri-color editorial print bar -->
-      <div class="tri-stripe">
-        <div class="s-nf"></div>
-        <div class="s-cr"></div>
-        <div class="s-sp"></div>
-      </div>
-
-      <!-- 2. MAIN PAPER BODY -->
-      <main class="poster-body">
-        <!-- THREE PLATFORM COLUMNS -->
-        <section class="platforms-grid">
+        <!-- 3. THREE EDITORIAL PLATFORM COLUMNS -->
+        <section class="grid-3">
           <!-- NETFLIX -->
-          <div class="brand-col col-nf">
-            <div class="brand-photo">
+          <div class="svc-card card-nf">
+            <div class="svc-visual">
               <img src="../images/netflix-banner.jpg" alt="Netflix" />
-              <div class="brand-photo-fade"></div>
-              <div class="brand-logo-bar">
-                <div class="logo-left">
-                  <svg width="15" height="25" viewBox="0 0 111 190" fill="none">
+              <div class="svc-visual-fade"></div>
+              <div class="svc-brand-bar">
+                <div class="svc-brand-id">
+                  <svg width="14" height="23" viewBox="0 0 111 190" fill="none">
                     <path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/>
                     <path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/>
                     <path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/>
                   </svg>
-                  <span class="nf-txt">NETFLIX</span>
+                  <span class="nf-logo-txt">NETFLIX</span>
                 </div>
-                <span class="quality-tag">4K UHD</span>
+                <span class="svc-tier-tag">4K UHD</span>
               </div>
             </div>
-            <div class="col-accent acc-nf"></div>
-            <div class="price-table">
-              <div class="p-row first-row">
-                <span class="p-dur">1 Month</span>
-                <span class="p-val">3,000 FCFA</span>
+            <div class="svc-body">
+              <div class="svc-subhead">
+                <span class="dot dot-nf"></span>
+                <span>Private Profile &amp; PIN</span>
               </div>
-              <div class="p-row">
-                <span class="p-dur">3 Months</span>
-                <span class="p-val">7,000 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">6 Months</span>
-                <span class="p-val">13,000 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">12 Months</span>
-                <span class="p-val">25,000 FCFA</span>
+              <div class="rows">
+                <div class="row lead">
+                  <span class="row-dur">1 Month</span>
+                  <span class="row-price">3,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">3 Months</span>
+                  <span class="row-price">7,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">6 Months</span>
+                  <span class="row-price">13,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">12 Months</span>
+                  <span class="row-price">25,000 FCFA</span>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- CRUNCHYROLL -->
-          <div class="brand-col col-cr">
-            <div class="brand-photo">
+          <div class="svc-card card-cr">
+            <div class="svc-visual">
               <img src="../images/crunchyroll-banner.jpg" alt="Crunchyroll" />
-              <div class="brand-photo-fade"></div>
-              <div class="brand-logo-bar">
-                <div class="logo-left">
-                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <div class="svc-visual-fade"></div>
+              <div class="svc-brand-bar">
+                <div class="svc-brand-id">
+                  <svg width="21" height="21" viewBox="0 0 64 64" fill="none">
                     <circle cx="32" cy="32" r="30" fill="#F47521"/>
                     <path d="M36 16C25.5 16 17 24.5 17 35C17 45.5 25.5 54 36 54C44.5 54 51.7 48.4 54.1 40.7C51.2 44.3 46.8 46.6 41.8 46.6C33.1 46.6 26 39.5 26 30.8C26 24.4 29.8 18.9 35.3 16.4C35.5 16.1 35.8 16 36 16Z" fill="#FFFFFF"/>
                     <circle cx="43" cy="27" r="6" fill="#FFFFFF"/>
                   </svg>
-                  <span class="cr-txt">crunchyroll</span>
+                  <span class="cr-logo-txt">crunchyroll</span>
                 </div>
-                <span class="quality-tag">ANIME</span>
+                <span class="svc-tier-tag">ANIME</span>
               </div>
             </div>
-            <div class="col-accent acc-cr"></div>
-            <div class="price-table">
-              <div class="p-row first-row">
-                <span class="p-dur">1 Month</span>
-                <span class="p-val">2,000 FCFA</span>
+            <div class="svc-body">
+              <div class="svc-subhead">
+                <span class="dot dot-cr"></span>
+                <span>Mega Fan &bull; Ad-Free</span>
               </div>
-              <div class="p-row">
-                <span class="p-dur">3 Months</span>
-                <span class="p-val">5,000 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">6 Months</span>
-                <span class="p-val">9,000 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">12 Months</span>
-                <span class="p-val">18,000 FCFA</span>
+              <div class="rows">
+                <div class="row lead">
+                  <span class="row-dur">1 Month</span>
+                  <span class="row-price">2,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">3 Months</span>
+                  <span class="row-price">5,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">6 Months</span>
+                  <span class="row-price">9,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">12 Months</span>
+                  <span class="row-price">18,000 FCFA</span>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- SPOTIFY -->
-          <div class="brand-col col-sp">
-            <div class="brand-photo">
+          <div class="svc-card card-sp">
+            <div class="svc-visual">
               <img src="../images/spotify-banner.jpg" alt="Spotify" />
-              <div class="brand-photo-fade"></div>
-              <div class="brand-logo-bar">
-                <div class="logo-left">
-                  <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#d1fae5;">Premium Audio</span>
-                </div>
-                <span class="quality-tag">MUSIC</span>
+              <div class="svc-visual-fade"></div>
+              <div class="svc-brand-bar">
+                <span class="sp-sub-txt">Spotify Premium</span>
+                <span class="svc-tier-tag">MUSIC</span>
               </div>
             </div>
-            <div class="col-accent acc-sp"></div>
-            <div class="price-table">
-              <div class="p-row first-row">
-                <span class="p-dur">1 Month</span>
-                <span class="p-val">2,000 FCFA</span>
+            <div class="svc-body">
+              <div class="svc-subhead">
+                <span class="dot dot-sp"></span>
+                <span>Ad-Free &amp; Offline Audio</span>
               </div>
-              <div class="p-row">
-                <span class="p-dur">3 Months</span>
-                <span class="p-val">5,500 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">6 Months</span>
-                <span class="p-val">11,000 FCFA</span>
-              </div>
-              <div class="p-row">
-                <span class="p-dur">12 Months</span>
-                <span class="p-val">20,000 FCFA</span>
+              <div class="rows">
+                <div class="row lead">
+                  <span class="row-dur">1 Month</span>
+                  <span class="row-price">2,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">3 Months</span>
+                  <span class="row-price">5,500 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">6 Months</span>
+                  <span class="row-price">11,000 FCFA</span>
+                </div>
+                <div class="row">
+                  <span class="row-dur">12 Months</span>
+                  <span class="row-price">20,000 FCFA</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SPECIAL COMBO PACKS -->
-        <section class="combos-section">
-          <div class="section-divider">
-            <span>Special Monthly Combo Packs</span>
+        <!-- 4. MONTHLY COMBO OFFERS -->
+        <section class="combos-wrap">
+          <div class="combos-heading">
+            <span>Monthly Combo Offers</span>
           </div>
-
-          <div class="combos-row">
+          <div class="grid-2">
             <!-- DUO COMBO -->
-            <div class="combo-box combo-duo">
-              <div class="combo-info">
-                <span class="combo-kicker">Save 1,000 FCFA</span>
-                <h2 class="combo-name">DUO COMBO</h2>
-                <p class="combo-includes">Netflix + Crunchyroll</p>
+            <div class="combo-card combo-duo">
+              <div class="combo-meta">
+                <span class="combo-eyebrow">Save 1,000 FCFA</span>
+                <h2 class="combo-title">Duo Combo</h2>
+                <p class="combo-desc">Netflix + Crunchyroll</p>
               </div>
-              <div class="combo-price-block">
-                <div class="combo-strike">5,000 FCFA</div>
-                <div class="combo-amount">4,000 FCFA</div>
-                <div class="combo-term">1 Month</div>
+              <div class="combo-pricing">
+                <div class="combo-was">5,000 FCFA</div>
+                <div class="combo-now">4,000 FCFA</div>
+                <div class="combo-period">1 Month</div>
               </div>
             </div>
 
             <!-- PACK TRIO COMBO -->
-            <div class="combo-box combo-trio">
-              <div class="combo-info">
-                <span class="combo-kicker">All 3 Platforms</span>
-                <h2 class="combo-name">PACK TRIO COMBO</h2>
-                <p class="combo-includes">Netflix + Crunchyroll + Spotify</p>
+            <div class="combo-card combo-trio">
+              <div class="combo-meta">
+                <span class="combo-eyebrow">All 3 Platforms</span>
+                <h2 class="combo-title">Pack Trio Combo</h2>
+                <p class="combo-desc">Netflix + Crunchyroll + Spotify</p>
               </div>
-              <div class="combo-price-block">
-                <div class="combo-strike">7,000 FCFA</div>
-                <div class="combo-amount">6,000 FCFA</div>
-                <div class="combo-term">1 Month</div>
+              <div class="combo-pricing">
+                <div class="combo-was">7,000 FCFA</div>
+                <div class="combo-now">6,000 FCFA</div>
+                <div class="combo-period">1 Month</div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- WEB DEVELOPMENT REMINDER BAND (CLEAN & EXECUTIVE) -->
-        <section class="web-services-band">
-          <div class="web-srv-left">
-            <span class="web-srv-kicker">CHRIS TECH • Web &amp; Digital Engineering</span>
-            <h3 class="web-srv-title">We Also Design &amp; Build Websites of All Types</h3>
-            <p class="web-srv-list">
+        <!-- 5. WEB DEVELOPMENT SERVICES BAR -->
+        <section class="web-bar">
+          <div>
+            <div class="web-bar-kicker">CHRIS TECH &bull; Web &amp; Software Engineering</div>
+            <div class="web-bar-title">We Also Design &amp; Build Websites of All Types</div>
+            <div class="web-bar-items">
               Business Websites &bull; E-Commerce &amp; WhatsApp Stores &bull; Restaurant QR Menus &bull; Clinics, Real Estate &amp; Web Apps
-            </p>
+            </div>
           </div>
-          <div class="web-srv-badge">
+          <div class="web-bar-pill">
             Free Live<br />Mockup First
           </div>
         </section>
 
-        <!-- CLEAN FOOTER: MODERN WHATSAPP VECTOR ICON + MTN MOMO ONLY -->
-        <footer class="poster-footer">
-          <div class="wa-contact">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 6. FOOTER: MODERN WHATSAPP ICON + OFFICIAL ORANGE MONEY ONLY -->
+        <footer class="footer">
+          <div class="wa-block">
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="waProGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <linearGradient id="waLuxuryGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#45E87E"/>
                   <stop offset="55%" stop-color="#25D366"/>
                   <stop offset="100%" stop-color="#128C7E"/>
                 </linearGradient>
               </defs>
-              <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#waProGrad)"/>
+              <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#waLuxuryGrad)"/>
               <path fill-rule="evenodd" clip-rule="evenodd" d="M32.06 14C22.14 14 14.08 22.05 14.08 31.97C14.08 35.14 14.91 38.23 16.48 40.95L14 50L23.26 47.57C25.9 49.01 28.94 49.78 32.06 49.78C41.98 49.78 50.04 41.73 50.04 31.81C50.04 21.89 41.98 14 32.06 14ZM32.06 46.75C29.36 46.75 26.71 46.02 24.4 44.65L23.85 44.32L18.35 45.76L19.82 40.4L19.46 39.83C17.95 37.43 17.15 34.67 17.15 31.83C17.15 23.62 23.84 16.93 32.07 16.93C40.29 16.93 46.98 23.62 46.98 31.84C46.98 40.06 40.28 46.75 32.06 46.75ZM40.24 35.61C39.79 35.39 37.59 34.3 37.18 34.15C36.77 34 36.47 33.93 36.17 34.38C35.87 34.83 35.01 35.84 34.75 36.14C34.49 36.44 34.23 36.48 33.78 36.25C33.33 36.03 31.89 35.55 30.18 34.03C28.85 32.84 27.95 31.38 27.69 30.93C27.43 30.48 27.66 30.24 27.89 30.01C28.09 29.81 28.34 29.49 28.56 29.23C28.79 28.97 28.86 28.78 29.01 28.48C29.16 28.18 29.09 27.92 28.97 27.69C28.86 27.47 27.96 25.26 27.59 24.36C27.23 23.49 26.86 23.61 26.58 23.59C26.32 23.58 26.02 23.58 25.72 23.58C25.42 23.58 24.94 23.69 24.53 24.14C24.12 24.59 22.96 25.67 22.96 27.88C22.96 30.09 24.57 32.22 24.79 32.52C25.02 32.82 27.95 37.34 32.45 39.28C33.52 39.74 34.35 40.02 35 40.23C36.07 40.57 37.05 40.52 37.82 40.41C38.68 40.28 40.47 39.33 40.84 38.28C41.21 37.23 41.21 36.33 41.1 36.14C40.99 35.95 40.69 35.84 40.24 35.61Z" fill="#FFFFFF"/>
             </svg>
             <div>
-              <div class="wa-meta-label">Order on WhatsApp</div>
-              <div class="wa-meta-phone">+237 698 945 916</div>
+              <div class="wa-eyebrow">Order on WhatsApp</div>
+              <div class="wa-num">+237 698 945 916</div>
             </div>
           </div>
 
-          <div class="momo-block">
-            <span class="momo-badge">MTN MoMo</span>
-            <div class="momo-text">
-              <span class="momo-title">Mobile Money Accepted</span>
-              <span class="momo-sub">Phone &bull; Smart TV &bull; Laptop</span>
+          <!-- Official Orange Money Block (NO MTN MoMo) -->
+          <div class="om-block">
+            <div class="om-square">
+              <span class="om-square-txt">orange</span>
+            </div>
+            <div class="om-copy">
+              <div class="om-title"><span>Orange</span> Money</div>
+              <div class="om-sub">Payment Accepted &bull; Phone, TV &amp; PC</div>
             </div>
           </div>
         </footer>
-      </main>
+      </div>
     </div>
   </div>
 </body>
