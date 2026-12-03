@@ -1126,7 +1126,7 @@
           </div>
           <h3 class="text-2xl sm:text-3xl font-bold" data-i18n="stream_card_title">Looking for Netflix, Crunchyroll &amp; Spotify Subscriptions?</h3>
           <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="stream_card_desc">
-            Visit our dedicated On-Demand Streaming Storefront for Netflix (1M: 3,000 FCFA • 3M: 7,000 FCFA • 6M: 13,000 FCFA • 12M: 25,000 FCFA), Crunchyroll (1M: 2,000 FCFA • 3M: 5,000 FCFA • 6M: 9,000 FCFA • 12M: 18,000 FCFA), Spotify (1M: 2,000 FCFA • 3M: 5,500 FCFA • 6M: 11,000 FCFA • 12M: 20,000 FCFA), Duo Combo (4,000 FCFA), or Pack Trio Combo (6,000 FCFA) with Orange Money &amp; MTN MoMo!
+            Visit our dedicated On-Demand Streaming Storefront for Netflix (1M: 3,000 FCFA • 3M: 7,000 FCFA • 6M: 13,000 FCFA • 12M: 25,000 FCFA), Crunchyroll (1M: 2,000 FCFA • 3M: 5,000 FCFA • 6M: 9,000 FCFA • 12M: 18,000 FCFA), Spotify (1M: 2,000 FCFA • 3M: 5,500 FCFA • 6M: 11,000 FCFA • 12M: 20,000 FCFA), Duo Combo (4,000 FCFA), or Pack Trio Combo (6,000 FCFA) with MTN MoMo!
           </p>
         </div>
         <a href="#/subscriptions" onclick="switchAppRoute('subscriptions')" class="btn-warm !bg-rose-600 hover:!bg-rose-500 !text-white shrink-0 w-full lg:w-auto">
@@ -1343,7 +1343,7 @@
         </div>
         <h1 class="text-3xl sm:text-5xl font-bold" data-i18n="store_h1">Netflix, Crunchyroll &amp; Spotify in FCFA</h1>
         <p class="text-sm sm:text-base" style="color: var(--text-secondary);" data-i18n="store_sub">
-          No international bank card required. Pay securely via Orange Money or MTN MoMo and receive your private profile login & PIN directly on WhatsApp within 5 minutes.
+          No international bank card required. Pay securely via MTN MoMo and receive your private profile login & PIN directly on WhatsApp within 5 minutes.
         </p>
       </div>
 
@@ -1359,7 +1359,7 @@
         <div class="glass-card p-5 flex items-start gap-3.5">
           <div class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">02</div>
           <div>
-            <h4 class="font-bold text-sm text-white">Send Orange Money / MTN MoMo</h4>
+            <h4 class="font-bold text-sm text-white">Send MTN MoMo</h4>
             <p class="text-xs mt-1" style="color: var(--text-secondary);">Send the amount to <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> and reply on WhatsApp with a screenshot (capture) of your payment.</p>
           </div>
         </div>
@@ -1405,26 +1405,26 @@
             </div>
 
             <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Films, séries, weekends, moments en famille ou entre amis. Choisissez votre durée ci-dessous et payez facilement avec <strong>MTN MoMo</strong> ou <strong>Orange Money</strong>.
+              Films, séries, weekends, moments en famille ou entre amis. Choisissez votre durée ci-dessous et payez facilement avec <strong>MTN MoMo</strong>.
             </p>
 
-            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M) -->
+            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M — Click Any Price to Order Immediately) -->
             <div class="space-y-2 pt-1">
               <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Select Netflix Duration:</span>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="selectNetflixTier('1m')" id="nfTier-1m" class="nf-tier-btn p-2.5 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-left transition cursor-pointer">
+                <button type="button" onclick="selectNetflixTier('1m', true)" id="nfTier-1m" class="nf-tier-btn p-2.5 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">1 Month</span>
                   <span id="nfTierPrice-1m" class="mono text-xs font-extrabold text-rose-300">3,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectNetflixTier('3m')" id="nfTier-3m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectNetflixTier('3m', true)" id="nfTier-3m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">3 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">7,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectNetflixTier('6m')" id="nfTier-6m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectNetflixTier('6m', true)" id="nfTier-6m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">6 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">13,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectNetflixTier('12m')" id="nfTier-12m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectNetflixTier('12m', true)" id="nfTier-12m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">12 Months</span>
                   <span class="mono text-xs font-extrabold text-emerald-300">25,000 FCFA</span>
                 </button>
@@ -1474,26 +1474,26 @@
             </div>
 
             <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Suivez vos animés, vos héros et vos univers préférés sans publicité. <strong>CHRIS TECH</strong> facilite l'accès avec <strong>MTN MoMo</strong> et <strong>Orange Money</strong>.
+              Suivez vos animés, vos héros et vos univers préférés sans publicité. <strong>CHRIS TECH</strong> facilite l'accès avec <strong>MTN MoMo</strong>.
             </p>
 
-            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M) -->
+            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M — Click Any Price to Order Immediately) -->
             <div class="space-y-2 pt-1">
               <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Select Crunchyroll Duration:</span>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="selectCrunchyTier('1m')" id="crTier-1m" class="cr-tier-btn p-2.5 rounded-xl border-2 border-orange-500 bg-orange-500/20 text-left transition cursor-pointer">
+                <button type="button" onclick="selectCrunchyTier('1m', true)" id="crTier-1m" class="cr-tier-btn p-2.5 rounded-xl border-2 border-orange-500 bg-orange-500/20 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">1 Month</span>
                   <span id="crTierPrice-1m" class="mono text-xs font-extrabold text-orange-300">2,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectCrunchyTier('3m')" id="crTier-3m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectCrunchyTier('3m', true)" id="crTier-3m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">3 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">5,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectCrunchyTier('6m')" id="crTier-6m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectCrunchyTier('6m', true)" id="crTier-6m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">6 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">9,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectCrunchyTier('12m')" id="crTier-12m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectCrunchyTier('12m', true)" id="crTier-12m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">12 Months</span>
                   <span class="mono text-xs font-extrabold text-emerald-300">18,000 FCFA</span>
                 </button>
@@ -1548,26 +1548,26 @@
             </div>
 
             <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Écoutez vos playlists, artistes préférés et podcasts sans aucune pub, même hors-ligne. Payez facilement en FCFA avec <strong>MTN MoMo</strong> ou <strong>Orange Money</strong>.
+              Écoutez vos playlists, artistes préférés et podcasts sans aucune pub, même hors-ligne. Payez facilement en FCFA avec <strong>MTN MoMo</strong>.
             </p>
 
-            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M) -->
+            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M — Click Any Price to Order Immediately) -->
             <div class="space-y-2 pt-1">
               <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Select Spotify Duration:</span>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="selectSpotifyTier('1m')" id="spTier-1m" class="sp-tier-btn p-2.5 rounded-xl border-2 border-[#1DB954] bg-[#1DB954]/20 text-left transition cursor-pointer">
+                <button type="button" onclick="selectSpotifyTier('1m', true)" id="spTier-1m" class="sp-tier-btn p-2.5 rounded-xl border-2 border-[#1DB954] bg-[#1DB954]/20 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">1 Month</span>
                   <span class="mono text-xs font-extrabold text-[#4ade80]">2,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectSpotifyTier('3m')" id="spTier-3m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectSpotifyTier('3m', true)" id="spTier-3m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">3 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">5,500 FCFA</span>
                 </button>
-                <button type="button" onclick="selectSpotifyTier('6m')" id="spTier-6m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectSpotifyTier('6m', true)" id="spTier-6m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">6 Months</span>
                   <span class="mono text-xs font-extrabold text-amber-300">11,000 FCFA</span>
                 </button>
-                <button type="button" onclick="selectSpotifyTier('12m')" id="spTier-12m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
+                <button type="button" onclick="selectSpotifyTier('12m', true)" id="spTier-12m" class="sp-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-[#1DB954]/60 text-left transition cursor-pointer">
                   <span class="block text-[11px] font-bold text-white">12 Months</span>
                   <span class="mono text-xs font-extrabold text-emerald-300">20,000 FCFA</span>
                 </button>
@@ -1688,7 +1688,7 @@
               <span class="text-amber-400 font-bold group-open:rotate-45 transition">+</span>
             </summary>
             <p class="text-xs sm:text-sm mt-3 leading-relaxed" style="color: var(--text-secondary);">
-              Click any plan to generate your Order ID and open WhatsApp. Send the exact FCFA amount via <strong>Orange Money or MTN MoMo</strong> to <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> and send a screenshot (capture) of your payment. Your account login, password, and private profile PIN are delivered within <strong>5 minutes</strong>!
+              Click any plan to generate your Order ID and open WhatsApp. Send the exact FCFA amount via <strong>MTN MoMo</strong> to <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> and send a screenshot (capture) of your payment. Your account login, password, and private profile PIN are delivered within <strong>5 minutes</strong>!
             </p>
           </details>
 
@@ -1864,7 +1864,7 @@
         <ul id="ordHowItWorksList" class="space-y-1.5 text-zinc-200">
           <li><strong>1. Fill your details below</strong> — Your name, WhatsApp number, and chosen duration are automatically added to your order.</li>
           <li><strong>2. Tap the WhatsApp button</strong> — A complete pre-written message opens directly in CHRIS TECH WhatsApp (<strong>+237 698 945 916</strong>).</li>
-          <li><strong>3. Pay via MTN MoMo / Orange Money</strong> — Send the payment screenshot and receive your private profile login &amp; 4-digit PIN in <strong>under 5 minutes</strong>!</li>
+          <li><strong>3. Pay via MTN MoMo</strong> — Send the payment screenshot and receive your private profile login &amp; 4-digit PIN right away!</li>
         </ul>
       </div>
 
@@ -1902,8 +1902,7 @@
           <div>
             <label class="text-xs font-semibold block mb-1">Payment Method</label>
             <select id="ordPayMethod" onchange="updateOrderWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-[var(--panel-border)] text-xs font-semibold">
-              <option value="MTN MoMo">MTN MoMo (+237 698 945 916)</option>
-              <option value="Orange Money">Orange Money (+237 698 945 916)</option>
+              <option value="MTN MoMo" selected>MTN MoMo (+237 698 945 916)</option>
             </select>
           </div>
           <div>
@@ -1914,10 +1913,10 @@
         <div id="ordRefFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
 
         <!-- Live Pre-Written WhatsApp Message Preview -->
-        <details class="rounded-xl bg-emerald-950/35 border border-emerald-500/35 p-3">
+        <details open class="rounded-xl bg-emerald-950/35 border border-emerald-500/35 p-3">
           <summary class="text-[11px] font-bold text-emerald-300 cursor-pointer select-none flex items-center justify-between">
-            <span>💬 Preview Pre-Written WhatsApp Message</span>
-            <span class="mono text-[10px] opacity-80">Tap to view</span>
+            <span>💬 Pre-Written WhatsApp Message Preview</span>
+            <span class="mono text-[10px] opacity-80">Ready to send</span>
           </summary>
           <pre id="ordWaLivePreview" class="mt-2 whitespace-pre-wrap font-sans text-[11px] leading-relaxed text-zinc-200 bg-black/50 p-2.5 rounded-lg border border-white/10"></pre>
         </details>
@@ -1977,7 +1976,7 @@
           <div class="w-6 h-6 rounded-lg bg-[#e5a97c]/20 border border-[#e5a97c]/50 text-[#e5a97c] font-bold flex items-center justify-center shrink-0 text-[10px] mono">PX</div>
           <div class="p-3 rounded-2xl rounded-tl-sm bg-white/10 border border-white/10 text-zinc-100 leading-relaxed">
             👋 Hi! I'm <strong>Paul_x.01</strong>, the trained assistant for <strong>CHRIS TECH (Bashimiki Paul Chris)</strong>.<br/><br/>
-            Ask me anything about <strong>Netflix</strong>, <strong>Crunchyroll</strong>, the <strong>2-Day Discount Countdown (-500 FCFA / -300 FCFA)</strong>, <strong>Orange Money / MTN MoMo</strong>, or ordering a <strong>custom website</strong>!
+            Ask me anything about <strong>Netflix</strong>, <strong>Crunchyroll</strong>, the <strong>2-Day Discount Countdown (-500 FCFA / -300 FCFA)</strong>, <strong>MTN MoMo</strong>, or ordering a <strong>custom website</strong>!
           </div>
         </div>
       </div>
@@ -1986,7 +1985,7 @@
       <div class="px-3 py-2 border-t border-[var(--panel-border)] bg-black/80 flex flex-wrap gap-1.5">
         <button type="button" onclick="askPaulX('What are Netflix and Crunchyroll prices?')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#b47346] text-white text-[10px] font-semibold transition cursor-pointer">🎬 Streaming Prices</button>
         <button type="button" onclick="askPaulX('Is there a 2-day discount promo?')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#b47346] text-white text-[10px] font-semibold transition cursor-pointer">🔥 2-Day Discount</button>
-        <button type="button" onclick="askPaulX('How do I pay with Orange Money or MTN MoMo?')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#b47346] text-white text-[10px] font-semibold transition cursor-pointer">💳 How to Pay</button>
+        <button type="button" onclick="askPaulX('How do I pay with MTN MoMo?')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#b47346] text-white text-[10px] font-semibold transition cursor-pointer">💳 How to Pay</button>
         <button type="button" onclick="askPaulX('What web services does Chris Tech offer?')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#b47346] text-white text-[10px] font-semibold transition cursor-pointer">💻 Web Services</button>
       </div>
 
@@ -2201,7 +2200,7 @@
         after_badge: "✓ With Your Custom BPC Platform",
         after_title: "Automated 24/7 Orders, Bookings & Credibility",
         stream_card_title: "Looking for Netflix, Crunchyroll & Spotify Subscriptions?",
-        stream_card_desc: "Visit our dedicated On-Demand Streaming Storefront for Netflix (1M: 3,000 FCFA • 3M: 7,000 FCFA • 6M: 13,000 FCFA • 12M: 25,000 FCFA), Crunchyroll (1M: 2,000 FCFA • 3M: 5,000 FCFA • 6M: 9,000 FCFA • 12M: 18,000 FCFA), Spotify (1M: 2,000 FCFA • 3M: 5,500 FCFA • 6M: 11,000 FCFA • 12M: 20,000 FCFA), Duo Combo (4,000 FCFA), or Pack Trio Combo (6,000 FCFA) with Orange Money & MTN MoMo!",
+        stream_card_desc: "Visit our dedicated On-Demand Streaming Storefront for Netflix (1M: 3,000 FCFA • 3M: 7,000 FCFA • 6M: 13,000 FCFA • 12M: 25,000 FCFA), Crunchyroll (1M: 2,000 FCFA • 3M: 5,000 FCFA • 6M: 9,000 FCFA • 12M: 18,000 FCFA), Spotify (1M: 2,000 FCFA • 3M: 5,500 FCFA • 6M: 11,000 FCFA • 12M: 20,000 FCFA), Duo Combo (4,000 FCFA), or Pack Trio Combo (6,000 FCFA) with MTN MoMo!",
         stream_card_cta: "Open Streaming Store →",
         contact_h2: "Request Your Free Live Mockup",
         contact_sub: "Fill in your details below to send your project request straight to my WhatsApp (+237 698 945 916).",
@@ -2219,7 +2218,7 @@
         store_flash_claim: "Claim 4,000 FCFA Flash Deal →",
         store_eyebrow: "On-Demand Digital Streaming Store • Instant Activation",
         store_h1: "Netflix, Crunchyroll & Spotify in FCFA",
-        store_sub: "No international credit card needed. Pay easily via Orange Money or MTN MoMo and receive your dedicated account credentials directly on WhatsApp within minutes."
+        store_sub: "No international credit card needed. Pay easily via MTN MoMo and receive your dedicated account credentials directly on WhatsApp within minutes."
       },
       fr: {
         nav_role: "Développeur Full-Stack & Solutions Digitales",
@@ -2275,7 +2274,7 @@
         after_badge: "✓ Avec Votre Plateforme BPC Sur-Mesure",
         after_title: "Commandes, Réservations & Crédibilité 24h/24",
         stream_card_title: "Vous Cherchez Netflix, Crunchyroll ou Spotify à la Demande ?",
-        stream_card_desc: "Visitez notre boutique dédiée aux abonnements Streaming : Netflix (1M: 3 000 FCFA • 3M: 7 000 FCFA • 6M: 13 000 FCFA • 12M: 25 000 FCFA), Crunchyroll (1M: 2 000 FCFA • 3M: 5 000 FCFA • 6M: 9 000 FCFA • 12M: 18 000 FCFA), Spotify (1M: 2 000 FCFA • 3M: 5 500 FCFA • 6M: 11 000 FCFA • 12M: 20 000 FCFA), Duo Combo (4 000 FCFA) ou Pack Trio Combo (6 000 FCFA) via Orange Money & MTN MoMo !",
+        stream_card_desc: "Visitez notre boutique dédiée aux abonnements Streaming : Netflix (1M: 3 000 FCFA • 3M: 7 000 FCFA • 6M: 13 000 FCFA • 12M: 25 000 FCFA), Crunchyroll (1M: 2 000 FCFA • 3M: 5 000 FCFA • 6M: 9 000 FCFA • 12M: 18 000 FCFA), Spotify (1M: 2 000 FCFA • 3M: 5 500 FCFA • 6M: 11 000 FCFA • 12M: 20 000 FCFA), Duo Combo (4 000 FCFA) ou Pack Trio Combo (6 000 FCFA) via MTN MoMo !",
         stream_card_cta: "Ouvrir la Boutique Streaming →",
         contact_h2: "Demander Votre Maquette Gratuite",
         contact_sub: "Remplissez vos informations ci-dessous pour envoyer votre demande directement sur mon WhatsApp (+237 698 945 916).",
@@ -2293,7 +2292,7 @@
         store_flash_claim: "Profiter de l'Offre Flash 4 000 FCFA →",
         store_eyebrow: "Boutique Streaming à la Demande • Activation Instantanée",
         store_h1: "Abonnements Netflix, Crunchyroll & Spotify en FCFA",
-        store_sub: "Aucune carte bancaire requise. Payez simplement par Orange Money ou MTN MoMo et recevez vos accès dédiés directement sur WhatsApp en quelques minutes."
+        store_sub: "Aucune carte bancaire requise. Payez simplement par MTN MoMo et recevez vos accès dédiés directement sur WhatsApp en quelques minutes."
       }
     };
     function toggleLang() {
@@ -2861,7 +2860,7 @@ Looking forward to your reply!`;
       return endsAt > Date.now();
     }
 
-    function selectNetflixTier(key) {
+    function selectNetflixTier(key, openModalNow) {
       if (!NETFLIX_TIERS[key]) return;
       selectedNetflixKey = key;
       document.querySelectorAll('.nf-tier-btn').forEach(btn => {
@@ -2870,9 +2869,10 @@ Looking forward to your reply!`;
       const activeBtn = document.getElementById('nfTier-' + key);
       if (activeBtn) activeBtn.className = 'nf-tier-btn p-2.5 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-left transition cursor-pointer';
       renderStreamingCardPrices();
+      if (openModalNow) orderNetflixCard();
     }
 
-    function selectCrunchyTier(key) {
+    function selectCrunchyTier(key, openModalNow) {
       if (!CRUNCHY_TIERS[key]) return;
       selectedCrunchyKey = key;
       document.querySelectorAll('.cr-tier-btn').forEach(btn => {
@@ -2881,9 +2881,10 @@ Looking forward to your reply!`;
       const activeBtn = document.getElementById('crTier-' + key);
       if (activeBtn) activeBtn.className = 'cr-tier-btn p-2.5 rounded-xl border-2 border-orange-500 bg-orange-500/20 text-left transition cursor-pointer';
       renderStreamingCardPrices();
+      if (openModalNow) orderCrunchyrollCard();
     }
 
-    function selectSpotifyTier(key) {
+    function selectSpotifyTier(key, openModalNow) {
       if (!SPOTIFY_TIERS[key]) return;
       selectedSpotifyKey = key;
       document.querySelectorAll('.sp-tier-btn').forEach(btn => {
@@ -2892,6 +2893,7 @@ Looking forward to your reply!`;
       const activeBtn = document.getElementById('spTier-' + key);
       if (activeBtn) activeBtn.className = 'sp-tier-btn p-2.5 rounded-xl border-2 border-[#1DB954] bg-[#1DB954]/20 text-left transition cursor-pointer';
       renderStreamingCardPrices();
+      if (openModalNow) orderSpotifyCard();
     }
 
     function renderStreamingCardPrices() {
@@ -3113,48 +3115,48 @@ Looking forward to your reply!`;
         const isPromo1m = promo && durKey === '1m';
         price = isPromo1m ? nf.promoPrice : nf.price;
         planName = `Netflix 4K (${nf.label}${isPromo1m ? ' — 2-Day Promo -500 FCFA' : ''})`;
-        selectNetflixTier(durKey);
+        selectNetflixTier(durKey, false);
         howBullets = `
           <li><strong>1. Private Netflix 4K Profile:</strong> You receive your own dedicated profile protected by a personal 4-digit PIN (works on Phone, TV &amp; PC).</li>
-          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Netflix ${nf.label} (${price.toLocaleString()} FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
-          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send payment via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot to get instant access + full warranty!</li>`;
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Netflix ${nf.label} (${price.toLocaleString()} FCFA)</strong> &amp; MTN MoMo details are pre-written automatically.</li>
+          <li><strong>3. Pay via MTN MoMo:</strong> Send payment via <strong>MTN MoMo (+237 698 945 916)</strong> + screenshot on WhatsApp to get your access right away!</li>`;
       } else if (svc === 'crunchyroll') {
         const cr = CRUNCHY_TIERS[durKey] || CRUNCHY_TIERS['1m'];
         durLabel = cr.label;
         const isPromo1m = promo && durKey === '1m';
         price = isPromo1m ? cr.promoPrice : cr.price;
         planName = `Crunchyroll Mega Fan (${cr.label}${isPromo1m ? ' — 2-Day Promo -300 FCFA' : ''})`;
-        selectCrunchyTier(durKey);
+        selectCrunchyTier(durKey, false);
         howBullets = `
           <li><strong>1. Ad-Free Anime Mega Fan:</strong> Watch simulcast episodes in HD/4K with offline downloads on Android, iPhone, Smart TV &amp; PC.</li>
-          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Crunchyroll ${cr.label} (${price.toLocaleString()} FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
-          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send payment via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot to receive your login right away!</li>`;
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Crunchyroll ${cr.label} (${price.toLocaleString()} FCFA)</strong> &amp; MTN MoMo details are pre-written automatically.</li>
+          <li><strong>3. Pay via MTN MoMo:</strong> Send payment via <strong>MTN MoMo (+237 698 945 916)</strong> + screenshot on WhatsApp to receive your login right away!</li>`;
       } else if (svc === 'spotify') {
         const sp = SPOTIFY_TIERS[durKey] || SPOTIFY_TIERS['1m'];
         durLabel = sp.label;
         price = sp.price;
         planName = `Spotify Premium (${sp.label})`;
-        selectSpotifyTier(durKey);
+        selectSpotifyTier(durKey, false);
         howBullets = `
           <li><strong>1. Ad-Free Music &amp; Offline Listening:</strong> Unlimited skips, high-quality audio, podcasts, and offline downloads on Phone, PC &amp; Smart Speakers.</li>
-          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Spotify ${sp.label} (${price.toLocaleString()} FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
-          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send payment via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot to activate immediately!</li>`;
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Spotify ${sp.label} (${price.toLocaleString()} FCFA)</strong> &amp; MTN MoMo details are pre-written automatically.</li>
+          <li><strong>3. Pay via MTN MoMo:</strong> Send payment via <strong>MTN MoMo (+237 698 945 916)</strong> + screenshot on WhatsApp to activate right away!</li>`;
       } else if (svc === 'trio') {
         durLabel = '1 Month (All 3 Platforms)';
         price = 6000;
         planName = 'Pack Trio Combo (Netflix 4K + Crunchyroll + Spotify — 1 Month)';
         howBullets = `
           <li><strong>1. All 3 Platforms Included:</strong> Enjoy <strong>Netflix 4K</strong> (Private Profile + PIN), <strong>Crunchyroll Mega Fan</strong> (Ad-Free Anime), AND <strong>Spotify Premium</strong> (Ad-Free Music) for 1 full month!</li>
-          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Pack Trio Combo 1 Month (6,000 FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
-          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send <strong>6,000 FCFA</strong> via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot and get all 3 activations in 5 minutes!</li>`;
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Pack Trio Combo 1 Month (6,000 FCFA)</strong> &amp; MTN MoMo details are pre-written automatically.</li>
+          <li><strong>3. Pay via MTN MoMo:</strong> Send <strong>6,000 FCFA</strong> via <strong>MTN MoMo (+237 698 945 916)</strong> + screenshot on WhatsApp and get all 3 accounts!</li>`;
       } else {
         durLabel = '1 Month (Both Platforms)';
         price = 4000;
         planName = 'Combo Pack (Netflix 4K + Crunchyroll Mega Fan — 1 Month)';
         howBullets = `
           <li><strong>1. Both Platforms Included:</strong> Get <strong>1 full month of Netflix 4K</strong> (Private Profile + PIN) AND <strong>1 full month of Crunchyroll Mega Fan</strong> (Save 1,000 FCFA!).</li>
-          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Duo Combo 1 Month (4,000 FCFA)</strong> &amp; payment choice are pre-written automatically.</li>
-          <li><strong>3. Pay &amp; Activate in 5 Min:</strong> Send <strong>4,000 FCFA</strong> via <strong>MTN MoMo / Orange Money (+237 698 945 916)</strong> + screenshot and get both accounts in 5 minutes!</li>`;
+          <li><strong>2. Confirm on WhatsApp:</strong> Tap the green button below — your Name, Phone, <strong>Duo Combo 1 Month (4,000 FCFA)</strong> &amp; MTN MoMo details are pre-written automatically.</li>
+          <li><strong>3. Pay via MTN MoMo:</strong> Send <strong>4,000 FCFA</strong> via <strong>MTN MoMo (+237 698 945 916)</strong> + screenshot on WhatsApp and get both accounts!</li>`;
       }
 
       pendingOrderDraft.durationLabel = durLabel;
@@ -3178,7 +3180,7 @@ Looking forward to your reply!`;
       const clientName = (document.getElementById('ordClientName')?.value || '').trim() || '[Your Name]';
       const countryCode = document.getElementById('ordCountryCode')?.value || '+237';
       const phone = (document.getElementById('ordPhoneNum')?.value || '').trim() || '[Your WhatsApp Number]';
-      const payMethod = document.getElementById('ordPayMethod')?.value || 'MTN MoMo';
+      const payMethod = 'MTN MoMo';
 
       const svcMap = {
         netflix: 'Netflix 4K Ultra HD',
@@ -3211,7 +3213,7 @@ I want to order the following subscription:
 • *Total Amount:* ${Number(pendingOrderDraft.priceFcfa).toLocaleString()} FCFA
 • *Payment Method:* ${payMethod}${promoBannerLine}${refLine}${bonusLine}
 ━━━━━━━━━━━━━━━━━━
-💳 I am ready to pay via *${payMethod}* to *${ORANGE_MONEY_DISPLAY}* and send my payment screenshot (capture) for instant 5-minute activation!`;
+💳 I am ready to pay via *${payMethod}* to *${ORANGE_MONEY_DISPLAY}* and send my payment screenshot (capture) right here!`;
     }
 
     function updateOrderWhatsAppPreview() {
@@ -3266,7 +3268,7 @@ I want to order the following subscription:
         if (nEl && !nEl.value && savedProf.name) nEl.value = savedProf.name;
         if (cEl && savedProf.countryCode) cEl.value = savedProf.countryCode;
         if (pEl && !pEl.value && savedProf.phone) pEl.value = savedProf.phone;
-        if (pmEl && savedProf.payMethod) pmEl.value = savedProf.payMethod;
+        if (pmEl) pmEl.value = 'MTN MoMo';
       }
 
       const savedRef = detectIncomingReferralCode();
@@ -3355,11 +3357,11 @@ I want to order the following subscription:
       updateOrderWhatsAppPreview();
     }
 
-    async function submitOrderAndRedirect() {
+    function submitOrderAndRedirect() {
       const clientName = document.getElementById('ordClientName').value.trim();
       const countryCode = document.getElementById('ordCountryCode').value;
       const phone = document.getElementById('ordPhoneNum').value.trim();
-      const payMethod = document.getElementById('ordPayMethod')?.value || 'MTN MoMo';
+      const payMethod = 'MTN MoMo';
       if (!clientName || !phone) {
         alert('Please enter your Full Name and WhatsApp Phone Number so your pre-written WhatsApp order includes your details.');
         return;
@@ -3412,23 +3414,31 @@ I want to order the following subscription:
       });
       saveCrmStore(store);
 
-      // Post to Node.js backend if running on local Express server
+      // Fire-and-forget post to local Node.js backend if running on localhost:4000 (never blocks WhatsApp redirect)
       if (API_BASE) {
         try {
-          await fetch(`${API_BASE}/orders`, {
+          fetch(`${API_BASE}/orders`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newOrder)
-          });
+          }).catch(() => {});
         } catch (e) {}
       }
 
-      // Ask permission for future browser promo push alerts cleanly on user gesture
-      try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
-
       const waMsg = buildOrderWhatsAppMessage(orderCode);
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`;
       closeOrderModal();
-      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`, '_blank');
+
+      // Bulletproof iPhone Safari, Android & Desktop WhatsApp launch (never blocked by popup blockers)
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = waUrl;
+      } else {
+        const win = window.open(waUrl, '_blank');
+        if (!win || win.closed || typeof win.closed === 'undefined') {
+          window.location.href = waUrl;
+        }
+      }
     }
 
     // 2-Day Admin-Activated Discount Countdown UI + Live Cross-Tab & Native Browser Broadcast Notification
@@ -3597,8 +3607,8 @@ I want to order the following subscription:
 
       if (/(pay|orange|mtn|momo|money|card|carte|fcfa|sendwave|taptap|capture|screenshot)/.test(q)) {
         return isFr
-          ? `💳 <strong>Paiement Orange Money / MTN MoMo :</strong><br/>Envoyez le montant en FCFA au <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> et envoyez la capture sur WhatsApp. Activation garantie en <strong>5 minutes</strong> !`
-          : `💳 <strong>Easy Local & International Payment:</strong><br/>No credit card needed! Pay via <strong>Orange Money or MTN MoMo</strong> to <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> and send your payment screenshot on WhatsApp. Delivery takes under <strong>5 minutes</strong>!`;
+          ? `💳 <strong>Paiement MTN MoMo :</strong><br/>Envoyez le montant en FCFA au <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> et envoyez la capture sur WhatsApp. Activation garantie en <strong>5 minutes</strong> !`
+          : `💳 <strong>Easy Local & International Payment:</strong><br/>No credit card needed! Pay via <strong>MTN MoMo</strong> to <strong>+237 698 945 916 (Bashimiki Paul Chris)</strong> and send your payment screenshot on WhatsApp. Delivery takes under <strong>5 minutes</strong>!`;
       }
 
       if (/(free|gratuit|bonus|vip|website.*netflix|netflix.*website)/.test(q)) {
@@ -3633,8 +3643,8 @@ I want to order the following subscription:
 
       if (/(hi|hello|hey|bonjour|salut|yo|good|merci|thank)/.test(q)) {
         return isFr
-          ? `👋 Bonjour ! Je suis <strong>Paul_x.01</strong>. Comment puis-je vous aider aujourd'hui ? Demandez-moi les tarifs <strong>Netflix / Crunchyroll</strong>, le <strong>paiement Orange Money / MTN MoMo</strong>, la <strong>promo 2 jours</strong>, ou nos <strong>services web</strong> !`
-          : `👋 Hello! I'm <strong>Paul_x.01</strong>. How can I help you today? Ask me about <strong>Netflix & Crunchyroll prices</strong>, <strong>Orange Money / MTN MoMo</strong>, the <strong>2-Day Discount Countdown</strong>, or <strong>CHRIS TECH web services</strong>!`;
+          ? `👋 Bonjour ! Je suis <strong>Paul_x.01</strong>. Comment puis-je vous aider aujourd'hui ? Demandez-moi les tarifs <strong>Netflix / Crunchyroll</strong>, le <strong>paiement MTN MoMo</strong>, la <strong>promo 2 jours</strong>, ou nos <strong>services web</strong> !`
+          : `👋 Hello! I'm <strong>Paul_x.01</strong>. How can I help you today? Ask me about <strong>Netflix & Crunchyroll prices</strong>, <strong>MTN MoMo</strong>, the <strong>2-Day Discount Countdown</strong>, or <strong>CHRIS TECH web services</strong>!`;
       }
 
       return `🤖 Thanks for asking! Here is how <strong>CHRIS TECH</strong> can help you immediately:<br/>• <strong>Streaming:</strong> Netflix (3,000 FCFA / 7,000 FCFA / 13,000 FCFA / 25,000 FCFA), Crunchyroll (2,000 FCFA / 5,000 FCFA / 9,000 FCFA / 18,000 FCFA), Combo 1M (<strong>4,000 FCFA</strong>)<br/>• <strong>Web Development:</strong> Free live mockup first, 48–72h delivery + 1 Month Free Netflix<br/>• <strong>WhatsApp Direct:</strong> <a href="https://wa.me/237698945916" target="_blank" class="underline text-amber-300">+237 698 945 916</a>`;
