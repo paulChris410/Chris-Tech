@@ -114,7 +114,7 @@
       </div>
     </header>
 
-    <!-- MODULE 1: 2-DAY DISCOUNT COUNTDOWN CONTROLLER (-500F Netflix / -300F Crunchyroll) -->
+    <!-- MODULE 1: 2-DAY DISCOUNT COUNTDOWN CONTROLLER (-500 FCFA Netflix / -300 FCFA Crunchyroll) -->
     <section class="glass-card p-6 sm:p-7 border-2 border-rose-500/60 bg-gradient-to-r from-rose-950/60 via-black/75 to-orange-950/55 space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-1.5 max-w-2xl">
@@ -123,7 +123,7 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white">Activate 48-Hour Discount Banner & Notify All Users</h2>
           <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-            When activated, a live <strong class="text-amber-300">DAYS : HRS : MIN : SEC</strong> banner immediately appears at the top of the Streaming Storefront, pops up a live promo alert to all visitors, and drops prices to <strong class="text-rose-300">Netflix 2,500 FCFA (-500F)</strong> & <strong class="text-orange-300">Crunchyroll 1,700 FCFA (-300F)</strong>!
+            When activated, a live <strong class="text-amber-300">DAYS : HRS : MIN : SEC</strong> banner immediately appears at the top of the Streaming Storefront, pops up a live promo alert to all visitors, and drops prices to <strong class="text-rose-300">Netflix 2,500 FCFA (-500 FCFA)</strong> & <strong class="text-orange-300">Crunchyroll 1,700 FCFA (-300 FCFA)</strong>!
           </p>
         </div>
 
@@ -181,7 +181,7 @@
       <div class="glass-card p-5">
         <span class="mono text-[11px] uppercase" style="color: var(--text-muted);">DIRECT ACCOUNT COSTS</span>
         <div id="statDirectCost" class="serif text-3xl font-bold text-rose-400 mt-1">0 FCFA</div>
-        <span class="text-xs" style="color: var(--text-secondary);">Netflix: 1,800F • Crunchy: 1,500F</span>
+        <span class="text-xs" style="color: var(--text-secondary);">Netflix: 1,800 FCFA • Crunchy: 1,500 FCFA</span>
       </div>
       <div class="glass-card p-5 border border-emerald-500/45">
         <span class="mono text-[11px] uppercase text-emerald-300">NET PROFIT (FCFA)</span>
@@ -200,7 +200,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--panel-border)] pb-3">
         <div>
           <h3 class="text-lg font-bold text-emerald-300">🔔 Referral Alerts & 3-Invite Loyalty Leaderboard</h3>
-          <p class="text-xs" style="color: var(--text-secondary);">Tracks 1/3, 2/3 & 3/3 winners eligible for -500F Netflix (2,500F) or -300F Crunchyroll (1,700F).</p>
+          <p class="text-xs" style="color: var(--text-secondary);">Tracks 1/3, 2/3 & 3/3 winners eligible for -500 FCFA Netflix (2,500 FCFA) or -300 FCFA Crunchyroll (1,700 FCFA).</p>
         </div>
         <button onclick="markAllAdminNotificationsRead()" class="btn-ghost !py-1.5 !px-3 !text-xs">✓ Mark All Read</button>
       </div>
@@ -345,7 +345,7 @@
           customerName: 'Franck Ndongo',
           customerPhone: '+237691223344',
           referralCode: 'FRA-482',
-          message: '🎉 REWARD UNLOCKED: Franck Ndongo (FRA-482) reached 3/3 valid invites! Eligible for -500F Netflix (2,500F) or -300F Crunchyroll (1,700F).',
+          message: '🎉 REWARD UNLOCKED: Franck Ndongo (FRA-482) reached 3/3 valid invites! Eligible for -500 FCFA Netflix (2,500 FCFA) or -300 FCFA Crunchyroll (1,700 FCFA).',
           isRead: false,
           createdAt: new Date(Date.now() - 2 * 3600000).toISOString()
         }
@@ -454,7 +454,7 @@
       syncWithServer();
     }
 
-    // 2-Day Discount Countdown Activator (-500F Netflix / -300F Crunchyroll) & Live User Notifier
+    // 2-Day Discount Countdown Activator (-500 FCFA Netflix / -300 FCFA Crunchyroll) & Live User Notifier
     function activateTwoDayPromo(active) {
       const store = getStore();
       store.settings.flashEndsAt = active ? new Date(Date.now() + 48 * 3600 * 1000).toISOString() : null;
@@ -474,7 +474,7 @@
       if (active) {
         const d = document.getElementById('broadcastDrawer');
         if (d) d.classList.remove('hidden');
-        alert('🚀 2-Day Discount Countdown ACTIVATED!\n\n• Live DAYS : HRS : MIN : SEC banner is now clocking on the Streaming Storefront!\n• All open visitors are notified immediately via popup alert!\n• Netflix is now 2,500 FCFA (-500F) & Crunchyroll is 1,700 FCFA (-300F) for 48 hours.');
+        alert('🚀 2-Day Discount Countdown ACTIVATED!\n\n• Live DAYS : HRS : MIN : SEC banner is now clocking on the Streaming Storefront!\n• All open visitors are notified immediately via popup alert!\n• Netflix is now 2,500 FCFA (-500 FCFA) & Crunchyroll is 1,700 FCFA (-300 FCFA) for 48 hours.');
       }
     }
 
@@ -627,7 +627,7 @@
               ref.rewardAvailable = true;
               store.notifications.unshift({
                 id: Date.now(), type: 'REWARD_UNLOCKED', customerName: ref.name, customerPhone: ref.phone, referralCode: ref.referralCode,
-                message: `🎉 REWARD UNLOCKED: ${ref.name} (${ref.referralCode}) hit 3/3 valid invites via ${o.clientName}! Eligible for -500F Netflix / -300F Crunchyroll.`,
+                message: `🎉 REWARD UNLOCKED: ${ref.name} (${ref.referralCode}) hit 3/3 valid invites via ${o.clientName}! Eligible for -500 FCFA Netflix / -300 FCFA Crunchyroll.`,
                 isRead: false, createdAt: now.toISOString()
               });
             } else {
@@ -673,7 +673,7 @@
 
       const expDate = updated.expiresAt ? new Date(updated.expiresAt).toLocaleDateString() : '30 Days';
       const cleanPhone = normalizePhone(updated.countryCode, updated.phone).replace(/[^0-9]/g, '');
-      const refNote = updated.issuedReferralCode ? `\n\n🏆 *Your Referral Code:* ${updated.issuedReferralCode} (Invite 3 friends to save 500F on Netflix or 300F on Crunchyroll!)` : '';
+      const refNote = updated.issuedReferralCode ? `\n\n🏆 *Your Referral Code:* ${updated.issuedReferralCode} (Invite 3 friends to save 500 FCFA on Netflix or 300 FCFA on Crunchyroll!)` : '';
       const msg = `🎬 *CHRIS TECH Streaming — Account Activated!*\n\nHello ${updated.clientName} (${updated.orderCode}), your subscription is active!\n• *Plan:* ${updated.planName}\n• *Account Login:* ${updated.accountEmail}\n• *Password / Profile PIN:* ${updated.accountPin}\n• *Valid Until (30 Days):* ${expDate}${refNote}\n\nEnjoy! — Bashimiki Paul Chris`;
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -729,7 +729,7 @@
 
     function notifyWinnerWhatsApp(phone, name, code) {
       const clean = String(phone || '').replace(/[^0-9]/g, '');
-      const msg = `🎉 *CONGRATULATIONS ${name}!* 🏆\n\nYou hit *3/3 valid invites* on CHRIS TECH with code *${code}*!\n• *Netflix 1 Month:* Only *2,500 FCFA* (-500F)\n• *Crunchyroll 1 Month:* Only *1,700 FCFA* (-300F)\n\nUse your code *${code}* at checkout on your next renewal! — Bashimiki Paul Chris`;
+      const msg = `🎉 *CONGRATULATIONS ${name}!* 🏆\n\nYou hit *3/3 valid invites* on CHRIS TECH with code *${code}*!\n• *Netflix 1 Month:* Only *2,500 FCFA* (-500 FCFA)\n• *Crunchyroll 1 Month:* Only *1,700 FCFA* (-300 FCFA)\n\nUse your code *${code}* at checkout on your next renewal! — Bashimiki Paul Chris`;
       window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -748,7 +748,7 @@
       const cust = store.customers.find(c => c.phone === normalizePhone(o.countryCode, o.phone));
       const code = o.issuedReferralCode || cust?.referralCode || 'CT-VIP';
       const base = window.location.href.replace('admin-dashboard.html', 'portfolio.html').split('#')[0].split('?')[0];
-      const msg = `🎬 Welcome ${o.clientName}! Your Personal Referral Code is *${code}*.\n🔗 Share with 3 friends: ${base}#/subscriptions?ref=${code}\nUnlock -500 FCFA off Netflix (2,500F) or -300 FCFA off Crunchyroll (1,700F)!`;
+      const msg = `🎬 Welcome ${o.clientName}! Your Personal Referral Code is *${code}*.\n🔗 Share with 3 friends: ${base}#/subscriptions?ref=${code}\nUnlock -500 FCFA off Netflix (2,500 FCFA) or -300 FCFA off Crunchyroll (1,700 FCFA)!`;
       if (navigator.clipboard) navigator.clipboard.writeText(msg).then(() => alert(`Copied referral welcome link (${code})!`));
       else prompt('Copy Referral Link:', msg);
     }
