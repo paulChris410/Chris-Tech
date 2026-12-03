@@ -993,7 +993,7 @@
           </div>
           <h3 class="text-2xl sm:text-3xl font-bold" data-i18n="stream_card_title">Looking for On-Demand Netflix & Crunchyroll Subscriptions?</h3>
           <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="stream_card_desc">
-            Visit our dedicated On-Demand Streaming Storefront to get instant 1-month Netflix (3,000 FCFA), Crunchyroll Mega Fan (2,000 FCFA), or the "Otaku & Chill" Duo Pack (4,500 FCFA) with easy Orange Money & MTN MoMo activation—plus our 3-Invite Referral Discount!
+            Visit our dedicated On-Demand Streaming Storefront for Netflix (1M: 3,000F • 3M: 7,000F • 6M: 13,000F • 12M: 25,000F), Crunchyroll (1M: 2,000F • 3M: 5,000F • 6M: 9,000F • 12M: 18,000F), or the Combo Pack (Netflix + Crunchyroll 1 Month: 4,000 FCFA) with Orange Money & MTN MoMo!
           </p>
         </div>
         <a href="#/subscriptions" onclick="switchAppRoute('subscriptions')" class="btn-warm !bg-rose-600 hover:!bg-rose-500 !text-white shrink-0 w-full lg:w-auto">
@@ -1227,101 +1227,183 @@
         </div>
       </div>
 
-      <!-- 3 Core Streaming Offers Grid (100% Visible Netflix & Crunchyroll Logos + Live 2-Day Promo Discounts) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Offer 1: Netflix -->
-        <div class="glass-card p-7 flex flex-col justify-between border border-rose-500/45">
-          <div>
-            <div class="flex items-center justify-between">
+      <!-- BLUEPRINT-INSPIRED NETFLIX & CRUNCHYROLL CINEMATIC BANDEROLE CARDS (MULTI-DURATION FCFA PRICING) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+        <!-- CARD 1: NETFLIX (Blueprint Cinematic Banderole + 1M / 3M / 6M / 12M Selector) -->
+        <div class="glass-card p-5 sm:p-7 flex flex-col justify-between border border-rose-500/45 bg-[#0b0a09]/95">
+          <div class="space-y-4">
+            <!-- Top Row: Icon + Brand Pill -->
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <div class="w-11 h-11 rounded-xl bg-black border border-rose-500/60 flex items-center justify-center shadow-md p-2">
-                  <svg class="w-5 h-7" viewBox="0 0 111 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/>
-                    <path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/>
-                    <path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="font-black text-base tracking-[0.16em] text-[#E50914] block leading-none" style="font-family: Impact, 'Arial Black', sans-serif;">NETFLIX</span>
-                  <span class="text-[10px] text-rose-300 font-semibold block mt-1">ULTRA HD 4K</span>
-                </div>
+                <div class="w-10 h-10 rounded-full bg-rose-500/10 border border-rose-500/35 flex items-center justify-center text-rose-400 text-base">🎞️</div>
+                <span id="badgeNetflixPromo" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[10px] sm:text-[11px] font-bold">● Instant 5-min</span>
               </div>
-              <span id="badgeNetflixPromo" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[11px] font-bold">● Instant</span>
+              <div class="px-3.5 py-2 rounded-2xl bg-black border border-white/15 shadow-md flex items-center gap-1.5">
+                <span class="font-black text-sm tracking-[0.18em] text-[#E50914] leading-none" style="font-family: Impact, 'Arial Black', sans-serif;">NETFLIX</span>
+              </div>
             </div>
-            <h3 class="text-2xl font-bold mt-5">Netflix (1 Month On Demand)</h3>
-            <div id="priceNetflixDisplay" class="serif text-4xl font-bold my-4 text-rose-400">3,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 30 Days</span></div>
-            <ul class="space-y-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
-              <li>✓ Dedicated private profile & personal 4-digit PIN</li>
-              <li>✓ Watch on Phone, Laptop, Tablet & Smart TV</li>
-              <li>✓ Ultra HD 4K + Offline mobile downloads</li>
-              <li>✓ <strong>2-Day Flash / 3-Invite Price:</strong> 2,500 FCFA (-500F)!</li>
-            </ul>
+
+            <!-- Blueprint Eyebrow & Bold Headline -->
+            <div>
+              <span class="mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] block" style="color: var(--text-muted);">FILMS, SÉRIES, ROMANCE, SUSPENSE & DRAMES</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-tight">Netflix — Vos soirées sans carte bancaire</h3>
+            </div>
+
+            <!-- Cinematic Netflix Banderole Banner (Matches Blueprint) -->
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black">
+              <img src="./images/netflix-banner.jpg" alt="Netflix Original Characters Banner" class="w-full h-44 sm:h-52 object-cover object-center" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-white uppercase truncate">FILMS, SÉRIES, ROMANCE, SUSPENSE...</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/85 border border-amber-400/50 text-amber-400 mono text-[10px] sm:text-[11px] font-bold shrink-0">4K / Ultra HD</span>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Films, séries, weekends, moments en famille ou entre amis. Choisissez votre durée ci-dessous et payez facilement avec <strong>MTN MoMo</strong> ou <strong>Orange Money</strong>.
+            </p>
+
+            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M) -->
+            <div class="space-y-2 pt-1">
+              <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Select Netflix Duration:</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="selectNetflixTier('1m')" id="nfTier-1m" class="nf-tier-btn p-2.5 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">1 Month</span>
+                  <span id="nfTierPrice-1m" class="mono text-xs font-extrabold text-rose-300">3,000 F</span>
+                </button>
+                <button type="button" onclick="selectNetflixTier('3m')" id="nfTier-3m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">3 Months</span>
+                  <span class="mono text-xs font-extrabold text-amber-300">7,000 F</span>
+                </button>
+                <button type="button" onclick="selectNetflixTier('6m')" id="nfTier-6m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">6 Months</span>
+                  <span class="mono text-xs font-extrabold text-amber-300">13,000 F</span>
+                </button>
+                <button type="button" onclick="selectNetflixTier('12m')" id="nfTier-12m" class="nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">12 Months</span>
+                  <span class="mono text-xs font-extrabold text-emerald-300">25,000 F</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Selected Price Display -->
+            <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+              <div id="priceNetflixDisplay" class="serif text-3xl sm:text-4xl font-bold text-rose-400">3,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 1 Month</span></div>
+              <span id="nfSavingsTag" class="text-[11px] font-bold text-emerald-400">Private Profile + PIN</span>
+            </div>
           </div>
-          <button id="btnNetflixOrder" onclick="orderNetflixCard()" class="btn-warm w-full mt-8 !bg-rose-600 hover:!bg-rose-500 !text-white">
-            Order Netflix (3,000 FCFA) →
+
+          <button id="btnNetflixOrder" type="button" onclick="orderNetflixCard()" class="btn-warm w-full mt-6 !bg-rose-600 hover:!bg-rose-500 !text-white">
+            Order Netflix 1 Month (3,000 FCFA) →
           </button>
         </div>
 
-        <!-- Offer 2: Otaku & Chill Duo Pack (Featured with BOTH Guaranteed Visible Logos) -->
-        <div class="glass-card p-7 flex flex-col justify-between border-2" style="border-color: var(--accent);">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-1.5">
-                <div class="w-10 h-10 rounded-xl bg-black border border-rose-500/60 flex items-center justify-center p-2">
-                  <svg class="w-4 h-6" viewBox="0 0 111 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H36.6V190H0V0Z" fill="#B1060F"/>
-                    <path d="M74.4 0H111V190H74.4V0Z" fill="#B1060F"/>
-                    <path d="M0 0H36.8L111 190H74.2L0 0Z" fill="#E50914"/>
-                  </svg>
-                </div>
-                <span class="font-bold text-xs">+</span>
-                <div class="w-10 h-10 rounded-xl bg-black border border-orange-500/60 flex items-center justify-center p-2">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Crunchyroll_Logo.svg" referrerpolicy="no-referrer" alt="Crunchyroll" class="w-full h-full object-contain" onerror="this.outerHTML='<span style=&quot;color:#F47521;font-weight:900;font-size:14px;&quot;>CR</span>'" />
-                </div>
+        <!-- CARD 2: CRUNCHYROLL (Blueprint Cinematic Banderole + 1M / 3M / 6M / 12M Selector) -->
+        <div class="glass-card p-5 sm:p-7 flex flex-col justify-between border border-orange-500/45 bg-[#0b0a09]/95">
+          <div class="space-y-4">
+            <!-- Top Row: Icon + Brand Pill -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/35 flex items-center justify-center text-orange-400 text-base">⚡</div>
+                <span id="badgeCrunchyPromo" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[10px] sm:text-[11px] font-bold">● Instant 5-min</span>
               </div>
-              <span id="badgeDuoPromo" class="px-3 py-1 rounded-full bg-[#b47346] text-white text-[11px] font-extrabold">★ SAVE 500 FCFA</span>
+              <div class="px-3.5 py-2 rounded-2xl bg-black border border-white/15 shadow-md flex items-center gap-1.5">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Crunchyroll_Logo.svg" referrerpolicy="no-referrer" alt="Crunchyroll" class="w-4 h-4 object-contain" onerror="this.style.display='none'" />
+                <span class="font-extrabold text-xs tracking-wide text-[#F47521] leading-none">crunchyroll</span>
+              </div>
             </div>
-            <h3 class="text-2xl font-bold mt-5">The "Otaku & Chill" Duo Pack</h3>
-            <div id="priceDuoDisplay" class="serif text-4xl font-bold my-4" style="color: var(--accent);">4,500 FCFA <span class="text-xs font-normal line-through opacity-60">5,000 FCFA</span></div>
-            <ul class="space-y-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
-              <li>✓ <strong>1 Full Month Netflix 4K</strong> (Private Profile + PIN)</li>
-              <li>✓ <strong>1 Full Month Crunchyroll Mega Fan</strong> (Ad-Free Anime)</li>
-              <li>✓ Save 500 FCFA every month (1,000F during 2-Day Promo!)</li>
-              <li>✓ Full 30-day warranty & priority WhatsApp support</li>
-            </ul>
+
+            <!-- Blueprint Eyebrow & Bold Headline -->
+            <div>
+              <span class="mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] block" style="color: var(--text-muted);">ANIME, PASSION, IMAGINATION</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-tight">Crunchyroll — Vos animés sans blocage de paiement</h3>
+            </div>
+
+            <!-- Cinematic Crunchyroll Banderole Banner (Matches Blueprint) -->
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black">
+              <img src="./images/crunchyroll-banner.jpg" alt="Crunchyroll Anime Heroes Banner" class="w-full h-44 sm:h-52 object-cover object-center" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-white uppercase truncate">ANIME, PASSION, IMAGINATION</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/85 border border-amber-400/50 text-amber-400 mono text-[10px] sm:text-[11px] font-bold shrink-0">4K / Ultra HD</span>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Suivez vos animés, vos héros et vos univers préférés sans publicité. <strong>CHRIS TECH</strong> facilite l'accès avec <strong>MTN MoMo</strong> et <strong>Orange Money</strong>.
+            </p>
+
+            <!-- Interactive 4-Duration Selector (1M / 3M / 6M / 12M) -->
+            <div class="space-y-2 pt-1">
+              <span class="mono text-[10px] uppercase tracking-wider block" style="color: var(--accent);">Select Crunchyroll Duration:</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="selectCrunchyTier('1m')" id="crTier-1m" class="cr-tier-btn p-2.5 rounded-xl border-2 border-orange-500 bg-orange-500/20 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">1 Month</span>
+                  <span id="crTierPrice-1m" class="mono text-xs font-extrabold text-orange-300">2,000 F</span>
+                </button>
+                <button type="button" onclick="selectCrunchyTier('3m')" id="crTier-3m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">3 Months</span>
+                  <span class="mono text-xs font-extrabold text-amber-300">5,000 F</span>
+                </button>
+                <button type="button" onclick="selectCrunchyTier('6m')" id="crTier-6m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">6 Months</span>
+                  <span class="mono text-xs font-extrabold text-amber-300">9,000 F</span>
+                </button>
+                <button type="button" onclick="selectCrunchyTier('12m')" id="crTier-12m" class="cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer">
+                  <span class="block text-[11px] font-bold text-white">12 Months</span>
+                  <span class="mono text-xs font-extrabold text-emerald-300">18,000 F</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Selected Price Display -->
+            <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+              <div id="priceCrunchyDisplay" class="serif text-3xl sm:text-4xl font-bold text-orange-400">2,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 1 Month</span></div>
+              <span id="crSavingsTag" class="text-[11px] font-bold text-emerald-400">Ad-Free Mega Fan</span>
+            </div>
           </div>
-          <button id="btnDuoOrder" onclick="orderDuoCard()" class="btn-warm w-full mt-8">
-            Order Duo Pack (4,500 FCFA) →
+
+          <button id="btnCrunchyOrder" type="button" onclick="orderCrunchyrollCard()" class="btn-warm w-full mt-6 !bg-orange-500 hover:!bg-orange-400 !text-slate-950 !font-extrabold">
+            Order Crunchyroll 1 Month (2,000 FCFA) →
           </button>
         </div>
 
-        <!-- Offer 3: Crunchyroll -->
-        <div class="glass-card p-7 flex flex-col justify-between border border-orange-500/45">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-11 h-11 rounded-xl bg-black border border-orange-500/60 flex items-center justify-center shadow-md p-2">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Crunchyroll_Logo.svg" referrerpolicy="no-referrer" alt="Crunchyroll Official Eye Logo" class="w-full h-full object-contain" onerror="this.outerHTML='<span style=&quot;color:#F47521;font-weight:900;font-size:16px;&quot;>CR</span>'" />
-                </div>
-                <div>
-                  <span class="font-extrabold text-base tracking-wide text-[#F47521] block leading-none">crunchyroll</span>
-                  <span class="text-[10px] text-orange-300 font-semibold block mt-1">MEGA FAN ANIME</span>
-                </div>
-              </div>
-              <span id="badgeCrunchyPromo" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[11px] font-bold">● Instant</span>
+      </div>
+
+      <!-- CARD 3: FEATURED COMBO PACK (NETFLIX + CRUNCHYROLL — 1 MONTH: 4,000 FCFA!) -->
+      <div class="glass-card p-5 sm:p-8 border-2 border-[#e5a97c]/80 bg-gradient-to-br from-[#19110d]/95 via-[#0b0908]/95 to-[#170e0b]/95 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left 5 Cols: Split Cinematic Banderole (Netflix + Crunchyroll) -->
+          <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#e5a97c]/45 shadow-2xl bg-black">
+            <div class="grid grid-cols-2 h-44 sm:h-52">
+              <img src="./images/netflix-banner.jpg" alt="Netflix" class="w-full h-full object-cover object-center border-r border-amber-400/40" />
+              <img src="./images/crunchyroll-banner.jpg" alt="Crunchyroll" class="w-full h-full object-cover object-center" />
             </div>
-            <h3 class="text-2xl font-bold mt-5">Crunchyroll (1 Month On Demand)</h3>
-            <div id="priceCrunchyDisplay" class="serif text-4xl font-bold my-4 text-orange-400">2,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 30 Days</span></div>
-            <ul class="space-y-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
-              <li>✓ 100% Ad-free anime streaming in Full HD</li>
-              <li>✓ Simulcast episodes 1 hour after Japan broadcast</li>
-              <li>✓ Offline episode downloads on mobile & tablet</li>
-              <li>✓ <strong>2-Day Flash / 3-Invite Price:</strong> 1,700 FCFA (-300F)!</li>
-            </ul>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-white uppercase">NETFLIX 4K + CRUNCHYROLL</span>
+              <span id="badgeDuoPromo" class="px-2.5 py-0.5 rounded-lg bg-[#b47346] text-white mono text-[10px] font-extrabold shrink-0">★ SAVE 1,000 FCFA</span>
+            </div>
           </div>
-          <button id="btnCrunchyOrder" onclick="orderCrunchyrollCard()" class="btn-ghost w-full mt-8">
-            Order Crunchyroll (2,000 FCFA) →
-          </button>
+
+          <!-- Right 7 Cols: Combo Details & Instant CTA -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 mono text-[11px] font-extrabold uppercase">🔥 Best Value Combo Pack</span>
+              <span class="text-xs font-semibold text-emerald-400">1 Month Both Platforms Included</span>
+            </div>
+            <h3 class="text-2xl sm:text-4xl font-bold text-white leading-tight">Combo Pack (Netflix + Crunchyroll)</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Get <strong>1 full month of Netflix Ultra HD 4K</strong> (Private Profile + PIN) AND <strong>1 full month of Crunchyroll Mega Fan</strong> (Ad-Free Anime) together for only <strong>4,000 FCFA</strong> instead of 5,000 FCFA!
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+              <div id="priceDuoDisplay" class="serif text-4xl font-bold" style="color: var(--accent);">
+                4,000 FCFA <span class="text-sm font-normal line-through opacity-60">5,000 FCFA</span>
+                <span class="block text-[11px] font-sans font-normal" style="color: var(--text-muted);">/ 1 Month (Save 1,000 FCFA)</span>
+              </div>
+              <button id="btnDuoOrder" type="button" onclick="orderDuoCard()" class="btn-warm w-full sm:w-auto !px-7">
+                Order Combo Pack (4,000 FCFA) →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1383,11 +1465,11 @@
 
           <details class="p-4 sm:p-5 rounded-2xl bg-black/45 border border-[var(--panel-border)] group">
             <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-2 text-white">
-              <span>5. What is the "Otaku & Chill" Duo Pack & 48h Flash Drop?</span>
+              <span>5. What are the multi-month plans & the 4,000 FCFA Combo Pack?</span>
               <span class="text-amber-400 font-bold group-open:rotate-45 transition">+</span>
             </summary>
             <p class="text-xs sm:text-sm mt-3 leading-relaxed" style="color: var(--text-secondary);">
-              The <strong>Otaku & Chill Duo Pack (4,500 FCFA)</strong> combines 1 month of Netflix 4K + 1 month of Crunchyroll Mega Fan (saving 500 FCFA every month). During special admin-activated <strong>48-Hour Flash Drops</strong>, a live 2-day countdown appears and drops the Duo Pack price to only <strong>4,000 FCFA</strong>!
+              Save big with multi-month plans: <strong>Netflix</strong> (1M: 3,000F • 3M: 7,000F • 6M: 13,000F • 12M: 25,000F), <strong>Crunchyroll</strong> (1M: 2,000F • 3M: 5,000F • 6M: 9,000F • 12M: 18,000F), or grab the <strong>Combo Pack (Netflix + Crunchyroll for 1 Month) at just 4,000 FCFA</strong>!
             </p>
           </details>
 
@@ -2335,35 +2417,103 @@ Looking forward to your reply!`;
       switchAppRoute('subscriptions');
     }
 
-    // Dynamic Plan Order Helpers (Automatically apply 2-Day Discount when Admin Countdown is Live)
+    // Multi-Duration Streaming Pricing Tables & Interactive Card Selector
+    const NETFLIX_TIERS = {
+      '1m':  { label: '1 Month',   price: 3000,  promoPrice: 2500, saveNote: 'Private Profile + PIN' },
+      '3m':  { label: '3 Months',  price: 7000,  promoPrice: 7000, saveNote: 'Save 2,000 FCFA!' },
+      '6m':  { label: '6 Months',  price: 13000, promoPrice: 13000, saveNote: 'Save 5,000 FCFA!' },
+      '12m': { label: '12 Months', price: 25000, promoPrice: 25000, saveNote: 'Save 11,000 FCFA!' }
+    };
+    const CRUNCHY_TIERS = {
+      '1m':  { label: '1 Month',   price: 2000,  promoPrice: 1700, saveNote: 'Ad-Free Mega Fan' },
+      '3m':  { label: '3 Months',  price: 5000,  promoPrice: 5000, saveNote: 'Save 1,000 FCFA!' },
+      '6m':  { label: '6 Months',  price: 9000,  promoPrice: 9000, saveNote: 'Save 3,000 FCFA!' },
+      '12m': { label: '12 Months', price: 18000, promoPrice: 18000, saveNote: 'Save 6,000 FCFA!' }
+    };
+    let selectedNetflixKey = '1m';
+    let selectedCrunchyKey = '1m';
+
     function isPromoCountdownActive() {
       const store = getCrmStore();
       const endsAt = store.settings?.flashEndsAt ? new Date(store.settings.flashEndsAt).getTime() : 0;
       return endsAt > Date.now();
     }
 
-    function orderNetflixCard() {
-      if (isPromoCountdownActive()) {
-        openOrderModal('STREAMING', 'Netflix (1 Month — 2-Day Promo -500 FCFA)', 2500, false);
-      } else {
-        openOrderModal('STREAMING', 'Netflix (1 Month On Demand)', 3000, false);
+    function selectNetflixTier(key) {
+      if (!NETFLIX_TIERS[key]) return;
+      selectedNetflixKey = key;
+      document.querySelectorAll('.nf-tier-btn').forEach(btn => {
+        btn.className = 'nf-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-rose-400/60 text-left transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById('nfTier-' + key);
+      if (activeBtn) activeBtn.className = 'nf-tier-btn p-2.5 rounded-xl border-2 border-rose-500 bg-rose-600/25 text-left transition cursor-pointer';
+      renderStreamingCardPrices();
+    }
+
+    function selectCrunchyTier(key) {
+      if (!CRUNCHY_TIERS[key]) return;
+      selectedCrunchyKey = key;
+      document.querySelectorAll('.cr-tier-btn').forEach(btn => {
+        btn.className = 'cr-tier-btn p-2.5 rounded-xl border border-white/15 bg-black/50 hover:border-orange-400/60 text-left transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById('crTier-' + key);
+      if (activeBtn) activeBtn.className = 'cr-tier-btn p-2.5 rounded-xl border-2 border-orange-500 bg-orange-500/20 text-left transition cursor-pointer';
+      renderStreamingCardPrices();
+    }
+
+    function renderStreamingCardPrices() {
+      const promo = isPromoCountdownActive();
+      const nf = NETFLIX_TIERS[selectedNetflixKey];
+      const cr = CRUNCHY_TIERS[selectedCrunchyKey];
+      const nfPrice = (promo && selectedNetflixKey === '1m') ? nf.promoPrice : nf.price;
+      const crPrice = (promo && selectedCrunchyKey === '1m') ? cr.promoPrice : cr.price;
+
+      const nf1mEl = document.getElementById('nfTierPrice-1m');
+      if (nf1mEl) nf1mEl.textContent = promo ? '2,500 F' : '3,000 F';
+      const cr1mEl = document.getElementById('crTierPrice-1m');
+      if (cr1mEl) cr1mEl.textContent = promo ? '1,700 F' : '2,000 F';
+
+      const pNet = document.getElementById('priceNetflixDisplay');
+      const bNet = document.getElementById('btnNetflixOrder');
+      const sNet = document.getElementById('nfSavingsTag');
+      if (pNet) {
+        pNet.innerHTML = (promo && selectedNetflixKey === '1m')
+          ? `2,500 FCFA <span class="text-sm font-normal line-through opacity-60">3,000F</span>`
+          : `${nfPrice.toLocaleString()} FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ ${nf.label}</span>`;
       }
+      if (bNet) bNet.textContent = `Order Netflix ${nf.label} (${nfPrice.toLocaleString()} FCFA) →`;
+      if (sNet) sNet.textContent = (promo && selectedNetflixKey === '1m') ? '🔥 2-Day Promo (-500F)' : nf.saveNote;
+
+      const pCru = document.getElementById('priceCrunchyDisplay');
+      const bCru = document.getElementById('btnCrunchyOrder');
+      const sCru = document.getElementById('crSavingsTag');
+      if (pCru) {
+        pCru.innerHTML = (promo && selectedCrunchyKey === '1m')
+          ? `1,700 FCFA <span class="text-sm font-normal line-through opacity-60">2,000F</span>`
+          : `${crPrice.toLocaleString()} FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ ${cr.label}</span>`;
+      }
+      if (bCru) bCru.textContent = `Order Crunchyroll ${cr.label} (${crPrice.toLocaleString()} FCFA) →`;
+      if (sCru) sCru.textContent = (promo && selectedCrunchyKey === '1m') ? '🔥 2-Day Promo (-300F)' : cr.saveNote;
+    }
+
+    function orderNetflixCard() {
+      const promo = isPromoCountdownActive();
+      const nf = NETFLIX_TIERS[selectedNetflixKey];
+      const price = (promo && selectedNetflixKey === '1m') ? nf.promoPrice : nf.price;
+      const suffix = (promo && selectedNetflixKey === '1m') ? ' — 2-Day Promo -500 FCFA' : '';
+      openOrderModal('STREAMING', `Netflix (${nf.label}${suffix})`, price, false);
     }
 
     function orderCrunchyrollCard() {
-      if (isPromoCountdownActive()) {
-        openOrderModal('STREAMING', 'Crunchyroll (1 Month — 2-Day Promo -300 FCFA)', 1700, false);
-      } else {
-        openOrderModal('STREAMING', 'Crunchyroll (1 Month On Demand)', 2000, false);
-      }
+      const promo = isPromoCountdownActive();
+      const cr = CRUNCHY_TIERS[selectedCrunchyKey];
+      const price = (promo && selectedCrunchyKey === '1m') ? cr.promoPrice : cr.price;
+      const suffix = (promo && selectedCrunchyKey === '1m') ? ' — 2-Day Promo -300 FCFA' : '';
+      openOrderModal('STREAMING', `Crunchyroll (${cr.label}${suffix})`, price, false);
     }
 
     function orderDuoCard() {
-      if (isPromoCountdownActive()) {
-        openOrderModal('STREAMING', '2-Day Promo Duo Pack (Netflix + Crunchyroll)', 4000, false);
-      } else {
-        openOrderModal('STREAMING', 'Otaku & Chill Duo Pack (Netflix + Crunchyroll)', 4500, false);
-      }
+      openOrderModal('STREAMING', 'Combo Pack (Netflix + Crunchyroll — 1 Month)', 4000, false);
     }
 
     // 2-Day Discount Banner Click Handler -> Immediately Notifies Admin Dashboard + Opens Promo Claim -> Notifies Owner WhatsApp
@@ -2616,35 +2766,19 @@ Looking forward to your reply!`;
         if (mEl) mEl.textContent = mins;
         if (sEl) sEl.textContent = secs;
 
-        // Live Discounted Prices (-500 FCFA Netflix, -300 FCFA Crunchyroll, 4,000F Duo)
-        if (pNet) pNet.innerHTML = `2,500 FCFA <span class="text-sm font-normal line-through opacity-60">3,000F</span>`;
-        if (bNet) bNet.textContent = 'Order Netflix Promo (2,500 FCFA) →';
-        if (bgNet) { bgNet.textContent = '🔥 -500 FCFA'; bgNet.className = 'px-2.5 py-1 rounded-full bg-rose-600 text-white mono text-[11px] font-extrabold animate-pulse'; }
-
-        if (pCru) pCru.innerHTML = `1,700 FCFA <span class="text-sm font-normal line-through opacity-60">2,000F</span>`;
-        if (bCru) bCru.textContent = 'Order Crunchyroll Promo (1,700 FCFA) →';
-        if (bgCru) { bgCru.textContent = '🔥 -300 FCFA'; bgCru.className = 'px-2.5 py-1 rounded-full bg-orange-500 text-slate-950 mono text-[11px] font-extrabold animate-pulse'; }
-
-        if (pDuo) pDuo.innerHTML = `4,000 FCFA <span class="text-sm font-normal line-through opacity-60">5,000F</span>`;
-        if (bDuo) bDuo.textContent = 'Order 2-Day Promo Duo (4,000 FCFA) →';
+        if (bgNet) { bgNet.textContent = '🔥 1M -500 FCFA'; bgNet.className = 'px-2.5 py-1 rounded-full bg-rose-600 text-white mono text-[10px] sm:text-[11px] font-extrabold animate-pulse'; }
+        if (bgCru) { bgCru.textContent = '🔥 1M -300 FCFA'; bgCru.className = 'px-2.5 py-1 rounded-full bg-orange-500 text-slate-950 mono text-[10px] sm:text-[11px] font-extrabold animate-pulse'; }
         if (bgDuo) bgDuo.textContent = '🔥 SAVE 1,000 FCFA';
       } else {
         if (ac) ac.classList.add('hidden');
         if (gBar) gBar.classList.add('hidden');
         if (toast) toast.style.display = 'none';
 
-        if (pNet) pNet.innerHTML = `3,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 30 Days</span>`;
-        if (bNet) bNet.textContent = 'Order Netflix (3,000 FCFA) →';
-        if (bgNet) { bgNet.textContent = '● Instant'; bgNet.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[11px] font-bold'; }
-
-        if (pCru) pCru.innerHTML = `2,000 FCFA <span class="text-xs font-normal" style="color: var(--text-muted);">/ 30 Days</span>`;
-        if (bCru) bCru.textContent = 'Order Crunchyroll (2,000 FCFA) →';
-        if (bgCru) { bgCru.textContent = '● Instant'; bgCru.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[11px] font-bold'; }
-
-        if (pDuo) pDuo.innerHTML = `4,500 FCFA <span class="text-xs font-normal line-through opacity-60">5,000 FCFA</span>`;
-        if (bDuo) bDuo.textContent = 'Order Duo Pack (4,500 FCFA) →';
-        if (bgDuo) bgDuo.textContent = '★ SAVE 500 FCFA';
+        if (bgNet) { bgNet.textContent = '● Instant 5-min'; bgNet.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[10px] sm:text-[11px] font-bold'; }
+        if (bgCru) { bgCru.textContent = '● Instant 5-min'; bgCru.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 mono text-[10px] sm:text-[11px] font-bold'; }
+        if (bgDuo) bgDuo.textContent = '★ SAVE 1,000 FCFA';
       }
+      renderStreamingCardPrices();
     }
 
     // Listen in real time when Admin activates/stops the 2-Day Countdown from admin-dashboard.html!
@@ -2716,13 +2850,12 @@ Looking forward to your reply!`;
         return `🔥 <strong>2-Day Discount Countdown (-500F Netflix / -300F Crunchyroll):</strong><br/>Whenever Bashimiki Paul Chris activates a 2-day promo event from his Admin Dashboard, a live <code>DAYS : HRS : MIN : SEC</code> banner appears at the top of the Streaming Storefront dropping <strong>Netflix to 2,500 FCFA (-500F)</strong> and <strong>Crunchyroll to 1,700 FCFA (-300F)</strong>!<br/><button type="button" onclick="togglePaulXChat(false); switchAppRoute('subscriptions');" class="mt-2 px-3 py-1.5 rounded-lg bg-[#b47346] text-white font-bold text-[11px] cursor-pointer">Open Streaming Store →</button>`;
       }
 
-      if (/(netflix|crunchyroll|price|prix|combien|tarif|cost|duo|otaku|plan|abonnement|stream)/.test(q)) {
-        const netP = promoLive ? '2,500 FCFA (🔥 2-Day Promo!)' : '3,000 FCFA';
-        const cruP = promoLive ? '1,700 FCFA (🔥 2-Day Promo!)' : '2,000 FCFA';
-        const duoP = promoLive ? '4,000 FCFA (🔥 2-Day Promo!)' : '4,500 FCFA';
+      if (/(netflix|crunchyroll|price|prix|combien|tarif|cost|duo|combo|otaku|plan|abonnement|stream|month|mois)/.test(q)) {
+        const net1m = promoLive ? '2,500F (🔥 Promo)' : '3,000F';
+        const cru1m = promoLive ? '1,700F (🔥 Promo)' : '2,000F';
         return isFr
-          ? `🎬 <strong>Tarifs Streaming CHRIS TECH (30 jours) :</strong><br/>• <strong>Netflix 4K (Profil privé + PIN) :</strong> ${netP}<br/>• <strong>Crunchyroll Mega Fan :</strong> ${cruP}<br/>• <strong>Pack Duo "Otaku & Chill" :</strong> ${duoP}<br/><button type="button" onclick="togglePaulXChat(false); switchAppRoute('subscriptions');" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-[11px] cursor-pointer">Ouvrir la Boutique →</button>`
-          : `🎬 <strong>CHRIS TECH On-Demand Streaming Prices (30 Days):</strong><br/>• <strong>Netflix Ultra HD 4K (Private Profile + PIN):</strong> ${netP}<br/>• <strong>Crunchyroll Mega Fan (Ad-Free Anime):</strong> ${cruP}<br/>• <strong>"Otaku & Chill" Duo Pack (Both):</strong> ${duoP}<br/><button type="button" onclick="togglePaulXChat(false); switchAppRoute('subscriptions');" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-[11px] cursor-pointer">Open Streaming Store →</button>`;
+          ? `🎬 <strong>Tarifs Streaming CHRIS TECH (FCFA) :</strong><br/>• <strong>Netflix 4K :</strong> 1 Mois = ${net1m} | 3 Mois = 7 000F | 6 Mois = 13 000F | 12 Mois = 25 000F<br/>• <strong>Crunchyroll :</strong> 1 Mois = ${cru1m} | 3 Mois = 5 000F | 6 Mois = 9 000F | 12 Mois = 18 000F<br/>• <strong>Combo (Netflix + Crunchyroll 1 Mois) :</strong> <strong>4 000 FCFA</strong> !<br/><button type="button" onclick="togglePaulXChat(false); switchAppRoute('subscriptions');" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-[11px] cursor-pointer">Ouvrir la Boutique →</button>`
+          : `🎬 <strong>CHRIS TECH Streaming Prices (FCFA):</strong><br/>• <strong>Netflix 4K:</strong> 1M = ${net1m} | 3M = 7,000F | 6M = 13,000F | 12M = 25,000F<br/>• <strong>Crunchyroll:</strong> 1M = ${cru1m} | 3M = 5,000F | 6M = 9,000F | 12M = 18,000F<br/>• <strong>Combo (Netflix + Crunchyroll 1 Month):</strong> <strong>4,000 FCFA</strong>!<br/><button type="button" onclick="togglePaulXChat(false); switchAppRoute('subscriptions');" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-[11px] cursor-pointer">Open Streaming Store →</button>`;
       }
 
       if (/(refer|invite|parrain|code|3\/3|reward|loyalty|fidel)/.test(q)) {
@@ -2767,7 +2900,7 @@ Looking forward to your reply!`;
           : `👋 Hello! I'm <strong>Paul_x.01</strong>. How can I help you today? Ask me about <strong>Netflix & Crunchyroll prices</strong>, <strong>Orange Money / MTN MoMo</strong>, the <strong>2-Day Discount Countdown</strong>, or <strong>CHRIS TECH web services</strong>!`;
       }
 
-      return `🤖 Thanks for asking! Here is how <strong>CHRIS TECH</strong> can help you immediately:<br/>• <strong>Streaming:</strong> Netflix (${promoLive ? '2,500F Promo!' : '3,000F'}), Crunchyroll (${promoLive ? '1,700F Promo!' : '2,000F'}), Duo Pack (${promoLive ? '4,000F Promo!' : '4,500F'})<br/>• <strong>Web Development:</strong> Free live mockup first, 48–72h delivery + 1 Month Free Netflix<br/>• <strong>WhatsApp Direct:</strong> <a href="https://wa.me/237698945916" target="_blank" class="underline text-amber-300">+237 698 945 916</a>`;
+      return `🤖 Thanks for asking! Here is how <strong>CHRIS TECH</strong> can help you immediately:<br/>• <strong>Streaming:</strong> Netflix (3,000F / 7,000F / 13,000F / 25,000F), Crunchyroll (2,000F / 5,000F / 9,000F / 18,000F), Combo 1M (<strong>4,000F</strong>)<br/>• <strong>Web Development:</strong> Free live mockup first, 48–72h delivery + 1 Month Free Netflix<br/>• <strong>WhatsApp Direct:</strong> <a href="https://wa.me/237698945916" target="_blank" class="underline text-amber-300">+237 698 945 916</a>`;
     }
 
     function askPaulX(questionText) {
